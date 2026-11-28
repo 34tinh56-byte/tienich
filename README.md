@@ -15,7 +15,7 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 ## Cài lần đầu
 
-1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 28.11 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
+1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 28.11.2 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
    Giữ nguyên: Thực thi bằng **Tôi**, Ai có quyền truy cập **Bất kỳ ai**.
 2. **GitHub:** repository **Public** (ví dụ `tienich`) → Add file → Upload files → kéo **tất cả tệp trong gói** vào → Commit changes.
 3. **Bật Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, thư mục `/ (root)` → Save.
@@ -33,6 +33,7 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 ## Lưu ý
 
 - Repository Public nên ai cũng xem được **mã giao diện** và link web app trong `cauhinh.js` — trong đó không có mật khẩu hay dữ liệu. Dữ liệu, ảnh và mã PIN nằm ở Apps Script / Google; các thao tác của admin vẫn cần mã PIN.
+- Yêu cầu điều phối và ảnh kèm theo **tự xóa sau 5 giờ** (Code.gs kiểm tra 30 phút/lần). Sau khi cập nhật, mở tab *Quản lí bưu tá* 1 lần để hệ thống tự đổi lịch dọn từ mỗi ngày sang 30 phút/lần.
 - Nên đặt **mã PIN quản trị** (`MA_PIN_QUAN_TRI` trong Code.gs, ít nhất 8 ký tự gồm chữ và số).
 - Bưu tá mở link trong **Zalo / Messenger** mà camera không chạy: bấm ⋯ → *Mở bằng trình duyệt* (Chrome / Safari). App tự hiện hướng dẫn này.
 - Thêm vào màn hình chính: Android (Chrome) menu ⋮ → *Thêm vào màn hình chính*; iPhone (Safari) nút Chia sẻ → *Thêm vào MH chính*.

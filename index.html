@@ -150,7 +150,7 @@
       if (!cur && !noBar) bar('setup');
     })();
   </script>
-  <title>Tiện ích công việc - Phiên bản 28.11</title>
+  <title>Tiện ích công việc - Phiên bản 28.11.2</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#EEF5FC">
   <link rel="icon" type="image/png" sizes="192x192" href="admin-192.png">
@@ -1055,6 +1055,9 @@
     .dp-no{ font-family:var(--mono); font-weight:800; color:var(--navy); font-size:14.5px; }
     .dp-time{ font-weight:600; }
     .dp-tag{ font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:99px; background:var(--pc-soft); color:var(--pc-ink); }
+    .dp-app{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; padding:2px 10px; border-radius:99px; border:1.5px solid currentColor; background:#fff; white-space:nowrap; }
+    .dp-app small{ font-weight:600; }
+    .dp-app.a-dieu{ color:#1D4ED8; } .dp-app.a-phat{ color:#6D28D9; }
     .dp-l2 b, .dp-l3 b{ color:var(--navy); }
     .dp-l2 i, .dp-l3 i{ color:var(--muted); margin-right:2px; }
     .dp-dup{ color:#B45309 !important; font-weight:700; }
@@ -1372,7 +1375,7 @@
       <div class="side-foot">
         <button type="button" class="btn btn-secondary side-theme" onclick="openTheme()" title="Tùy chỉnh giao diện"><i class="fa-solid fa-palette"></i><span>Tùy chỉnh giao diện</span></button>
         <div class="support">
-          <div><b>Phiên bản 28.11</b></div>
+          <div><b>Phiên bản 28.11.2</b></div>
           <div class="row"><span id="side-mode" class="badge b-ok"><i class="fa-solid fa-circle-check"></i> Apps Script</span></div>
           <div class="row" style="justify-content:flex-start">Tìm nhanh: <kbd>Ctrl</kbd><kbd>K</kbd></div>
         </div>
@@ -1393,7 +1396,7 @@
           <div class="tb-chips">
             <span class="chip"><i class="fa-regular fa-clock" style="color:var(--blue)"></i><span id="clock-text" class="mono">--:--:--</span></span>
             <span class="chip"><span class="dot" id="mode-dot"></span><span id="mode-text">Apps Script</span></span>
-            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 28.11</span>
+            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 28.11.2</span>
           </div>
         </div>
 
@@ -1914,9 +1917,17 @@
                     <option value="phat">Hàng phát</option>
                   </select>
                 </div>
+                <div class="dp-f"><label for="dp-f-app">Hình thức</label>
+                  <select id="dp-f-app" class="field" onchange="dpSetF('app', this.value)">
+                    <option value="">Tất cả hình thức</option>
+                    <option value="dieu">Điều app</option>
+                    <option value="phat">Phát app (đơn chưa trên app)</option>
+                    <option value="none">Không chọn</option>
+                  </select>
+                </div>
                 <div class="dp-f"><label for="dp-f-time">Thời gian</label>
                   <select id="dp-f-time" class="field" onchange="dpSetF('time', this.value)">
-                    <option value="all">7 ngày qua</option>
+                    <option value="all" id="dp-f-time-all">Tất cả (5 giờ qua)</option>
                     <option value="today">Hôm nay</option>
                     <option value="yday">Hôm qua</option>
                   </select>
@@ -1963,7 +1974,7 @@
                 <summary><span class="ti"><i class="fa-solid fa-sliders"></i></span> Gợi ý cho trang bưu tá &amp; dữ liệu <i class="fa-solid fa-chevron-down chev"></i></summary>
                 <div class="dp-cfg-grid">
                   <div>
-                    <label class="label" for="dp-l-buuta"><i class="fa-solid fa-user-group" style="color:var(--blue)"></i> Danh sách bưu tá <span class="sub">(mỗi dòng 1 tên — hiện thành nút chọn nhanh ở “Điều cho ai”)</span></label>
+                    <label class="label" for="dp-l-buuta"><i class="fa-solid fa-user-group" style="color:var(--blue)"></i> Danh sách bưu tá <span class="sub">(mỗi dòng 1 tên — hiện thành nút chọn nhanh ở “Điều cho ai”; “Điều app” / “Phát app” đã có nút riêng ở mục Hình thức, không cần thêm vào đây)</span></label>
                     <textarea id="dp-l-buuta" class="field" rows="5" placeholder="Nguyễn Văn A&#10;Trần Văn B"></textarea>
                   </div>
                   <div>
@@ -1991,7 +2002,7 @@
                 <div class="dp-cfg-foot">
                   <span class="hint" id="dp-data-info"></span>
                   <div class="bb-row">
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="dpCleanNow()"><i class="fa-solid fa-broom"></i> Dọn dữ liệu quá 7 ngày</button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="dpCleanNow()"><i class="fa-solid fa-broom"></i> <span id="dp-clean-t">Dọn dữ liệu quá 5 giờ</span></button>
                     <button type="button" class="btn btn-secondary btn-sm" id="dp-sheet-btn" onclick="dpOpenSheet()"><i class="fa-solid fa-table"></i> Mở Google Sheet</button>
                     <button type="button" class="btn btn-primary btn-sm" onclick="dpSaveLists()"><i class="fa-solid fa-floppy-disk"></i> Lưu cài đặt</button>
                   </div>
@@ -2868,7 +2879,7 @@
     /* ============================================================
        TIỆN ÍCH CHUNG
        ============================================================ */
-    const APP_VERSION = "28.11";
+    const APP_VERSION = "28.11.2";
     const HAS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
 
     // Thoát ký tự HTML để mã/tên không phá vỡ giao diện
@@ -5429,6 +5440,11 @@
       phat:    { n:'Hàng phát',     s:'Hàng phát',sub:'',            ic:'fa-truck-fast', c:'pphat' }
     };
     const DP_ORDER = ['lay8541', 'lay', 'phat'];
+    // Hình thức bưu tá chọn (không bắt buộc)
+    const DP_APP = {
+      dieu: { n:'Điều app', ic:'fa-right-left' },
+      phat: { n:'Phát app', ic:'fa-file-circle-plus', sub:'đơn chưa trên app' }
+    };
     const DP_TT = {
       cho:    { n:'Chờ duyệt', c:'b-warn',    ic:'fa-hourglass-half', o:0 },
       duyet:  { n:'Đã duyệt',  c:'b-info',    ic:'fa-thumbs-up',      o:1 },
@@ -5436,10 +5452,10 @@
       tuchoi: { n:'Từ chối',   c:'b-err',     ic:'fa-ban',            o:3 }
     };
     const DP_PIN_KEY = 'tienich_dp_pin', DP_PREF_KEY = 'tienich_dp_pref_v1', DP_SEEN_KEY = 'tienich_dp_seen_v1';
-    const DP_F0 = { st:'act', loai:'', time:'all', who:'', sort:'pri' };
+    const DP_F0 = { st:'act', loai:'', app:'', time:'all', who:'', sort:'pri' };
     const DP = {
       started:false, ok:false, needPin:false, pin:'', link:'', gh:{}, qrUrl:'', sheetUrl:'', lists:{ buuTa:[], diemDen:[], thongBao:'' },
-      rows:[], ver:'', lastSync:0, skew:0, timer:null, busy:false, polls:0, keepDays:7, lastClean:0,
+      rows:[], ver:'', lastSync:0, skew:0, timer:null, busy:false, polls:0, keepHours:5, keepDays:0, lastClean:0,
       seen:null, fresh:new Set(), sel:new Set(), open:new Set(), img:{}, imgQ:[], imgBusy:0,
       f:Object.assign({}, DP_F0), view:'list', sub:'dp', notify:true, lb:{ ids:[], i:0, rot:0 }, askRes:null
     };
@@ -5506,7 +5522,7 @@
         const r = await dpCall('dpAdminInfo', DP.pin);
         if (!r.ok && r.needPin){ DP.ok = false; DP.needPin = true; dpGate('pin', DP.pin ? (r.msg || 'Mã PIN không đúng.') : '', r.khoa); return; }
         DP.ok = true; DP.needPin = !!r.needPin;
-        DP.link = r.link || ''; DP.exec = r.exec || ''; DP.gh = r.gh || {}; DP.sheetUrl = r.sheetUrl || ''; DP.keepDays = r.keepDays || 7; DP.lastClean = r.lastClean || 0;
+        DP.link = r.link || ''; DP.exec = r.exec || ''; DP.gh = r.gh || {}; DP.sheetUrl = r.sheetUrl || ''; DP.keepHours = r.keepHours || 0; DP.keepDays = r.keepHours ? 0 : (r.keepDays || 7); DP.lastClean = r.lastClean || 0;
         DP.lists = r.lists || DP.lists;
         if (r.now) DP.skew = r.now - Date.now();
         dpGate('');
@@ -5573,7 +5589,7 @@
         DP.seen = new Set(Array.isArray(saved) ? saved : []);
       }
       const fresh = rows.filter(r => r.tt === 'cho' && !DP.seen.has(r.id));
-      rows.forEach(r => { r.ma = Array.isArray(r.ma) ? r.ma : []; r.anh = Array.isArray(r.anh) ? r.anh : []; DP.seen.add(r.id); });
+      rows.forEach(r => { r.ma = Array.isArray(r.ma) ? r.ma : []; r.anh = Array.isArray(r.anh) ? r.anh : []; r.appN = DP_APP[r.app] ? DP_APP[r.app].n : ''; DP.seen.add(r.id); });
       const ids = new Set(rows.map(r => r.id));
       DP.seen = new Set([...DP.seen].filter(id => ids.has(id)));
       storeSet(DP_SEEN_KEY, JSON.stringify([...DP.seen]));
@@ -5713,7 +5729,7 @@
       if (curTab === 'tab-buuta') $('global-search').value = '';
       dpSyncFilterUI(); dpRender();
     }
-    function dpSyncFilterUI(){ ['st','loai','time','who','sort'].forEach(k => { const el = $('dp-f-' + k); if (el) el.value = DP.f[k]; }); }
+    function dpSyncFilterUI(){ ['st','loai','app','time','who','sort'].forEach(k => { const el = $('dp-f-' + k); if (el) el.value = DP.f[k]; }); }
     function dpTileFilter(st, loai){
       const same = DP.f.st === st && DP.f.loai === loai;
       if (same){ DP.f.st = 'act'; DP.f.loai = ''; DP.f.time = 'all'; }
@@ -5728,7 +5744,7 @@
     function dpSetNotify(on){ DP.notify = !!on; dpSavePref(); if (on) sfx('ping'); }
     function dpMatch(r, q){
       if (!q) return true;
-      const hay = (r.id + ' ' + r.ten + ' ' + r.sdt + ' ' + r.cho + ' ' + r.den + ' ' + r.gc + ' ' + r.gcxl + ' ' + r.ma.join(' ')).toLowerCase();
+      const hay = (r.id + ' ' + r.ten + ' ' + r.sdt + ' ' + r.cho + ' ' + r.den + ' ' + r.gc + ' ' + r.gcxl + ' ' + (r.appN || '') + ' ' + r.ma.join(' ')).toLowerCase();
       return q.split(/\s+/).every(t => hay.indexOf(t) >= 0);
     }
     function dpView(){
@@ -5738,6 +5754,7 @@
         if (f.st === 'act'){ if (r.tt !== 'cho' && r.tt !== 'duyet') return false; }
         else if (f.st !== 'all' && r.tt !== f.st) return false;
         if (f.loai && r.loai !== f.loai) return false;
+        if (f.app && (f.app === 'none' ? !!DP_APP[r.app] : r.app !== f.app)) return false;
         if (f.who && r.ten !== f.who) return false;
         if (f.time === 'today' && r.t < t0) return false;
         if (f.time === 'yday' && (r.t < y0 || r.t >= t0)) return false;
@@ -5850,7 +5867,8 @@
         '<label class="dp-ck"><input type="checkbox" data-act="sel"' + (sel ? ' checked' : '') + ' aria-label="Chọn yêu cầu ' + E(r.id) + '"></label><div class="dp-body">';
       h += '<div class="dp-l1"><span class="dp-no">#' + E(dpShort(r.id)) + '</span><span class="dp-time" title="' + E(new Date(r.t).toLocaleString('vi-VN')) + '">' + dpWhen(r.t) + ' · ' + dpAgo(r.t) + '</span>' +
            '<span class="badge ' + T.c + '"><i class="fa-solid ' + T.ic + '"></i> ' + T.n + (r.tt !== 'cho' && r.txl ? ' ' + dpWhen(r.txl) : '') + '</span>' +
-           (DP.f.sort !== 'pri' ? '<span class="dp-tag">' + L.n + '</span>' : '') + '</div>';
+           (DP.f.sort !== 'pri' ? '<span class="dp-tag">' + L.n + '</span>' : '') +
+           (DP_APP[r.app] ? '<span class="dp-app a-' + r.app + '" title="Hình thức bưu tá chọn"><i class="fa-solid ' + DP_APP[r.app].ic + '"></i> ' + DP_APP[r.app].n + (DP_APP[r.app].sub ? ' <small>(' + DP_APP[r.app].sub + ')</small>' : '') + '</span>' : '') + '</div>';
       h += '<div class="dp-l2"><span><i class="fa-solid fa-user"></i> <b>' + E(r.ten) + '</b>' + (r.sdt ? ' · ' + E(r.sdt) : '') + '</span>' +
            '<span><i class="fa-solid fa-barcode"></i> <b>' + fmt(r.so) + '</b> mã</span>' +
            (r.anh.length ? '<span><i class="fa-regular fa-image"></i> ' + r.anh.length + ' ảnh</span>' : '') +
@@ -5924,7 +5942,8 @@
         '<div class="card wide"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-layer-group"></i></span> Theo phân loại &amp; trạng thái</div><button type="button" class="btn btn-success btn-sm" onclick="dpExport()"><i class="fa-solid fa-file-excel"></i> Xuất Excel (theo bộ lọc)</button></div><div class="dp-tbl-wrap">' + t1 + '</div></div>' +
         '<div class="card"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-user-group"></i></span> Điều cho ai <span class="hint">(cần xử lý)</span></div></div><div class="dp-tbl-wrap">' + pivot('cho', '(Chưa ghi)', 'Người nhận') + '</div></div>' +
         '<div class="card"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-location-dot"></i></span> Điều đi đâu <span class="hint">(cần xử lý)</span></div></div><div class="dp-tbl-wrap">' + pivot('den', '(Chưa ghi)', 'Điểm đến') + '</div></div>' +
-        '<div class="card wide"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-id-badge"></i></span> Theo bưu tá gửi</div></div><div class="dp-tbl-wrap">' + t4 + '</div></div>' +
+        '<div class="card"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-mobile-screen-button"></i></span> Theo hình thức <span class="hint">(cần xử lý)</span></div></div><div class="dp-tbl-wrap">' + pivot('appN', '(Không chọn)', 'Hình thức') + '</div></div>' +
+        '<div class="card"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-id-badge"></i></span> Theo bưu tá gửi</div></div><div class="dp-tbl-wrap">' + t4 + '</div></div>' +
         '</div>';
     }
 
@@ -6075,7 +6094,8 @@
     function dpLbRotate(){ DP.lb.rot = (DP.lb.rot + 90) % 360; const im = $('dp-lb-img').querySelector('img'); if (im) im.style.transform = 'rotate(' + DP.lb.rot + 'deg)'; }
     function dpLbSave(){
       const id = DP.lb.ids[DP.lb.i], d = DP.img[id]; if (!d) return;
-      const a = document.createElement('a'); a.href = d; a.download = 'Anh_dieu_phoi_' + (DP.lb.i + 1) + '.jpg';
+      const ext = (/^data:image\/(png|webp)/.exec(d) || [0, 'jpg'])[1];
+      const a = document.createElement('a'); a.href = d; a.download = 'Anh_dieu_phoi_' + (DP.lb.i + 1) + '.' + ext;
       document.body.appendChild(a); a.click(); a.remove();
     }
     function dpLbClose(){ $('dp-lb').hidden = true; }
@@ -6096,8 +6116,11 @@
       $('dp-l-link').value = DP.lists.link || '';
       $('dp-l-gh').value = DP.lists.gh || '';
     }
+    function dpKeepTxt(){ return DP.keepHours ? DP.keepHours + ' giờ' : (DP.keepDays || 7) + ' ngày'; }
     function dpRenderInfo(){
-      $('dp-data-info').innerHTML = '<i class="fa-solid fa-shield-halved"></i> Lưu ở Google Sheet “Điều phối”, ảnh ở thư mục Drive riêng · tự xóa sau ' + DP.keepDays + ' ngày' +
+      const cb = $('dp-clean-t'); if (cb) cb.textContent = 'Dọn dữ liệu quá ' + dpKeepTxt();
+      const ta = $('dp-f-time-all'); if (ta) ta.textContent = DP.keepHours ? 'Tất cả (' + DP.keepHours + ' giờ qua)' : 'Tất cả (' + (DP.keepDays || 7) + ' ngày qua)';
+      $('dp-data-info').innerHTML = '<i class="fa-solid fa-shield-halved"></i> Lưu ở Google Sheet “Điều phối”, ảnh ở thư mục Drive riêng · tự xóa sau ' + dpKeepTxt() + (DP.keepHours ? ' (kiểm tra 30 phút/lần)' : '') +
         (DP.lastClean ? ' · dọn gần nhất ' + esc(dpWhen(DP.lastClean)) : '');
       $('dp-sheet-btn').hidden = !DP.sheetUrl;
     }
@@ -6114,7 +6137,7 @@
       try{
         const r = await dpCall('dpDonDepNgay', DP.pin);
         DP.lastClean = r.luc || Date.now(); dpRenderInfo();
-        toast(r.boQua ? 'Hệ thống đang bận, thử lại sau ít giây.' : 'Đã dọn ' + fmt(r.hang || 0) + ' yêu cầu và ' + fmt(r.anh || 0) + ' ảnh quá ' + DP.keepDays + ' ngày');
+        toast(r.boQua ? 'Hệ thống đang bận, thử lại sau ít giây.' : 'Đã dọn ' + fmt(r.hang || 0) + ' yêu cầu và ' + fmt(r.anh || 0) + ' ảnh quá ' + dpKeepTxt());
         dpSync(true);
       }catch(err){ toast('Không dọn được: ' + err.message); }
     }
@@ -6125,16 +6148,16 @@
       const rows = dpView().sort((a, b) => DP_ORDER.indexOf(a.loai) - DP_ORDER.indexOf(b.loai) || dpSortFn(a, b));
       if (!rows.length){ toast('Không có yêu cầu nào để xuất.'); return; }
       if (typeof XLSX === 'undefined'){ toast('Chưa tải được thư viện Excel.'); return; }
-      const aoa = [['STT', 'Mã yêu cầu', 'Thời gian gửi', 'Bưu tá gửi', 'SĐT / Mã NV', 'Phân loại', 'Mã đơn', 'Điều cho ai', 'Điều đi đâu', 'Ghi chú', 'Trạng thái', 'Ghi chú xử lý', 'Thời gian xử lý']];
+      const aoa = [['STT', 'Mã yêu cầu', 'Thời gian gửi', 'Bưu tá gửi', 'SĐT / Mã NV', 'Phân loại', 'Hình thức', 'Mã đơn', 'Điều cho ai', 'Điều đi đâu', 'Ghi chú', 'Trạng thái', 'Ghi chú xử lý', 'Thời gian xử lý']];
       let i = 0;
       rows.forEach(r => {
-        const base = [r.id, new Date(r.t).toLocaleString('vi-VN'), r.ten, r.sdt, (DP_LOAI[r.loai] || {}).n || '', '', r.cho, r.den, r.gc, (DP_TT[r.tt] || {}).n || '', r.gcxl, r.txl ? new Date(r.txl).toLocaleString('vi-VN') : ''];
-        (r.ma.length ? r.ma : ['(chỉ có ảnh)']).forEach(c => { const row = base.slice(); row[5] = c; aoa.push([++i].concat(row)); });
+        const base = [r.id, new Date(r.t).toLocaleString('vi-VN'), r.ten, r.sdt, (DP_LOAI[r.loai] || {}).n || '', r.appN || '', '', r.cho, r.den, r.gc, (DP_TT[r.tt] || {}).n || '', r.gcxl, r.txl ? new Date(r.txl).toLocaleString('vi-VN') : ''];
+        (r.ma.length ? r.ma : ['(chỉ có ảnh)']).forEach(c => { const row = base.slice(); row[6] = c; aoa.push([++i].concat(row)); });
       });
       const ws = XLSX.utils.aoa_to_sheet(aoa);
-      for (let rr = 1; rr < aoa.length; rr++){ const ref = XLSX.utils.encode_cell({ r:rr, c:6 }); if (ws[ref]){ ws[ref].t = 's'; ws[ref].z = '@'; } }
-      ws['!cols'] = [6, 13, 18, 22, 14, 15, 22, 20, 22, 30, 12, 26, 18].map(w => ({ wch:w }));
-      ws['!autofilter'] = { ref:'A1:M' + aoa.length };
+      for (let rr = 1; rr < aoa.length; rr++){ const ref = XLSX.utils.encode_cell({ r:rr, c:7 }); if (ws[ref]){ ws[ref].t = 's'; ws[ref].z = '@'; } }
+      ws['!cols'] = [6, 13, 18, 22, 14, 15, 12, 22, 20, 22, 30, 12, 26, 18].map(w => ({ wch:w }));
+      ws['!autofilter'] = { ref:'A1:N' + aoa.length };
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Điều phối');
       const d = new Date(dpNow());

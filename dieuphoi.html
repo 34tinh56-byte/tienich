@@ -338,10 +338,34 @@
     .sw{ display:flex; align-items:center; gap:10px; margin:12px 0 0; font-size:14.5px; font-weight:600; cursor:pointer; }
     .sw input{ width:22px; height:22px; flex:none; accent-color:var(--ink); }
     .sw small{ color:var(--muted); font-weight:500; white-space:nowrap; }
-    .quick{ display:flex; gap:6px; overflow-x:auto; padding:8px 0 2px; scrollbar-width:none; }
-    .quick::-webkit-scrollbar{ display:none; }
-    .quick button{ flex:none; min-height:40px; padding:0 14px; border-radius:99px; border:1.5px solid #C9D3E0; background:#fff; font-size:14.5px; font-weight:600; }
+    /* Mục 3 Điều phối: nút chọn nhanh xuống dòng (thấy hết, không phải vuốt ngang) */
+    .sec-tip{ margin:-6px 0 12px; font-size:13px; color:var(--muted); }
+    .lbrow{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 6px; }
+    .lbrow .lb{ margin:0; display:block; font-size:14px; font-weight:700; }
+    .lbrow .lnk{ padding:2px 4px; font-size:13.5px; }
+    .hts{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .ht{ position:relative; display:flex; align-items:center; gap:10px; min-height:64px; padding:10px 12px; text-align:left; border-radius:14px; border:2px solid var(--line); background:#fff; color:inherit; transition:background-color .15s ease, border-color .15s ease, transform .1s ease; }
+    .ht:active{ transform:scale(.985); }
+    .ht .hi{ width:38px; height:38px; flex:none; border-radius:11px; display:grid; place-items:center; font-size:17px; background:var(--c-dp-soft); color:var(--c-dp); }
+    .ht .tx{ display:flex; flex-direction:column; min-width:0; line-height:1.25; }
+    .ht b{ font-size:15.5px; }
+    .ht small{ font-size:12.5px; color:var(--muted); }
+    .ht .tick{ position:absolute; right:9px; top:8px; font-size:17px; color:var(--sig); display:none; }
+    .ht[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); }
+    .ht[aria-pressed="true"] b{ color:#fff; }
+    .ht[aria-pressed="true"] small{ color:#C6D2E3; }
+    .ht[aria-pressed="true"] .hi{ background:var(--sig); color:var(--ink); }
+    .ht[aria-pressed="true"] .tick{ display:block; }
+    .fw{ position:relative; }
+    .fw .field{ padding-right:50px; }
+    .fx{ position:absolute; right:5px; top:5px; width:42px; height:42px; border:0; border-radius:10px; background:transparent; color:var(--faint); font-size:17px; display:grid; place-items:center; }
+    .fx:active{ background:var(--ink-soft); color:var(--ink); }
+    .quick{ display:flex; flex-wrap:wrap; gap:8px; padding:9px 0 2px; }
+    .quick button{ display:inline-flex; align-items:center; gap:7px; max-width:100%; min-height:42px; padding:0 14px; border-radius:99px; border:1.5px solid #C9D3E0; background:#fff; font-size:14.5px; font-weight:600; text-align:left; line-height:1.25; overflow:hidden; text-overflow:ellipsis; }
     .quick button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+    .quick button.on i{ color:var(--sig); }
+    .quick button.more{ border-style:dashed; color:var(--c-dp); border-color:#A9BFE8; background:#F6F9FF; font-weight:700; }
+    .tg.tg-app{ background:var(--ink-soft); color:var(--ink); }
 
     /* ---------- Thanh hành động dưới (gửi / xuất) ---------- */
     .actbar{ position:fixed; left:0; right:0; bottom:calc(var(--nav-h) + env(safe-area-inset-bottom)); z-index:45; display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--ink); color:#fff; }
@@ -754,19 +778,26 @@
           </div>
           <div class="chips" id="chips"></div>
           <div class="imgs" id="imgs"></div>
-          <label class="sw" id="attach-row" hidden><input type="checkbox" id="f-attach" checked onchange="onAttach()"><span>Gửi kèm ảnh để admin xem <small>(tự xóa sau 7 ngày)</small></span></label>
+          <label class="sw" id="attach-row" hidden><input type="checkbox" id="f-attach" checked onchange="onAttach()"><span>Gửi kèm ảnh để admin xem <small id="attach-keep">(tự xóa sau 5 giờ)</small></span></label>
         </section>
 
         <section class="pn" id="sec-dp">
           <h2><span class="no">3</span> Điều phối <span class="opt">không bắt buộc</span></h2>
+          <p class="sec-tip">Chọn nhanh bằng nút bên dưới. Bấm lại nút đang chọn để bỏ.</p>
+          <div class="lbrow"><span class="lb" id="lb-app"><i class="fa-solid fa-mobile-screen-button"></i> Hình thức</span><button type="button" class="lnk" id="app-clr" onclick="setApp('')" hidden><i class="fa-solid fa-xmark"></i> Bỏ chọn</button></div>
+          <div class="hts" role="group" aria-labelledby="lb-app">
+            <button type="button" class="ht" data-app="dieu" aria-pressed="false" onclick="setApp('dieu')"><span class="hi"><i class="fa-solid fa-right-left"></i></span><span class="tx"><b>Điều app</b><small>Điều đơn trên app</small></span><i class="fa-solid fa-circle-check tick"></i></button>
+            <button type="button" class="ht" data-app="phat" aria-pressed="false" onclick="setApp('phat')"><span class="hi"><i class="fa-solid fa-file-circle-plus"></i></span><span class="tx"><b>Phát app</b><small>Đơn chưa trên app</small></span><i class="fa-solid fa-circle-check tick"></i></button>
+          </div>
           <label class="lb" for="f-cho"><i class="fa-solid fa-user-group"></i> Điều cho ai</label>
-          <input id="f-cho" class="field" list="dl-cho" placeholder="Tên bưu tá nhận hàng" maxlength="80" autocomplete="off">
-          <div class="quick" id="q-cho"></div>
+          <div class="fw"><input id="f-cho" class="field" list="dl-cho" placeholder="Chọn tên bên dưới hoặc gõ tên" maxlength="80" autocomplete="off"><button type="button" class="fx" data-clr="f-cho" aria-label="Xóa tên người nhận" hidden><i class="fa-solid fa-xmark"></i></button></div>
+          <div class="quick" id="q-cho" hidden></div>
           <label class="lb" for="f-den"><i class="fa-solid fa-location-dot"></i> Điều đi đâu</label>
-          <input id="f-den" class="field" list="dl-den" placeholder="Bưu cục / khu vực / địa chỉ" maxlength="120" autocomplete="off">
-          <div class="quick" id="q-den"></div>
+          <div class="fw"><input id="f-den" class="field" list="dl-den" placeholder="Bưu cục / khu vực / địa chỉ" maxlength="120" autocomplete="off"><button type="button" class="fx" data-clr="f-den" aria-label="Xóa điểm đến" hidden><i class="fa-solid fa-xmark"></i></button></div>
+          <div class="quick" id="q-den" hidden></div>
           <label class="lb" for="f-gc"><i class="fa-regular fa-note-sticky"></i> Ghi chú</label>
-          <textarea id="f-gc" class="field" rows="2" placeholder="VD: khách hẹn giao sau 17h" maxlength="500"></textarea>
+          <div class="fw"><textarea id="f-gc" class="field" rows="2" placeholder="VD: khách hẹn giao sau 17h" maxlength="500"></textarea><button type="button" class="fx" data-clr="f-gc" aria-label="Xóa ghi chú" hidden><i class="fa-solid fa-xmark"></i></button></div>
+          <div class="quick" id="q-gc" hidden></div>
           <datalist id="dl-cho"></datalist>
           <datalist id="dl-den"></datalist>
         </section>
@@ -786,7 +817,7 @@
       </div>
 
       <div id="dp-mine" hidden>
-        <div class="list-head"><span id="mine-sum">Yêu cầu bạn đã gửi trong 7 ngày</span><button type="button" class="lnk" onclick="reload(false)"><i class="fa-solid fa-rotate"></i> Làm mới</button></div>
+        <div class="list-head"><span id="mine-sum">Yêu cầu bạn đã gửi gần đây</span><button type="button" class="lnk" onclick="reload(false)"><i class="fa-solid fa-rotate"></i> Làm mới</button></div>
         <div id="mine-list"></div>
       </div>
     </section>
@@ -946,7 +977,7 @@
       <div style="margin-top:14px">
         <label class="set"><i class="fa-solid fa-volume-high"></i><span>Âm báo khi quét<small>Bíp khi thêm mã, báo mã trùng</small></span><input type="checkbox" id="me-snd" onchange="setSound(this.checked)"></label>
         <div class="set" id="me-install"><i class="fa-solid fa-mobile-screen"></i><span>Thêm vào màn hình chính<small id="me-install-t"></small></span></div>
-        <div class="set"><i class="fa-solid fa-circle-info"></i><span>Phiên bản 28.11<small id="me-mode"></small></span></div>
+        <div class="set"><i class="fa-solid fa-circle-info"></i><span>Phiên bản 28.11.2<small id="me-mode"></small></span></div>
       </div>
     </div>
   </div>
@@ -1511,7 +1542,7 @@
     function sjson(k, d){ try{ const v = JSON.parse(sget(k) || 'null'); return v == null ? d : v; }catch(e){ return d; } }
     const QUYEN0 = { dp:true, bb:true, lich_dk:true, lich_xem:true };
     // APP: trạng thái chung; APP.d = dữ liệu máy chủ gửi về (apTongHop)
-    const APP = { dev:'', me:{ ten:'', sdt:'' }, d:null, cfg:{ buuTa:[], diemDen:[], thongBao:'', cutoff:'15:30', ghLink:'', quyen:QUYEN0, lich:{ maxOff:2, ahead:14 }, bb:null },
+    const APP = { dev:'', me:{ ten:'', sdt:'' }, d:null, cfg:{ buuTa:[], diemDen:[], thongBao:'', cutoff:'15:30', ghLink:'', quyen:QUYEN0, lich:{ maxOff:2, ahead:14 }, bb:null, keepHours:5, keepDays:0 },
                   tab:'', loaded:false, legacy:false, loading:false, err:'', first:true, prompt:null };
 
     /* ---------------- Âm báo (Web Audio, không cần file) ---------------- */
@@ -1639,6 +1670,12 @@
       return d;
     }
     const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    // bỏ dấu tiếng Việt để so khớp ("Phát App" = "phat app")
+    const fold = s => norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    // tên trong danh sách là "Điều app" / "Phát app (đơn chưa trên app)" → khóa hình thức, không phải người
+    function appOf(v){ const m = fold(v).match(/^(dieu|phat)[\s\-]*app\b/); return m ? m[1] : ''; }
+    // thời gian giữ dữ liệu điều phối (máy chủ mới: 5 giờ; Code.gs cũ chưa cập nhật: 7 ngày)
+    function keepTxt(){ return APP.cfg.keepHours ? APP.cfg.keepHours + ' giờ' : (APP.cfg.keepDays ? APP.cfg.keepDays + ' ngày' : '5 giờ'); }
     const initials = n => { const p = String(n || '').trim().split(/\s+/).filter(Boolean); return p.length ? (p.length > 1 ? p[p.length - 2][0] + p[p.length - 1][0] : p[0].slice(0, 2)).toUpperCase() : ''; };
     const inApp = () => /FBAN|FBAV|FB_IAB|Messenger|Instagram|Zalo|Line\/|musical_ly|BytedanceWebview/i.test(navigator.userAgent);
     const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1660,7 +1697,7 @@
       $('me-btn').setAttribute('aria-label', APP.me.ten ? 'Hồ sơ: ' + APP.me.ten : 'Hồ sơ và cài đặt');
     }
     function rosterChips(box, inp){
-      const list = (APP.cfg.buuTa || []).slice(0, 40), cur = norm(inp.value);
+      const list = (APP.cfg.buuTa || []).filter(n => !appOf(n)).slice(0, 40), cur = norm(inp.value);
       box.innerHTML = list.map(n => '<button type="button" data-n="' + esc(n) + '" class="' + (norm(n) === cur ? 'on' : '') + '">' + esc(n) + '</button>').join('');
       box.onclick = e => { const b = e.target.closest('button[data-n]'); if (!b) return; inp.value = b.dataset.n; rosterChips(box, inp); sfx('tap'); };
       inp.oninput = () => rosterChips(box, inp);
@@ -1766,7 +1803,7 @@
           // Máy chủ còn Code.gs cũ (chưa có app bưu tá) → chỉ dùng điều phối như trước
           APP.legacy = true;
           const c = await runR('dpCauHinh'), m = await runR('dpCuaToi', APP.dev);
-          d = { cfg:{ buuTa:c.buuTa || [], diemDen:c.diemDen || [], thongBao:c.thongBao || '', cutoff:c.cutoff || '15:30', ghLink:c.ghLink || '',
+          d = { cfg:{ buuTa:c.buuTa || [], diemDen:c.diemDen || [], thongBao:c.thongBao || '', cutoff:c.cutoff || '15:30', ghLink:c.ghLink || '', keepHours:c.keepHours || 0, keepDays:c.keepDays || 0,
                       quyen:{ dp:true, bb:false, lich_dk:false, lich_xem:false }, lich:{ maxOff:0, ahead:14 }, bb:null }, dp:m.rows || [], tb:[] };
         }
         APP.err = ''; APP.gate = '';
@@ -1785,7 +1822,8 @@
       APP.d = d; APP.loaded = true;
       const c = d.cfg || {};
       APP.cfg = { buuTa:c.buuTa || [], diemDen:c.diemDen || [], thongBao:c.thongBao || '', cutoff:c.cutoff || '15:30', ghLink:c.ghLink || '',
-                  quyen:Object.assign({}, QUYEN0, c.quyen || {}), lich:c.lich || { maxOff:2, ahead:14 }, bb:c.bb || null };
+                  quyen:Object.assign({}, QUYEN0, c.quyen || {}), lich:c.lich || { maxOff:2, ahead:14 }, bb:c.bb || null,
+                  keepHours:Number(c.keepHours) || 0, keepDays:Number(c.keepDays) || 0 };
       $('v-gate').hidden = true; $('tabbar').hidden = false;
       // thông tin chung
       const bc = APP.cfg.bb && APP.cfg.bb.bcName ? APP.cfg.bb.bcName : '';
@@ -1864,20 +1902,26 @@
       xong:  { n:'Đã xử lý',  c:'s-xong',   ic:'fa-circle-check' },
       tuchoi:{ n:'Từ chối',   c:'s-tuchoi', ic:'fa-ban' }
     };
-    const MAX_MA = 500, MAX_ANH = 30, UP_SONG_SONG = 3;
+    // Hình thức (không bắt buộc): Điều app / Phát app (đơn chưa trên app)
+    const HT = {
+      dieu:{ n:'Điều app', s:'Điều đơn trên app',  ic:'fa-right-left' },
+      phat:{ n:'Phát app', s:'Đơn chưa trên app', ic:'fa-file-circle-plus' }
+    };
+    const MAX_MA = 500, MAX_ANH = 30, UP_SONG_SONG = 4;
     // S: trạng thái điều phối (giữ tên cũ)
-    const S = { loai:'', codes:[], imgs:[], mine:[], mineLoaded:false, view:'form', sending:false, decoding:false, imgSeq:0,
-                scanStack:[], newFrom:-1, showAll:false, last:null, upRun:0 };
+    const S = { loai:'', app:'', codes:[], imgs:[], mine:[], mineLoaded:false, view:'form', sending:false, decoding:false, imgSeq:0,
+                scanStack:[], newFrom:-1, showAll:false, last:null, upRun:0, qAll:{} };
 
     /* ---------------- Nháp (giữ lại khi lỡ tải lại trang) ---------------- */
     function saveDraft(){
-      sset(K.draft, JSON.stringify({ loai:S.loai, codes:S.codes, cho:$('f-cho').value, den:$('f-den').value, gc:$('f-gc').value, attach:$('f-attach').checked }));
+      sset(K.draft, JSON.stringify({ loai:S.loai, app:S.app, codes:S.codes, cho:$('f-cho').value, den:$('f-den').value, gc:$('f-gc').value, attach:$('f-attach').checked }));
       renderSendbar();
     }
     function loadDraft(){
       const d = sjson(K.draft, null);
       if (!d) return;
       S.loai = LOAI[d.loai] ? d.loai : '';
+      S.app = HT[d.app] ? d.app : '';
       S.codes = Array.isArray(d.codes) ? d.codes.filter(c => typeof c === 'string' && CODE_RE.test(c)).slice(0, MAX_MA) : [];
       $('f-cho').value = d.cho || ''; $('f-den').value = d.den || ''; $('f-gc').value = d.gc || '';
       $('f-attach').checked = d.attach !== false;
@@ -2072,24 +2116,33 @@
         r.readAsDataURL(blob);
       });
     }
-    // Tải 1 ảnh lên Drive (nén còn cạnh dài 1400px). Gọi lại được: ảnh đã tải thì bỏ qua.
+    // Tải 1 ảnh lên Drive. Gọi lại được: ảnh đã tải thì bỏ qua.
+    // Nén còn cạnh dài 1280px, JPEG 0,7 (~100–200KB, vẫn đọc rõ tem); ảnh vốn đã nhỏ thì gửi nguyên, khỏi nén lại.
     async function upOne(it){
       if (it.drive) return it.drive;
       if (it.p) return it.p;
       it.up = 'run'; renderImg(it);
       it.p = (async () => {
         try{
-          const s = await Scan.shrink(it.file, 1400, 0.72);
-          const b64 = await blobToB64(s.blob);
-          const r = await runR('dpTaiAnh', { data:b64, mime:'image/jpeg', dev:APP.dev });
+          let blob = it.file, mime = String(it.file.type || '').toLowerCase();
+          if (!(/^image\/(jpeg|png|webp)$/.test(mime) && it.file.size <= 200 * 1024)){
+            const s = await Scan.shrink(it.file, 1280, 0.7);
+            blob = s.blob; mime = 'image/jpeg';
+          }
+          const b64 = await blobToB64(blob);
+          const r = await runR('dpTaiAnh', { data:b64, mime, dev:APP.dev });
           it.drive = r.id; it.up = 'done';
           return it.drive;
         }catch(e){ it.up = 'err'; it.upErr = e.message; throw e; }
-        finally{ it.p = null; renderImg(it); }
+        finally{ it.p = null; renderImg(it); renderSendbar(); }
       })();
       return it.p;
     }
-    // Tải sẵn khi người dùng còn đang nhập (tối đa 3 ảnh cùng lúc)
+    function upStat(){
+      if (!HAS_GAS || !$('f-attach').checked || !S.imgs.length) return null;
+      return { n:S.imgs.length, done:S.imgs.filter(x => x.drive).length, err:S.imgs.filter(x => x.up === 'err').length };
+    }
+    // Tải sẵn khi người dùng còn đang nhập (tối đa 4 ảnh cùng lúc)
     function upQueue(){
       if (!HAS_GAS || !$('f-attach').checked) return;
       while (S.upRun < UP_SONG_SONG){
@@ -2145,34 +2198,76 @@
       sfx(r.added ? 'ok' : 'dup');
     });
 
-    /* ---------------- Điều cho ai / đi đâu ---------------- */
-    function recents(){ return sjson(K.recent, { cho:[], den:[] }); }
+    /* ---------------- Mục 3: hình thức + điều cho ai / đi đâu + ghi chú ---------------- */
+    // Bấm lại lựa chọn đang bật = bỏ chọn (không bắt buộc)
+    function setApp(k){
+      S.app = HT[k] && S.app !== k ? k : '';
+      renderApp(); saveDraft(); sfx('tap');
+    }
+    function renderApp(){
+      document.querySelectorAll('.ht').forEach(b => b.setAttribute('aria-pressed', b.dataset.app === S.app ? 'true' : 'false'));
+      $('app-clr').hidden = !S.app;
+    }
+    function recents(){ const r = sjson(K.recent, {}) || {}; return { cho:r.cho || [], den:r.den || [], gc:r.gc || [] }; }
     function pushRecent(kind, v){
       v = String(v || '').trim(); if (!v) return;
-      const r = recents(), arr = (r[kind] || []).filter(x => x.toLowerCase() !== v.toLowerCase());
+      if (kind === 'gc' && (v.length > 60 || /\n/.test(v))) return;   // chỉ nhớ ghi chú ngắn 1 dòng để chọn lại
+      const r = recents(), arr = r[kind].filter(x => String(x).toLowerCase() !== v.toLowerCase());
       arr.unshift(v); r[kind] = arr.slice(0, 8);
       sset(K.recent, JSON.stringify(r));
     }
     function quickList(kind){
-      const base = kind === 'cho' ? APP.cfg.buuTa : APP.cfg.diemDen, seen = new Set(), out = [];
-      (recents()[kind] || []).concat(base || []).forEach(v => { const k = String(v).toLowerCase(); if (v && !seen.has(k)){ seen.add(k); out.push(v); } });
+      const base = kind === 'cho' ? APP.cfg.buuTa : kind === 'den' ? APP.cfg.diemDen : [], seen = new Set(), out = [];
+      recents()[kind].concat(base || []).forEach(v => {
+        const k = String(v || '').toLowerCase();
+        if (!v || seen.has(k)) return;
+        if (kind === 'cho' && appOf(v)) return;   // "Điều app" / "Phát app" đã có ô Hình thức riêng
+        seen.add(k); out.push(String(v));
+      });
       return out;
     }
+    const Q_LIM = { cho:6, den:6, gc:4 };
     function renderQuick(){
-      ['cho','den'].forEach(kind => {
-        const list = quickList(kind), cur = $('f-' + kind).value.trim().toLowerCase();
-        $('q-' + kind).innerHTML = list.slice(0, 12).map(v => '<button type="button" class="' + (v.toLowerCase() === cur ? 'on' : '') + '" data-q="' + kind + '" data-v="' + esc(v) + '">' + esc(v) + '</button>').join('');
-        $('dl-' + kind).innerHTML = list.map(v => '<option value="' + esc(v) + '">').join('');
+      ['cho','den','gc'].forEach(kind => {
+        const list = quickList(kind), inp = $('f-' + kind), cur = inp.value.trim().toLowerCase();
+        const lim = S.qAll[kind] ? list.length : Q_LIM[kind];
+        let show = list.slice(0, lim);
+        const sel = list.find(v => v.toLowerCase() === cur);   // mục đang chọn luôn hiện
+        if (sel && show.indexOf(sel) < 0) show = [sel].concat(show.slice(0, Math.max(0, lim - 1)));
+        let h = show.map(v => {
+          const on = v.toLowerCase() === cur;
+          return '<button type="button" class="' + (on ? 'on' : '') + '" data-q="' + kind + '" data-v="' + esc(v) + '" aria-pressed="' + on + '">' + (on ? '<i class="fa-solid fa-check"></i>' : '') + esc(v) + '</button>';
+        }).join('');
+        if (list.length > show.length) h += '<button type="button" class="more" data-more="' + kind + '">+' + (list.length - show.length) + (kind === 'cho' ? ' người' : kind === 'den' ? ' điểm' : ' ghi chú') + '</button>';
+        else if (S.qAll[kind] && list.length > Q_LIM[kind]) h += '<button type="button" class="more" data-more="' + kind + '">Thu gọn</button>';
+        const box = $('q-' + kind);
+        box.innerHTML = h; box.hidden = !h;
+        if (kind !== 'gc') $('dl-' + kind).innerHTML = list.map(v => '<option value="' + esc(v) + '">').join('');
+        const x = document.querySelector('[data-clr="f-' + kind + '"]'); if (x) x.hidden = !inp.value;
       });
     }
-    ['q-cho','q-den'].forEach(id => $(id).addEventListener('click', e => {
+    ['q-cho','q-den','q-gc'].forEach(id => $(id).addEventListener('click', e => {
+      const m = e.target.closest('button[data-more]');
+      if (m){ S.qAll[m.dataset.more] = !S.qAll[m.dataset.more]; renderQuick(); return; }
       const b = e.target.closest('button[data-q]'); if (!b) return;
-      const inp = $('f-' + b.dataset.q);
-      inp.value = inp.value.trim().toLowerCase() === b.dataset.v.toLowerCase() ? '' : b.dataset.v;
+      const kind = b.dataset.q, inp = $('f-' + kind), v = b.dataset.v, cur = inp.value.trim();
+      if (cur.toLowerCase() === v.toLowerCase()) inp.value = '';                       // bấm lại = bỏ chọn
+      else if (kind === 'gc' && cur){ if (cur.toLowerCase().indexOf(v.toLowerCase()) < 0) inp.value = cur + '\n' + v; }   // ghi chú: nối thêm
+      else inp.value = v;
       renderQuick(); saveDraft(); sfx('tap');
     }));
-    $('f-gc').addEventListener('input', saveDraft);
-    ['f-cho','f-den'].forEach(id => $(id).addEventListener('input', () => { renderQuick(); saveDraft(); }));
+    document.querySelectorAll('[data-clr]').forEach(b => b.addEventListener('click', () => {
+      const inp = $(b.dataset.clr); inp.value = ''; renderQuick(); saveDraft(); inp.focus();
+    }));
+    ['f-cho','f-den','f-gc'].forEach(id => $(id).addEventListener('input', () => { renderQuick(); saveDraft(); }));
+    // gõ / chọn "Điều app", "Phát app…" ở ô Điều cho ai → chuyển sang ô Hình thức
+    $('f-cho').addEventListener('change', () => {
+      const a = appOf($('f-cho').value);
+      if (!a) return;
+      $('f-cho').value = ''; S.app = a;
+      renderApp(); renderQuick(); saveDraft();
+      toast('Đã chọn hình thức “' + HT[a].n + '”');
+    });
 
     /* ---------------- Gửi yêu cầu ---------------- */
     function missing(){
@@ -2197,7 +2292,9 @@
       $('sb-t').textContent = parts.join(' · ');
       const cho = $('f-cho').value.trim(), den = $('f-den').value.trim();
       const late = S.loai === 'lay8541' && deadline().m <= 0;
-      $('sb-s').textContent = S.decoding ? 'Đang đọc mã trong ảnh...' : (late ? 'Lưu ý: đã quá giờ chốt — admin có thể xử lý sang hôm sau' : (cho || den ? [cho && 'Cho: ' + cho, den && 'Đi: ' + den].filter(Boolean).join(' · ') : 'Sẵn sàng gửi'));
+      const up = upStat(), upTxt = up && up.done < up.n && up.done + up.err < up.n ? 'Đang tải ảnh lên ' + up.done + '/' + up.n + '… (gửi được luôn)' : '';
+      const info = [S.app ? HT[S.app].n : '', cho && 'Cho: ' + cho, den && 'Đi: ' + den].filter(Boolean).join(' · ');
+      $('sb-s').textContent = S.decoding ? 'Đang đọc mã trong ảnh...' : upTxt || (late ? 'Lưu ý: đã quá giờ chốt — admin có thể xử lý sang hôm sau' : (info || 'Sẵn sàng gửi'));
     }
     async function submitReq(){
       if (S.sending) return;
@@ -2215,10 +2312,13 @@
       }
       if (S.decoding){ toast('Đang đọc mã trong ảnh, chờ vài giây rồi gửi nhé.'); return; }
       if (!HAS_GAS){ toast('Trang chưa nối máy chủ nên chưa gửi được.'); return; }
+      // gõ tay "Điều app" / "Phát app…" vào ô Điều cho ai → tính là Hình thức
+      const appTay = appOf($('f-cho').value);
+      if (appTay){ if (!S.app) S.app = appTay; $('f-cho').value = ''; renderApp(); renderQuick(); }
       S.sending = true; renderSendbar();
       const attach = $('f-attach').checked ? S.imgs.slice() : [];
       // mã chống gửi trùng theo nội dung: bấm gửi lại đúng yêu cầu đó (sau lỗi mạng) không tạo 2 bản
-      const tk = hashTok([APP.dev, S.loai, S.codes, attach.map(x => x.k + ':' + x.file.size), $('f-cho').value.trim(), $('f-den').value.trim(), $('f-gc').value.trim()]);
+      const tk = hashTok([APP.dev, S.loai, S.app, S.codes, attach.map(x => x.k + ':' + x.file.size), $('f-cho').value.trim(), $('f-den').value.trim(), $('f-gc').value.trim()]);
       try{
         // ảnh: phần lớn đã tải sẵn; còn lại tải song song (thử lại ảnh lỗi)
         if (attach.length){
@@ -2239,17 +2339,17 @@
         }
         busy(true, 'Đang gửi yêu cầu...', '', attach.length / (attach.length + 1));
         const payload = {
-          dev:APP.dev, ten:APP.me.ten, sdt:APP.me.sdt, loai:S.loai, ma:S.codes.slice(), anh:attach.map(x => x.drive),
+          dev:APP.dev, ten:APP.me.ten, sdt:APP.me.sdt, loai:S.loai, app:S.app, ma:S.codes.slice(), anh:attach.map(x => x.drive),
           cho:$('f-cho').value.trim(), den:$('f-den').value.trim(), gc:$('f-gc').value.trim(), tok:tk
         };
         const res = await runR('dpGuiYeuCau', payload);
         busy(true, 'Đã gửi!', '', 1);
-        pushRecent('cho', payload.cho); pushRecent('den', payload.den);
-        S.last = { id:res.id, loai:payload.loai, so:res.so, anh:res.anh, cho:payload.cho, den:payload.den, gc:payload.gc, t:res.t };
+        pushRecent('cho', payload.cho); pushRecent('den', payload.den); pushRecent('gc', payload.gc);
+        S.last = { id:res.id, loai:payload.loai, app:payload.app, so:res.so, anh:res.anh, cho:payload.cho, den:payload.den, gc:payload.gc, t:res.t };
         S.imgs.forEach(x => URL.revokeObjectURL(x.url));
-        S.codes = []; S.imgs = []; S.newFrom = -1; S.showAll = false;
+        S.codes = []; S.imgs = []; S.newFrom = -1; S.showAll = false; S.app = ''; S.qAll = {};
         $('f-cho').value = ''; $('f-den').value = ''; $('f-gc').value = ''; $('bad-note').hidden = true;
-        renderCodes(); renderImgs(); renderQuick(); saveDraft();
+        renderCodes(); renderImgs(); renderApp(); renderQuick(); saveDraft();
         sfx('done'); vib([60, 40, 120]);
         showDone();
         reload(true);
@@ -2263,7 +2363,9 @@
     function showDone(){
       const L = S.last;
       $('done-t').textContent = 'Đã gửi yêu cầu #' + L.id;
-      const rows = [['Phân loại', LOAI[L.loai].n], ['Số mã', fmt(L.so) + ' mã'], ['Ảnh gửi kèm', L.anh ? L.anh + ' ảnh' : 'Không'], ['Gửi lúc', whenText(L.t)]];
+      const rows = [['Phân loại', LOAI[L.loai].n]];
+      if (L.app && HT[L.app]) rows.push(['Hình thức', HT[L.app].n]);
+      rows.push(['Số mã', fmt(L.so) + ' mã'], ['Ảnh gửi kèm', L.anh ? L.anh + ' ảnh' : 'Không'], ['Gửi lúc', whenText(L.t)]);
       if (L.cho) rows.push(['Điều cho', L.cho]);
       if (L.den) rows.push(['Điều đi', L.den]);
       if (L.gc) rows.push(['Ghi chú', L.gc]);
@@ -2284,7 +2386,8 @@
     function dpApply(d, first){
       S.mine = d.dp || []; S.mineLoaded = true;
       if (!first) notifyChanges(); else notifyChanges(true);
-      renderMine(); renderQuick(); tick(); camMode();
+      $('attach-keep').textContent = '(tự xóa sau ' + keepTxt() + ')';
+      renderMine(); renderApp(); renderQuick(); tick(); camMode();
       if (S.imgs.length) upQueue();
     }
     function notifyChanges(quiet){
@@ -2299,7 +2402,7 @@
     function renderMine(){
       const act = S.mine.filter(r => r.tt === 'cho' || r.tt === 'duyet').length;
       const c = $('mine-cnt'); c.hidden = !act; c.textContent = act;
-      $('mine-sum').textContent = S.mine.length ? fmt(S.mine.length) + ' yêu cầu trong 7 ngày · ' + act + ' đang chờ xử lý' : 'Yêu cầu bạn đã gửi trong 7 ngày';
+      $('mine-sum').textContent = S.mine.length ? fmt(S.mine.length) + ' yêu cầu trong ' + keepTxt() + ' qua · ' + act + ' đang chờ xử lý' : 'Yêu cầu bạn đã gửi trong ' + keepTxt() + ' qua';
       badges();
       if (!HAS_GAS){ $('mine-list').innerHTML = '<div class="empty"><i class="fa-solid fa-eye"></i><b>Chế độ xem trước</b>Mở bằng link admin gửi để xem yêu cầu của bạn.</div>'; return; }
       if (!S.mine.length){ $('mine-list').innerHTML = '<div class="empty"><i class="fa-regular fa-paper-plane"></i><b>Chưa có yêu cầu nào</b>Yêu cầu bạn gửi từ máy này sẽ hiện ở đây cùng trạng thái duyệt.</div>'; return; }
@@ -2307,7 +2410,8 @@
         const L = LOAI[r.loai] || LOAI.phat, T = TT[r.tt] || TT.cho;
         const codes = r.ma.slice(0, 8).join(', ') + (r.ma.length > 8 ? ' … (+' + (r.ma.length - 8) + ')' : '');
         return '<article class="rq ' + L.c + '">' +
-          '<div class="r1"><span class="no">#' + esc(r.id) + '</span><span>' + whenText(r.t) + '</span><span class="badge ' + T.c + '"><i class="fa-solid ' + T.ic + '"></i> ' + T.n + '</span><span class="tg">' + L.n + '</span></div>' +
+          '<div class="r1"><span class="no">#' + esc(r.id) + '</span><span>' + whenText(r.t) + '</span><span class="badge ' + T.c + '"><i class="fa-solid ' + T.ic + '"></i> ' + T.n + '</span><span class="tg">' + L.n + '</span>' +
+            (HT[r.app] ? '<span class="tg tg-app"><i class="fa-solid ' + HT[r.app].ic + '"></i> ' + HT[r.app].n + '</span>' : '') + '</div>' +
           (r.ma.length ? '<div class="codes">' + esc(codes) + '</div>' : '') +
           '<div class="r3"><span><i class="fa-solid fa-barcode"></i> <b>' + fmt(r.so) + '</b> mã</span>' + (r.anh ? '<span><i class="fa-regular fa-image"></i> ' + r.anh + ' ảnh</span>' : '') +
           (r.cho ? '<span>Cho: <b>' + esc(r.cho) + '</b></span>' : '') + (r.den ? '<span>Đi: <b>' + esc(r.den) + '</b></span>' : '') + '</div>' +
