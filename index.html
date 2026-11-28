@@ -150,9 +150,11 @@
       if (!cur && !noBar) bar('setup');
     })();
   </script>
-  <title>Tiện ích công việc - Phiên bản 28.11.2</title>
+  <title>Tiện ích công việc - Phiên bản 29.11.1</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#EEF5FC">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
   <link rel="icon" type="image/png" sizes="192x192" href="admin-192.png">
   <link rel="apple-touch-icon" href="admin-180.png">
   <!-- Icon (Font Awesome – đã có sẵn trong dự án) -->
@@ -975,28 +977,31 @@
     .nav-badge.bump{ animation:dpBump .6s ease; }
     @keyframes dpBump{ 0%{ transform:scale(1); } 40%{ transform:scale(1.35); } 100%{ transform:scale(1); } }
     @media (min-width:1024px){ .app.collapsed .nav-item .nav-badge{ position:absolute; top:2px; right:6px; min-width:18px; height:18px; font-size:10.5px; padding:0 5px; } }
-    .bt-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 14px; margin-bottom:16px; }
+    /* Thanh mục con của Quản lí bưu tá: dạng tab gạch chân, gọn 1 hàng */
+    .bt-head{ display:flex; align-items:center; gap:8px 12px; margin-bottom:14px; padding:6px 8px 0; border-radius:var(--r-md); background:rgba(255,255,255,.94); border:1px solid var(--line); box-shadow:var(--shadow-sm); }
+    .bt-nav{ display:flex; gap:2px; flex:1; min-width:0; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+    .bt-nav::-webkit-scrollbar{ display:none; }
+    .bt-tab{ position:relative; flex:none; display:inline-flex; align-items:center; gap:7px; padding:10px 11px 13px; border:0; border-radius:10px 10px 0 0; background:transparent; color:var(--muted-strong); font-size:14px; font-weight:700; white-space:nowrap; cursor:pointer; }
+    .bt-tab i{ color:var(--muted); font-size:14px; }
+    .bt-tab:hover{ color:var(--navy); background:rgba(var(--accent-rgb),.06); }
+    .bt-tab.active{ color:var(--navy); }
+    .bt-tab.active i{ color:var(--blue); }
+    .bt-tab.active::after{ content:""; position:absolute; left:10px; right:10px; bottom:0; height:3px; border-radius:3px 3px 0 0; background:var(--blue); }
+    .bt-tab .slot-cnt{ margin-left:2px; }
+    .slot-cnt.mute{ background:#E8EEF6; color:var(--muted-strong); }
     .bt-soon{ font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:99px; background:#FFF3DC; color:#9A6200; }
-    .bt-pane{ display:flex; flex-direction:column; gap:16px; }
-    #dp-main{ display:flex; flex-direction:column; gap:16px; }
+    .bt-pane{ display:flex; flex-direction:column; gap:14px; }
+    #dp-main{ display:flex; flex-direction:column; gap:12px; }
     #dp-main[hidden]{ display:none !important; }
-    .dp-sync{ display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:600; color:var(--muted-strong); padding:4px 4px 4px 12px; border-radius:999px; background:#fff; border:1px solid var(--line); }
-    .dp-sync .dot{ width:9px; height:9px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px rgba(22,167,121,.18); flex:none; }
+    .dp-sync{ flex:none; display:inline-flex; align-items:center; gap:8px; margin-bottom:6px; font-size:12.5px; font-weight:600; color:var(--muted-strong); padding:3px 3px 3px 12px; border-radius:999px; background:#F6F9FD; border:1px solid var(--line); white-space:nowrap; }
+    .dp-sync .dot{ width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px rgba(22,167,121,.18); flex:none; }
     .dp-sync.busy .dot{ background:var(--warn); box-shadow:0 0 0 3px rgba(240,163,47,.2); animation:dpBlink 1s ease infinite; }
     .dp-sync.err .dot{ background:var(--err); box-shadow:0 0 0 3px rgba(239,71,111,.18); }
-    .dp-sync .btn{ min-height:32px; border-radius:999px; }
+    .dp-sync .btn{ min-height:30px; width:30px; border-radius:999px; }
     @keyframes dpBlink{ 50%{ opacity:.35; } }
 
-    .dp-linkcard{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; padding:16px 18px; background:linear-gradient(135deg,#fff 0%,var(--blue-soft) 140%); }
-    .dp-link-l{ display:flex; align-items:center; gap:12px; flex:1 1 300px; min-width:0; }
-    .dp-link-l b{ display:block; font-size:15px; color:var(--navy); }
-    .dp-link-l .hint{ display:block; line-height:1.45; }
-    .dp-link-ic{ width:44px; height:44px; flex:none; border-radius:14px; display:grid; place-items:center; font-size:18px; color:var(--on-accent); background:linear-gradient(135deg,var(--accent-light),var(--accent-deep)); }
-    .dp-link-r{ display:flex; flex-direction:column; gap:8px; flex:1 1 360px; min-width:0; }
     .dp-url{ display:block; min-width:0; padding:9px 12px; border-radius:12px; background:#fff; border:1px dashed #B9D2EC; font-family:var(--mono); font-size:12.5px; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .dp-link-btns{ display:flex; flex-wrap:wrap; gap:8px; }
-    .dp-linkcard .bb-warn{ flex-basis:100%; }
-    .dp-kind{ display:inline-flex; align-items:center; gap:6px; margin-top:7px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; color:var(--muted-strong); background:#fff; border:1px solid var(--line); }
+    .dp-kind{ display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; color:var(--muted-strong); background:#fff; border:1px solid var(--line); }
     .dp-kind.ok{ color:#05694A; background:#E7FBF2; border-color:#A7EBCD; }
     .dp-lm{ flex-basis:100%; min-width:0; max-width:100%; display:flex; flex-direction:column; gap:8px; padding-top:12px; border-top:1px dashed #C9DCEF; }
     .dp-lm-row{ display:flex; align-items:center; gap:10px 12px; flex-wrap:wrap; min-width:0; }
@@ -1007,79 +1012,101 @@
     .dp-lm-b{ display:flex; gap:6px; flex-wrap:wrap; margin-left:auto; }
     .dp-url.sm{ display:block; max-width:100%; margin-top:4px; padding:4px 8px; font-size:11.5px; border-radius:8px; }
 
-    .dp-stats{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
-    .dp-tile{ position:relative; overflow:hidden; text-align:left; display:flex; flex-direction:column; gap:3px; padding:14px 16px 14px 20px; border-radius:var(--r-md); background:rgba(255,255,255,.95); border:1.5px solid var(--line); box-shadow:var(--shadow-sm); transition:border-color .15s ease, box-shadow .15s ease, transform .1s ease; }
-    .dp-tile:active{ transform:scale(.99); }
-    .dp-tile::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--pc); }
-    .dp-tile .k{ display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--muted-strong); }
-    .dp-tile .k i{ color:var(--pc); }
-    .dp-tile .n{ font-size:28px; font-weight:800; color:var(--navy); line-height:1.12; letter-spacing:-.02em; }
-    .dp-tile .s{ font-size:12px; color:var(--muted-strong); display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; }
-    .dp-tile:hover{ border-color:var(--pc); }
-    .dp-tile.on{ border-color:var(--pc); background:var(--pc-soft); box-shadow:0 10px 22px -16px rgba(18,59,104,.7); }
-    .dp-dl{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:99px; background:#FFE6F0; color:#B0004A; white-space:nowrap; }
+    /* Dải số việc cần làm: 1 khối, các ô ngăn bằng vạch mảnh (bấm để lọc nhanh) */
+    .dp-stats{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border:1px solid var(--line); border-radius:var(--r-md); background:rgba(255,255,255,.96); box-shadow:var(--shadow-sm); overflow:hidden; }
+    .dp-tile{ position:relative; min-width:0; text-align:left; display:flex; flex-direction:column; gap:3px; padding:11px 14px 12px; border:0; border-right:1px solid var(--line); background:transparent; cursor:pointer; transition:background-color .15s ease; }
+    .dp-tile:last-child{ border-right:0; }
+    .dp-tile .k{ display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--muted-strong); white-space:nowrap; }
+    .dp-tile .k i{ width:22px; height:22px; flex:none; border-radius:7px; display:grid; place-items:center; font-size:11px; color:#fff; background:var(--pc); }
+    .play .k i, .dp-tile.play .k i{ color:#2B1D00; }
+    .dp-tile .v{ display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; }
+    .dp-tile .n{ font-size:24px; font-weight:800; color:var(--navy); line-height:1.1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+    .dp-tile .s{ font-size:12px; color:var(--muted-strong); display:inline-flex; flex-wrap:wrap; gap:4px 8px; align-items:center; }
+    .dp-tile:hover{ background:#F6F9FD; }
+    .dp-tile.on{ background:var(--pc-soft); box-shadow:inset 0 -3px 0 var(--pc); }
+    .dp-dl{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:99px; background:#FFE6F0; color:#B0004A; white-space:nowrap; }
     .dp-dl.hot{ background:#E0005A; color:#fff; animation:dpPulse 1.6s ease infinite; }
     .dp-dl.late{ background:#E8EEF6; color:#47607A; }
+    .dp-dl.sm{ padding:2px 7px; font-size:11px; }
     @keyframes dpPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(224,0,90,.5); } 50%{ box-shadow:0 0 0 6px rgba(224,0,90,0); } }
 
-    .dp-tools{ display:flex; flex-wrap:wrap; gap:10px 12px; align-items:flex-end; padding:14px; border:1px solid var(--line); border-radius:var(--r-md); background:rgba(255,255,255,.95); box-shadow:var(--shadow-sm); }
-    .dp-f{ display:flex; flex-direction:column; gap:4px; min-width:140px; flex:1 1 140px; }
-    .dp-f label{ font-size:12px; font-weight:700; color:var(--muted-strong); }
-    .dp-f .field{ min-height:40px; padding:8px 12px; font-size:14px; }
-    .dp-f-view{ flex:0 0 auto; }
-    .dp-view .seg-btn{ padding:7px 12px; font-size:13px; }
-    .dp-tools-foot{ flex-basis:100%; display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding-top:10px; border-top:1px dashed var(--line); }
-    .dp-count{ font-size:13px; font-weight:600; color:var(--muted-strong); margin-right:auto; }
+    /* Thanh lọc: các ô chọn gọn có nhãn nhỏ phía trên, 1 hàng trên máy tính */
+    .dp-tools{ display:flex; flex-direction:column; gap:8px; padding:10px 12px; border:1px solid var(--line); border-radius:var(--r-md); background:rgba(255,255,255,.96); box-shadow:var(--shadow-sm); }
+    .dp-tools-row{ display:flex; align-items:center; gap:8px 10px; }
+    .dp-fx{ flex:1; min-width:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .dp-sel{ position:relative; flex:1 1 104px; min-width:100px; max-width:230px; display:flex; flex-direction:column; justify-content:center; min-height:44px; padding:4px 26px 4px 11px; border:1px solid var(--line); border-radius:12px; background:#F8FBFF; cursor:pointer; transition:border-color .15s ease, background-color .15s ease; }
+    .dp-sel > span{ font-size:11px; font-weight:700; color:var(--muted); line-height:1.25; }
+    .dp-sel select{ -webkit-appearance:none; appearance:none; width:100%; min-width:0; padding:0; border:0; background:transparent; font:inherit; font-size:13.5px; font-weight:700; color:var(--navy); line-height:1.3; outline:none; cursor:pointer; text-overflow:ellipsis; }
+    .dp-sel::after{ content:""; position:absolute; right:11px; top:50%; width:7px; height:7px; margin-top:-2px; border-right:2px solid var(--muted-strong); border-bottom:2px solid var(--muted-strong); transform:translateY(-50%) rotate(45deg); pointer-events:none; }
+    .dp-sel:hover{ border-color:#BCD3EA; }
+    .dp-sel:focus-within{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(var(--accent-rgb),.15); }
+    .dp-sel.on{ border-color:rgba(var(--accent-rgb),.55); background:var(--blue-soft); }
+    .dp-ftoggle{ display:none; }
+    .dp-view{ flex:none; margin:0 !important; }
+    .dp-view .seg-btn{ padding:8px 12px; font-size:13px; }
+    .dp-tools-foot{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; font-size:13px; }
+    .dp-count{ font-weight:600; color:var(--muted-strong); margin-right:auto; }
     .dp-count b{ color:var(--navy); }
+    .dp-snd{ display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--muted-strong); cursor:pointer; user-select:none; }
+    .dp-snd input{ width:16px; height:16px; accent-color:var(--blue); }
+    .dp-snd i{ color:var(--muted); }
+    .dp-tools-foot .btn{ min-height:32px; }
 
-    .dp-grp{ display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
-    .dp-gh{ position:sticky; top:8px; z-index:6; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:10px 12px; border-radius:var(--r-sm); background:var(--pc-soft); color:var(--pc-ink); border:1px solid rgba(0,0,0,.05); box-shadow:0 6px 16px -14px rgba(18,59,104,.6); }
-    .dp-gh .ic{ width:34px; height:34px; flex:none; border-radius:11px; display:grid; place-items:center; background:var(--pc); color:#fff; font-size:15px; }
+    .dp-grp{ display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+    .dp-gh{ position:sticky; top:8px; z-index:6; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:8px 10px; border-radius:var(--r-sm); background:var(--pc-soft); color:var(--pc-ink); border:1px solid rgba(0,0,0,.05); box-shadow:0 6px 16px -14px rgba(18,59,104,.6); }
+    .dp-gh .ic{ width:30px; height:30px; flex:none; border-radius:9px; display:grid; place-items:center; background:var(--pc); color:#fff; font-size:14px; }
     .play .dp-gh .ic{ color:#2B1D00; }
     .dp-gh b{ font-size:15px; }
     .dp-gh .meta{ font-size:12.5px; font-weight:600; opacity:.92; }
     .dp-gh .sp{ flex:1; }
-    .dp-gh .btn{ min-height:32px; }
+    .dp-gh .btn{ min-height:30px; }
     .dp-gh .check{ font-size:12.5px; font-weight:700; }
 
-    .dp-card{ display:flex; gap:12px; padding:14px 16px; border-radius:var(--r-md); background:#fff; border:1px solid var(--line); border-left:5px solid var(--pc); box-shadow:var(--shadow-sm); transition:box-shadow .15s ease, background-color .2s ease; }
+    .dp-card{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:6px 12px; align-items:start; padding:11px 12px 11px 12px; border-radius:var(--r-sm); background:#fff; border:1px solid var(--line); border-left:4px solid var(--pc); box-shadow:var(--shadow-sm); transition:box-shadow .15s ease, background-color .2s ease; }
     .dp-card.sel{ box-shadow:0 0 0 2px var(--blue), var(--shadow-sm); background:#FAFDFF; }
     .dp-card.tt-xong, .dp-card.tt-tuchoi{ background:#FBFCFE; }
     .dp-card.tt-xong .dp-codes, .dp-card.tt-tuchoi .dp-codes{ opacity:.75; }
     .dp-card.fresh{ animation:dpFresh 3s ease; }
     @keyframes dpFresh{ 0%,30%{ background:#FFF7D6; } 100%{ background:#fff; } }
-    .dp-ck{ padding-top:2px; flex:none; }
-    .dp-ck input{ width:20px; height:20px; accent-color:var(--blue); cursor:pointer; }
-    .dp-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:8px; }
-    .dp-l1, .dp-l2, .dp-l3{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; font-size:13px; color:var(--muted-strong); }
-    .dp-no{ font-family:var(--mono); font-weight:800; color:var(--navy); font-size:14.5px; }
+    .dp-ck{ padding-top:3px; flex:none; }
+    .dp-ck input{ width:19px; height:19px; accent-color:var(--blue); cursor:pointer; }
+    .dp-body{ min-width:0; display:flex; flex-direction:column; gap:6px; }
+    .dp-l1, .dp-l2{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; font-size:13px; color:var(--muted-strong); }
+    .dp-no{ font-family:var(--mono); font-weight:800; color:var(--navy); font-size:14px; }
     .dp-time{ font-weight:600; }
+    .dp-l1 .badge{ padding:3px 9px; font-size:11.5px; }
     .dp-tag{ font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:99px; background:var(--pc-soft); color:var(--pc-ink); }
     .dp-app{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; padding:2px 10px; border-radius:99px; border:1.5px solid currentColor; background:#fff; white-space:nowrap; }
     .dp-app small{ font-weight:600; }
     .dp-app.a-dieu{ color:#1D4ED8; } .dp-app.a-phat{ color:#6D28D9; }
-    .dp-l2 b, .dp-l3 b{ color:var(--navy); }
-    .dp-l2 i, .dp-l3 i{ color:var(--muted); margin-right:2px; }
+    .dp-l2 b{ color:var(--navy); }
+    .dp-l2 i{ color:var(--muted); margin-right:2px; }
+    .dp-l2 .who b{ font-size:14px; }
     .dp-dup{ color:#B45309 !important; font-weight:700; }
     .dp-dup i{ color:#B45309 !important; }
-    .dp-codes{ display:flex; flex-wrap:wrap; gap:6px; }
-    .dp-code{ font-family:var(--mono); font-size:13px; font-weight:600; padding:4px 9px; border-radius:9px; background:#F1F6FC; border:1px solid #DCE7F3; color:var(--navy); cursor:copy; }
+    .dp-codes{ display:flex; flex-wrap:wrap; gap:5px; }
+    .dp-code{ font-family:var(--mono); font-size:13px; font-weight:600; padding:3px 8px; border-radius:8px; background:#F1F6FC; border:1px solid #DCE7F3; color:var(--navy); cursor:copy; }
     .dp-code:hover{ background:var(--blue-soft); border-color:#B9D6F2; }
     .dp-code.dup{ background:#FFF4DA; border-color:#F6DDA6; }
-    .dp-more{ font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:9px; color:var(--blue-dark); background:var(--blue-soft); }
-    .dp-nocode{ font-size:13px; color:#8A5A00; background:#FFF8E8; border:1px dashed #F6DDA6; border-radius:10px; padding:6px 10px; align-self:flex-start; }
-    .dp-l3 .gc{ flex-basis:100%; font-style:italic; color:#47607A; }
-    .dp-xl{ font-size:13px; padding:8px 12px; border-radius:10px; background:#F4F7FB; color:#47607A; }
+    .dp-more{ font-size:12.5px; font-weight:700; padding:3px 9px; border-radius:8px; color:var(--blue-dark); background:var(--blue-soft); }
+    .dp-nocode{ font-size:13px; color:#8A5A00; background:#FFF8E8; border:1px dashed #F6DDA6; border-radius:10px; padding:5px 10px; align-self:flex-start; }
+    .dp-gc{ font-size:13px; font-style:italic; color:#47607A; }
+    .dp-gc i{ color:var(--muted); margin-right:4px; }
+    .dp-xl{ font-size:13px; padding:6px 10px; border-radius:9px; background:#F4F7FB; color:#47607A; }
     .dp-xl.err{ background:#FFF1F4; color:#B3254A; }
-    .dp-acts{ display:flex; flex-wrap:wrap; gap:8px; }
-    .dp-extra{ display:flex; flex-direction:column; gap:10px; padding-top:10px; border-top:1px dashed var(--line); }
+    .dp-acts{ display:flex; flex-wrap:nowrap; align-items:center; gap:6px; }
+    .dp-acts .btn{ min-height:34px; }
+    .dp-acts .btn-icon{ width:34px; padding:0; }
+    .dp-acts .btn.on{ background:var(--blue-soft); border-color:rgba(var(--accent-rgb),.4); color:var(--navy); }
+    .dp-extra{ display:flex; flex-direction:column; gap:10px; margin-top:4px; padding-top:10px; border-top:1px dashed var(--line); }
     .dp-imgs{ display:flex; flex-wrap:wrap; gap:8px; }
-    .dp-thumb{ width:88px; height:88px; border-radius:12px; background:#E8EEF6 center/cover no-repeat; border:1px solid var(--line); position:relative; overflow:hidden; }
+    .dp-thumb{ width:84px; height:84px; border-radius:12px; background:#E8EEF6 center/cover no-repeat; border:1px solid var(--line); position:relative; overflow:hidden; }
     .dp-thumb .ld{ position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:16px; }
     .dp-thumb.ok .ld{ display:none; }
     .dp-note{ display:flex; gap:8px; flex-wrap:wrap; }
     .dp-note .field{ flex:1 1 220px; min-height:38px; padding:7px 12px; font-size:13.5px; }
-    .dp-extra-acts{ display:flex; flex-wrap:wrap; gap:8px; }
+    .dp-extra-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .dp-extra-acts .hint{ flex-basis:100%; }
 
     .dp-bulk{ position:sticky; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:25; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px 12px 10px 16px; border-radius:18px; background:var(--navy); color:#fff; box-shadow:0 18px 40px -14px rgba(18,59,104,.75); }
     .dp-bulk b{ margin-right:auto; font-size:14px; }
@@ -1125,6 +1152,71 @@
     .dp-cfg-grid textarea.field{ min-height:7rem; }
     .dp-cfg-foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px 18px; }
 
+    /* Trang Link & cài đặt: mục lục bên trái, các khối cài đặt bên phải */
+    .cd-layout{ display:grid; grid-template-columns:200px minmax(0,1fr); gap:16px; align-items:start; }
+    .cd-layout[hidden]{ display:none !important; }
+    .cd-nav{ display:flex; flex-direction:column; gap:2px; padding:8px; border-radius:var(--r-md); background:rgba(255,255,255,.94); border:1px solid var(--line); box-shadow:var(--shadow-sm); }
+    .cd-nav a{ display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:10px; color:var(--muted-strong); font-size:13.5px; font-weight:700; text-decoration:none; white-space:nowrap; }
+    .cd-nav a i{ width:18px; text-align:center; color:var(--blue); }
+    .cd-nav a:hover, .cd-nav a.on{ background:var(--blue-soft); color:var(--navy); }
+    .cd-body{ min-width:0; display:flex; flex-direction:column; gap:14px; }
+    .cd-sec{ padding:18px 20px; scroll-margin-top:24px; }
+    .cd-sec.flash{ animation:cdFlash 1.4s ease; }
+    @keyframes cdFlash{ 0%,35%{ box-shadow:0 0 0 3px rgba(var(--accent-rgb),.35); } 100%{ box-shadow:var(--shadow-sm); } }
+    .cd-sec-h{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-bottom:8px; }
+    .cd-sec-h h3{ margin:0; font-size:16px; font-weight:800; color:var(--navy); }
+    .cd-sec-h h3 .hint{ font-weight:600; }
+    .cd-sec > .hint{ margin:0 0 4px; }
+    .cd-sec-f{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); }
+    .cd-sec-f .hint{ flex:1 1 260px; }
+    .cd-url{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
+    .cd-url .dp-url{ flex:1 1 300px; }
+    .cd-url-btns{ display:flex; flex-wrap:wrap; gap:8px; }
+    .cd-sec .dp-lm{ margin-top:14px; }
+    .cd-sec .dp-cfg-grid{ padding:0; }
+    .cd-sec .ap-gh{ margin-top:10px; }
+    .cd-adv{ margin-top:12px; }
+    .cd-adv > summary{ cursor:pointer; font-size:13px; font-weight:700; color:var(--muted-strong); }
+    .cd-adv[open] > summary{ margin-bottom:8px; }
+
+    /* Trang Người dùng */
+    .nd-card{ padding:18px 20px; }
+    .nd-head{ display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px 14px; }
+    .nd-title h3{ margin:0 0 2px; font-size:16px; font-weight:800; color:var(--navy); }
+    .nd-acts{ display:flex; gap:8px; }
+    .nd-filter{ display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 12px; }
+    .nd-filter:empty{ display:none; }
+    .nd-chip{ display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:0 12px; border-radius:99px; border:1px solid var(--line); background:#fff; font-size:12.5px; font-weight:700; color:var(--muted-strong); cursor:pointer; }
+    .nd-chip b{ font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .nd-chip.on{ background:var(--navy); border-color:var(--navy); color:#fff; }
+    .nd-chip.on b{ color:#C9D8EA; }
+    .nd-tbl-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:var(--r-sm); }
+    .nd-tbl{ width:100%; border-collapse:collapse; font-size:13.5px; min-width:760px; }
+    .nd-tbl th{ text-align:left; font-size:12px; font-weight:700; color:var(--muted-strong); padding:9px 12px; background:#F4F8FD; white-space:nowrap; }
+    .nd-tbl td{ padding:9px 12px; border-top:1px solid #E7EEF7; color:#2A3F5E; vertical-align:middle; }
+    .nd-tbl tr:hover td{ background:#FAFCFF; }
+    .nd-who{ display:flex; align-items:center; gap:10px; min-width:0; }
+    .nd-av{ position:relative; width:36px; height:36px; flex:none; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:800; color:var(--on-accent); background:linear-gradient(135deg,var(--accent-light),var(--accent-deep)); }
+    .nd-av.on::after{ content:""; position:absolute; right:-1px; bottom:-1px; width:11px; height:11px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 2px #fff; }
+    .nd-who b{ display:block; color:var(--navy); font-size:14px; }
+    .nd-who small{ display:block; font-size:12px; color:var(--muted); }
+    .nd-tel{ font-family:var(--mono); font-weight:600; color:var(--navy); text-decoration:none; white-space:nowrap; }
+    .nd-tel:hover{ text-decoration:underline; }
+    .nd-ca{ display:inline-block; font-size:12px; font-weight:800; padding:3px 9px; border-radius:99px; white-space:nowrap; }
+    .nd-ca.cn{ background:#123B68; color:#fff; } .nd-ca.s{ background:#FFE08A; color:#5C4200; } .nd-ca.c{ background:#EDE4FF; color:#5B21B6; } .nd-ca.n{ background:#FFE8EE; color:#C42B50; }
+    .nd-seen{ font-size:12.5px; color:var(--muted-strong); white-space:nowrap; }
+    .nd-seen.on{ color:#05694A; font-weight:700; }
+    .nd-tbl .ac{ width:1%; white-space:nowrap; text-align:right; }
+    .nd-tbl .btn-icon{ width:32px; min-height:32px; padding:0; }
+    .nd-muted{ color:#9AA8BA; }
+    .nd-cards{ display:none; }
+    .nd-vt-q{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+    .nd-vt-q button{ min-height:30px; padding:0 11px; border-radius:99px; border:1px solid var(--line); background:#fff; font-size:12.5px; font-weight:700; color:var(--muted-strong); }
+    .nd-vt-q button.on{ background:var(--navy); border-color:var(--navy); color:#fff; }
+    .nd-form{ display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; }
+    .nd-form .full{ grid-column:1 / -1; }
+    .nd-meta{ font-size:12px; color:var(--muted); }
+
     .dp-qrbox{ padding:16px; border-radius:22px; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-sm); }
     .dp-qrbox canvas, .dp-qrbox img{ display:block; width:240px !important; height:240px !important; image-rendering:pixelated; }
     .dp-reasons{ display:flex; flex-wrap:wrap; gap:6px; }
@@ -1150,24 +1242,47 @@
       #dp-print-root img{ width:360px; height:360px; margin:22px auto; display:block; image-rendering:pixelated; }
       #dp-print-root ol{ text-align:left; display:inline-block; font-size:16px; line-height:1.9; margin-top:10px; }
     }
-    @media (max-width:1279px){ .dp-stats{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media (max-width:900px){ .dp-sumgrid{ grid-template-columns:1fr; } .dp-cfg-grid{ grid-template-columns:1fr; } }
-    @media (max-width:640px){
-      .dp-stats{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-      .dp-tile{ padding:12px 12px 12px 16px; }
-      .dp-tile .n{ font-size:23px; }
-      .dp-card{ padding:12px; gap:10px; }
-      .dp-acts .btn{ flex:1 1 auto; }
-      .dp-f{ flex:1 1 44%; min-width:0; }
-      .dp-f-view{ flex-basis:100%; }
-      .dp-view{ display:flex; }
-      .dp-view .seg-btn{ flex:1; justify-content:center; }
+    @media (max-width:1100px){
+      .dp-card{ grid-template-columns:auto minmax(0,1fr); }
+      .dp-acts{ grid-column:2; flex-wrap:wrap; }
+    }
+    @media (max-width:1023px){
+      .cd-layout{ grid-template-columns:1fr; }
+      .cd-nav{ flex-direction:row; overflow-x:auto; scrollbar-width:none; padding:6px; }
+      .cd-nav::-webkit-scrollbar{ display:none; }
+    }
+    @media (max-width:900px){ .dp-sumgrid{ grid-template-columns:1fr; } .dp-cfg-grid{ grid-template-columns:1fr; } .nd-form{ grid-template-columns:1fr; } }
+    @media (max-width:720px){
+      .bt-head{ flex-direction:column; align-items:stretch; padding:4px 4px 0; gap:0; }
+      .bt-tab{ padding:10px 11px 12px; font-size:13.5px; }
+      .dp-sync{ align-self:flex-start; margin:4px 4px 8px; }
+      .dp-stats{ display:flex; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; }
+      .dp-stats::-webkit-scrollbar{ display:none; }
+      .dp-tile{ flex:0 0 auto; min-width:142px; scroll-snap-align:start; padding:10px 12px; }
+      .dp-tile .n{ font-size:21px; }
+      .dp-tools{ padding:8px; }
+      .dp-tools-row{ flex-wrap:wrap; }
+      .dp-ftoggle{ display:inline-flex; }
+      .dp-fx{ display:none; flex-basis:100%; order:3; }
+      .dp-tools.open .dp-fx{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+      .dp-tools.open .dp-ftoggle{ background:var(--blue-soft); }
+      .dp-sel{ max-width:none; }
+      .dp-view{ margin-left:auto !important; }
+      .dp-card{ padding:10px; gap:6px 10px; }
+      .dp-acts .btn:not(.btn-icon){ flex:1 1 auto; }
       .dp-gh{ top:6px; }
       .dp-gh .meta{ flex-basis:100%; order:5; }
-      .dp-link-btns .btn{ flex:1 1 auto; }
-      .bt-head .seg{ width:100%; }
-      .bt-head .seg-btn{ flex:1; justify-content:center; padding:10px 8px; }
-      .dp-sync{ width:100%; justify-content:space-between; }
+      .cd-sec, .nd-card{ padding:14px; }
+      .nd-tbl-wrap{ display:none; }
+      .nd-cards{ display:flex; flex-direction:column; gap:8px; }
+      .nd-c{ display:flex; gap:10px; padding:10px; border:1px solid var(--line); border-radius:var(--r-sm); background:#fff; }
+      .nd-c .tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; font-size:13px; color:var(--muted-strong); }
+      .nd-c .tx b{ font-size:14.5px; color:var(--navy); }
+      .nd-c .row{ display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; }
+      .nd-c .acts{ display:flex; flex-direction:column; gap:6px; }
+    }
+    @media (max-width:640px){
+      .dp-sumgrid .card{ padding:14px; }
     }
     /* =====================================================================
        QUẢN LÍ BƯU TÁ — LỊCH LÀM VIỆC / BIÊN BẢN BƯU TÁ / QUYỀN & THÔNG BÁO
@@ -1277,6 +1392,7 @@
       .ap-bbt .ap-dk-a{ width:100%; justify-content:flex-start; }
       .ap-week-acts .btn{ flex:1 1 auto; }
     }
+    #ap-cfm.modal-back{ z-index:120; }   /* hộp xác nhận luôn nổi trên hộp thoại khác (VD: xóa người dùng từ hộp sửa) */
     /* ---- Biên bản: quét nhanh, nhắc kiểm tra, dữ liệu phiên trước ---- */
     .bb-bigscan{ width:100%; min-height:66px; flex-direction:column; gap:3px; font-size:15px; border-radius:18px; white-space:normal; text-align:center; }
     .bb-bigscan span{ display:inline-flex; align-items:center; gap:8px; }
@@ -1375,7 +1491,7 @@
       <div class="side-foot">
         <button type="button" class="btn btn-secondary side-theme" onclick="openTheme()" title="Tùy chỉnh giao diện"><i class="fa-solid fa-palette"></i><span>Tùy chỉnh giao diện</span></button>
         <div class="support">
-          <div><b>Phiên bản 28.11.2</b></div>
+          <div><b>Phiên bản 29.11.1</b></div>
           <div class="row"><span id="side-mode" class="badge b-ok"><i class="fa-solid fa-circle-check"></i> Apps Script</span></div>
           <div class="row" style="justify-content:flex-start">Tìm nhanh: <kbd>Ctrl</kbd><kbd>K</kbd></div>
         </div>
@@ -1396,7 +1512,7 @@
           <div class="tb-chips">
             <span class="chip"><i class="fa-regular fa-clock" style="color:var(--blue)"></i><span id="clock-text" class="mono">--:--:--</span></span>
             <span class="chip"><span class="dot" id="mode-dot"></span><span id="mode-text">Apps Script</span></span>
-            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 28.11.2</span>
+            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 29.11.1</span>
           </div>
         </div>
 
@@ -1422,9 +1538,8 @@
             <button id="tb-bb-xlsx" onclick="bbExportXlsx()" class="btn btn-success btn-sm" disabled><span class="idle"><i class="fa-solid fa-file-excel"></i> Xuất Excel</span><i class="fa-solid fa-spinner fa-spin spin"></i></button>
           </div>
           <div class="tool-group" data-toolbar="tab-buuta" hidden>
-            <button onclick="dpSync(true)" class="btn btn-secondary btn-sm"><i class="fa-solid fa-rotate"></i> Đồng bộ</button>
-            <button onclick="dpOpenQR()" class="btn btn-secondary btn-sm"><i class="fa-solid fa-qrcode"></i> QR cho bưu tá</button>
-            <button onclick="dpExport()" class="btn btn-success btn-sm"><i class="fa-solid fa-file-excel"></i> Xuất Excel</button>
+            <button onclick="dpOpenQR()" class="btn btn-secondary btn-sm" id="tb-bt-link"><i class="fa-solid fa-qrcode"></i> Link &amp; QR cho bưu tá</button>
+            <button onclick="btExport()" class="btn btn-success btn-sm" id="tb-bt-xls"><i class="fa-solid fa-file-excel"></i> Xuất Excel</button>
           </div>
           <div class="tool-group" data-toolbar="tab-baocao" hidden>
             <button id="tb-rp-copy" onclick="copyReport(curSub)" class="btn btn-secondary btn-sm" disabled><i class="fa-solid fa-copy"></i> Sao chép bảng</button>
@@ -1837,122 +1952,84 @@
         <!-- ===================== TAB 5: QUẢN LÍ BƯU TÁ ===================== -->
         <section id="tab-buuta" class="tab-content fade-in" hidden>
           <div class="bt-head">
-            <div class="seg" role="tablist" aria-label="Quản lí bưu tá" style="margin-bottom:0">
-              <button type="button" class="seg-btn active" data-bt="dp" onclick="btSub('dp')" role="tab"><i class="fa-solid fa-route"></i> Điều phối <span class="slot-cnt" id="bt-cnt" hidden>0</span></button>
-              <button type="button" class="seg-btn" data-bt="lich" onclick="btSub('lich')" role="tab"><i class="fa-regular fa-calendar-days"></i> Lịch làm việc <span class="slot-cnt" id="bt-lich-cnt" hidden>0</span></button>
-              <button type="button" class="seg-btn" data-bt="bbt" onclick="btSub('bbt')" role="tab"><i class="fa-solid fa-file-signature"></i> Biên bản bưu tá <span class="slot-cnt" id="bt-bbt-cnt" hidden>0</span></button>
-              <button type="button" class="seg-btn" data-bt="app" onclick="btSub('app')" role="tab"><i class="fa-solid fa-toggle-on"></i> Quyền &amp; thông báo</button>
-            </div>
-            <div class="dp-sync" id="dp-sync" hidden><span class="dot"></span><span id="dp-sync-t">Đang kết nối...</span><button type="button" class="btn btn-secondary btn-sm" onclick="dpSync(true)" id="dp-sync-btn"><i class="fa-solid fa-rotate"></i> Đồng bộ</button></div>
+            <nav class="bt-nav" role="tablist" aria-label="Quản lí bưu tá">
+              <button type="button" class="bt-tab active" data-bt="dp" onclick="btSub('dp')" role="tab" aria-selected="true"><i class="fa-solid fa-route"></i><span>Điều phối</span><span class="slot-cnt" id="bt-cnt" hidden>0</span></button>
+              <button type="button" class="bt-tab" data-bt="lich" onclick="btSub('lich')" role="tab" aria-selected="false"><i class="fa-regular fa-calendar-days"></i><span>Lịch làm việc</span><span class="slot-cnt" id="bt-lich-cnt" hidden>0</span></button>
+              <button type="button" class="bt-tab" data-bt="bbt" onclick="btSub('bbt')" role="tab" aria-selected="false"><i class="fa-solid fa-file-signature"></i><span>Biên bản</span><span class="slot-cnt" id="bt-bbt-cnt" hidden>0</span></button>
+              <button type="button" class="bt-tab" data-bt="nd" onclick="btSub('nd')" role="tab" aria-selected="false"><i class="fa-solid fa-address-book"></i><span>Người dùng</span><span class="slot-cnt mute" id="bt-nd-cnt" hidden>0</span></button>
+              <button type="button" class="bt-tab" data-bt="tb" onclick="btSub('tb')" role="tab" aria-selected="false"><i class="fa-solid fa-bullhorn"></i><span>Thông báo</span></button>
+              <button type="button" class="bt-tab" data-bt="cd" onclick="btSub('cd')" role="tab" aria-selected="false"><i class="fa-solid fa-gear"></i><span>Link &amp; cài đặt</span></button>
+            </nav>
+            <div class="dp-sync" id="dp-sync" hidden><span class="dot"></span><span id="dp-sync-t">Đang kết nối...</span><button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="dpSync(true)" id="dp-sync-btn" title="Đồng bộ ngay" aria-label="Đồng bộ ngay"><i class="fa-solid fa-rotate"></i></button></div>
           </div>
 
-          <!-- ============ ĐIỀU PHỐI ============ -->
+          <!-- ============ ĐIỀU PHỐI (chỉ hàng đợi yêu cầu) ============ -->
           <div id="bt-dp" class="bt-pane">
             <div id="dp-gate"></div>
 
             <div id="dp-main" hidden>
-              <!-- Link cho bưu tá -->
-              <div class="card dp-linkcard">
-                <div class="dp-link-l">
-                  <span class="dp-link-ic"><i class="fa-solid fa-link"></i></span>
-                  <div style="min-width:0">
-                    <b>Link gửi yêu cầu cho bưu tá</b>
-                    <span class="hint">Gửi link hoặc mã QR vào nhóm của bưu tá. Họ dán / quét / chụp mã → chọn loại → gửi. Yêu cầu hiện ngay ở đây.</span>
-                    <span id="dp-link-kind"></span>
-                  </div>
-                </div>
-                <div class="dp-link-r">
-                  <code class="dp-url" id="dp-url">—</code>
-                  <div class="dp-link-btns">
-                    <button type="button" class="btn btn-primary btn-sm" onclick="dpCopyLink()"><i class="fa-solid fa-copy"></i> Sao chép link</button>
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="dpOpenQR()"><i class="fa-solid fa-qrcode"></i> Mã QR</button>
-                    <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="dpOpenLink()" title="Mở thử trang bưu tá" aria-label="Mở thử trang bưu tá"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
-                    <button type="button" class="btn btn-secondary btn-sm btn-icon" id="dp-share-btn" onclick="dpShareLink()" title="Chia sẻ" aria-label="Chia sẻ link" hidden><i class="fa-solid fa-share-nodes"></i></button>
-                  </div>
-                </div>
-                <div id="dp-link-warn" class="bb-warn" hidden></div>
-                <div class="dp-lm" id="dp-lm" hidden>
-                  <div class="dp-lm-row" id="dp-gh-row" hidden>
-                    <span class="dp-lm-ic"><i class="fa-solid fa-mobile-screen-button"></i></span>
-                    <span class="dp-lm-t"><b>Tiện ích trên điện thoại</b> — bản GitHub, quét biên bản bằng camera trực tiếp. Mở 1 lần rồi lưu ra màn hình chính.</span>
-                    <span class="dp-lm-b">
-                      <button type="button" class="btn btn-secondary btn-sm" onclick="dpOpenQR('admin')"><i class="fa-solid fa-qrcode"></i> Mã QR</button>
-                      <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="dpGhCopy()" title="Sao chép link tiện ích" aria-label="Sao chép link tiện ích"><i class="fa-solid fa-copy"></i></button>
-                      <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="dpGhOpen()" title="Mở tiện ích bản GitHub" aria-label="Mở tiện ích bản GitHub"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
-                    </span>
-                  </div>
-                  <div class="dp-lm-row" id="dp-fb-row" hidden>
-                    <span class="dp-lm-ic"><i class="fa-solid fa-life-ring"></i></span>
-                    <span class="dp-lm-t"><b>Link dự phòng</b> (Apps Script — chỉ chụp ảnh mã)<code class="dp-url sm" id="dp-url-fb"></code></span>
-                    <span class="dp-lm-b"><button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="dpCopyFb()" title="Sao chép link dự phòng" aria-label="Sao chép link dự phòng"><i class="fa-solid fa-copy"></i></button></span>
-                  </div>
-                  <div class="dp-lm-row tip" id="dp-gh-tip" hidden>
-                    <span class="dp-lm-ic"><i class="fa-solid fa-camera"></i></span>
-                    <span class="dp-lm-t">Google đang chặn camera trực tiếp trong trang Apps Script nên bưu tá chỉ chụp ảnh mã được. Muốn quét liên tục: đưa 2 tệp lên <b>GitHub Pages</b> (miễn phí) rồi dán địa chỉ vào ô “Địa chỉ trang GitHub Pages” ở phần cài đặt.</span>
-                    <span class="dp-lm-b"><button type="button" class="btn btn-secondary btn-sm" onclick="dpGoGhSetup()"><i class="fa-solid fa-sliders"></i> Cài đặt</button></span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Thẻ tổng hợp (bấm để lọc nhanh) -->
+              <!-- Số việc cần làm (bấm để lọc nhanh) -->
               <div class="dp-stats" id="dp-stats"></div>
 
               <!-- Bộ lọc -->
               <div class="dp-tools">
-                <div class="dp-f"><label for="dp-f-st">Trạng thái</label>
-                  <select id="dp-f-st" class="field" onchange="dpSetF('st', this.value)">
-                    <option value="act" title="Chờ duyệt + Đã duyệt">Cần xử lý</option>
-                    <option value="cho">Chờ duyệt</option>
-                    <option value="duyet">Đã duyệt</option>
-                    <option value="xong">Đã xử lý</option>
-                    <option value="tuchoi">Từ chối</option>
-                    <option value="all">Tất cả</option>
-                  </select>
-                </div>
-                <div class="dp-f"><label for="dp-f-loai">Phân loại</label>
-                  <select id="dp-f-loai" class="field" onchange="dpSetF('loai', this.value)">
-                    <option value="">Tất cả loại</option>
-                    <option value="lay8541">Hàng lấy 8541</option>
-                    <option value="lay">Hàng lấy</option>
-                    <option value="phat">Hàng phát</option>
-                  </select>
-                </div>
-                <div class="dp-f"><label for="dp-f-app">Hình thức</label>
-                  <select id="dp-f-app" class="field" onchange="dpSetF('app', this.value)">
-                    <option value="">Tất cả hình thức</option>
-                    <option value="dieu">Điều app</option>
-                    <option value="phat">Phát app (đơn chưa trên app)</option>
-                    <option value="none">Không chọn</option>
-                  </select>
-                </div>
-                <div class="dp-f"><label for="dp-f-time">Thời gian</label>
-                  <select id="dp-f-time" class="field" onchange="dpSetF('time', this.value)">
-                    <option value="all" id="dp-f-time-all">Tất cả (5 giờ qua)</option>
-                    <option value="today">Hôm nay</option>
-                    <option value="yday">Hôm qua</option>
-                  </select>
-                </div>
-                <div class="dp-f"><label for="dp-f-who">Bưu tá gửi</label>
-                  <select id="dp-f-who" class="field" onchange="dpSetF('who', this.value)"><option value="">Tất cả bưu tá</option></select>
-                </div>
-                <div class="dp-f"><label for="dp-f-sort">Sắp xếp</label>
-                  <select id="dp-f-sort" class="field" onchange="dpSetF('sort', this.value)">
-                    <option value="pri" title="Hàng lấy 8541 → Hàng lấy → Hàng phát">Ưu tiên</option>
-                    <option value="old">Cũ nhất trước</option>
-                    <option value="new">Mới nhất trước</option>
-                    <option value="many">Nhiều mã nhất</option>
-                  </select>
-                </div>
-                <div class="dp-f dp-f-view"><label>Chế độ xem</label>
-                  <div class="seg dp-view" role="tablist" style="margin:0">
+                <div class="dp-tools-row">
+                  <button type="button" class="btn btn-secondary btn-sm dp-ftoggle" id="dp-ftoggle" onclick="dpToggleFilters()" aria-expanded="false" aria-controls="dp-fx"><i class="fa-solid fa-sliders"></i> Bộ lọc <span class="slot-cnt" id="dp-fcnt" hidden>0</span></button>
+                  <div class="dp-fx" id="dp-fx">
+                    <label class="dp-sel"><span>Trạng thái</span>
+                      <select id="dp-f-st" onchange="dpSetF('st', this.value)">
+                        <option value="act" title="Chờ duyệt + Đã duyệt">Cần xử lý</option>
+                        <option value="cho">Chờ duyệt</option>
+                        <option value="duyet">Đã duyệt</option>
+                        <option value="xong">Đã xử lý</option>
+                        <option value="tuchoi">Từ chối</option>
+                        <option value="all">Tất cả</option>
+                      </select>
+                    </label>
+                    <label class="dp-sel"><span>Phân loại</span>
+                      <select id="dp-f-loai" onchange="dpSetF('loai', this.value)">
+                        <option value="">Tất cả loại</option>
+                        <option value="lay8541">Hàng lấy 8541</option>
+                        <option value="lay">Hàng lấy</option>
+                        <option value="phat">Hàng phát</option>
+                      </select>
+                    </label>
+                    <label class="dp-sel"><span>Hình thức</span>
+                      <select id="dp-f-app" onchange="dpSetF('app', this.value)">
+                        <option value="">Tất cả</option>
+                        <option value="dieu">Điều app</option>
+                        <option value="phat">Phát app (đơn chưa trên app)</option>
+                        <option value="none">Không chọn</option>
+                      </select>
+                    </label>
+                    <label class="dp-sel"><span>Bưu tá gửi</span>
+                      <select id="dp-f-who" onchange="dpSetF('who', this.value)"><option value="">Tất cả</option></select>
+                    </label>
+                    <label class="dp-sel"><span>Thời gian</span>
+                      <select id="dp-f-time" onchange="dpSetF('time', this.value)">
+                        <option value="all" id="dp-f-time-all">5 giờ qua</option>
+                        <option value="today">Hôm nay</option>
+                        <option value="yday">Hôm qua</option>
+                      </select>
+                    </label>
+                    <label class="dp-sel"><span>Sắp xếp</span>
+                      <select id="dp-f-sort" onchange="dpSetF('sort', this.value)">
+                        <option value="pri" title="Hàng lấy 8541 → Hàng lấy → Hàng phát">Ưu tiên</option>
+                        <option value="old">Cũ nhất trước</option>
+                        <option value="new">Mới nhất trước</option>
+                        <option value="many">Nhiều mã nhất</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="seg dp-view" role="tablist" aria-label="Chế độ xem">
                     <button type="button" class="seg-btn active" data-dpv="list" onclick="dpSetView('list')"><i class="fa-solid fa-list"></i> Danh sách</button>
                     <button type="button" class="seg-btn" data-dpv="sum" onclick="dpSetView('sum')"><i class="fa-solid fa-table-cells"></i> Tổng hợp</button>
                   </div>
                 </div>
                 <div class="dp-tools-foot">
                   <span class="dp-count" id="dp-count"></span>
-                  <label class="check" style="font-size:13px"><input type="checkbox" id="dp-notify" checked onchange="dpSetNotify(this.checked)"> Âm báo khi có yêu cầu mới</label>
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="dpClearF()"><i class="fa-solid fa-filter-circle-xmark"></i> Xóa bộ lọc</button>
+                  <label class="dp-snd" title="Phát âm báo khi có yêu cầu mới"><input type="checkbox" id="dp-notify" checked onchange="dpSetNotify(this.checked)"><i class="fa-solid fa-bell"></i> Âm báo</label>
+                  <button type="button" class="btn btn-secondary btn-sm" id="dp-fclear" onclick="dpClearF()" hidden><i class="fa-solid fa-filter-circle-xmark"></i> Xóa bộ lọc</button>
                 </div>
               </div>
 
@@ -1968,46 +2045,6 @@
                 <button type="button" class="btn btn-secondary btn-sm" onclick="dpBulk('tobb')"><i class="fa-solid fa-file-signature"></i> Đưa vào biên bản</button>
                 <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="dpBulk('none')" aria-label="Bỏ chọn"><i class="fa-solid fa-xmark"></i></button>
               </div>
-
-              <!-- Danh mục gợi ý + dữ liệu -->
-              <details class="card dp-cfg" id="dp-cfg">
-                <summary><span class="ti"><i class="fa-solid fa-sliders"></i></span> Gợi ý cho trang bưu tá &amp; dữ liệu <i class="fa-solid fa-chevron-down chev"></i></summary>
-                <div class="dp-cfg-grid">
-                  <div>
-                    <label class="label" for="dp-l-buuta"><i class="fa-solid fa-user-group" style="color:var(--blue)"></i> Danh sách bưu tá <span class="sub">(mỗi dòng 1 tên — hiện thành nút chọn nhanh ở “Điều cho ai”; “Điều app” / “Phát app” đã có nút riêng ở mục Hình thức, không cần thêm vào đây)</span></label>
-                    <textarea id="dp-l-buuta" class="field" rows="5" placeholder="Nguyễn Văn A&#10;Trần Văn B"></textarea>
-                  </div>
-                  <div>
-                    <label class="label" for="dp-l-den"><i class="fa-solid fa-location-dot" style="color:var(--blue)"></i> Điểm đến thường dùng <span class="sub">(mỗi dòng 1 điểm)</span></label>
-                    <textarea id="dp-l-den" class="field" rows="5" placeholder="Bưu cục Yên Nghĩa&#10;Kho Hà Đông"></textarea>
-                  </div>
-                  <div class="full">
-                    <label class="label" for="dp-l-gh"><i class="fa-brands fa-github" style="color:var(--blue)"></i> Địa chỉ trang GitHub Pages <span class="sub">(để bưu tá và bạn quét camera trực tiếp — dán địa chỉ trang GitHub của bạn; để trống = không dùng)</span></label>
-                    <input id="dp-l-gh" class="field mono" maxlength="200" placeholder="https://ten-tai-khoan.github.io/tienich/" autocomplete="off" spellcheck="false">
-                    <div class="ap-gh" id="ap-gh">
-                      <span class="st" id="ap-gh-st"><b>Tệp cauhinh.js</b> — đưa lên GitHub cạnh index.html thì link bưu tá không cần đoạn #s=… (mở link trơn, biểu tượng ngoài màn hình chính đều chạy).</span>
-                      <button type="button" class="btn btn-secondary btn-sm" id="ap-gh-dl" onclick="apGhCfgDownload()"><i class="fa-solid fa-download"></i> Tải cauhinh.js</button>
-                      <button type="button" class="btn btn-secondary btn-sm" id="ap-gh-chk" onclick="apGhCfgCheck()"><i class="fa-solid fa-magnifying-glass"></i> Kiểm tra trên GitHub</button>
-                    </div>
-                  </div>
-                  <div class="full">
-                    <label class="label" for="dp-l-link"><i class="fa-solid fa-link" style="color:var(--blue)"></i> Link web app cho bưu tá <span class="sub">(chỉ điền nếu link tự động ở trên sai — dán link triển khai có đuôi /exec; để trống = tự động)</span></label>
-                    <input id="dp-l-link" class="field mono" maxlength="300" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
-                  </div>
-                  <div class="full">
-                    <label class="label" for="dp-l-tb"><i class="fa-solid fa-bullhorn" style="color:var(--blue)"></i> Thông báo hiện trên trang bưu tá <span class="sub">(để trống nếu không cần)</span></label>
-                    <input id="dp-l-tb" class="field" maxlength="300" placeholder="VD: Hôm nay chốt hàng lấy 8541 lúc 15h00">
-                  </div>
-                </div>
-                <div class="dp-cfg-foot">
-                  <span class="hint" id="dp-data-info"></span>
-                  <div class="bb-row">
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="dpCleanNow()"><i class="fa-solid fa-broom"></i> <span id="dp-clean-t">Dọn dữ liệu quá 5 giờ</span></button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="dp-sheet-btn" onclick="dpOpenSheet()"><i class="fa-solid fa-table"></i> Mở Google Sheet</button>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="dpSaveLists()"><i class="fa-solid fa-floppy-disk"></i> Lưu cài đặt</button>
-                  </div>
-                </div>
-              </details>
             </div>
           </div>
 
@@ -2089,15 +2126,31 @@
             </div>
           </div>
 
-          <!-- ============ APP BƯU TÁ: QUYỀN, THÔNG BÁO, BIÊN BẢN MẶC ĐỊNH ============ -->
-          <div id="bt-app" class="bt-pane" hidden>
-            <div id="ap-gate-app"></div>
-            <div id="ap-app-main" class="bt-pane" hidden>
-              <div class="card">
-                <div class="ap-sec-h"><h3><i class="fa-solid fa-toggle-on" style="color:var(--blue)"></i> Chức năng cho bưu tá <span class="hint">· bật / tắt chung cho tất cả</span></h3></div>
-                <div class="ap-perm" id="ap-perm"></div>
+          <!-- ============ NGƯỜI DÙNG ============ -->
+          <div id="bt-nd" class="bt-pane" hidden>
+            <div id="ap-gate-nd"></div>
+            <div id="ap-nd-main" class="bt-pane" hidden>
+              <div class="card nd-card">
+                <div class="nd-head">
+                  <div class="nd-title">
+                    <h3>Thông tin người dùng</h3>
+                    <span class="hint" id="nd-sum">Bưu tá tự nhập trên app; bạn có thể thêm, sửa giúp.</span>
+                  </div>
+                  <div class="nd-acts">
+                    <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="ndLoad(true)" title="Tải lại" aria-label="Tải lại danh sách người dùng"><i class="fa-solid fa-rotate"></i></button>
+                    <button type="button" class="btn btn-primary btn-sm" id="nd-add" onclick="ndEdit('')"><i class="fa-solid fa-user-plus"></i> Thêm người dùng</button>
+                  </div>
+                </div>
+                <div class="nd-filter" id="nd-filter"></div>
+                <div id="nd-list"></div>
               </div>
+            </div>
+          </div>
 
+          <!-- ============ THÔNG BÁO ============ -->
+          <div id="bt-tb" class="bt-pane" hidden>
+            <div id="ap-gate-tb"></div>
+            <div id="ap-tb-main" class="bt-pane" hidden>
               <div class="card">
                 <div class="ap-sec-h"><h3><i class="fa-solid fa-bullhorn" style="color:var(--blue)"></i> Gửi thông báo cho bưu tá</h3></div>
                 <div class="ap-tb-form">
@@ -2107,20 +2160,128 @@
                 </div>
                 <div id="ap-tb-list"></div>
               </div>
+            </div>
+          </div>
 
-              <div class="card">
-                <div class="ap-sec-h"><h3><i class="fa-solid fa-file-lines" style="color:var(--blue)"></i> Thông tin sẵn trên biên bản của bưu tá</h3></div>
-                <div class="ap-bc">
-                  <div><label class="label" for="ap-bc-code">Mã bưu cục</label><input id="ap-bc-code" class="field mono" maxlength="20"></div>
-                  <div><label class="label" for="ap-bc-name">Tên bưu cục</label><input id="ap-bc-name" class="field" maxlength="60"></div>
-                  <div><label class="label" for="ap-place">Địa điểm lập</label><input id="ap-place" class="field" maxlength="40"></div>
-                </div>
-                <label class="label" style="margin-top:14px">Bên nhận thường gặp <span class="sub">(bưu tá chạm chọn nhanh; tối đa 12)</span></label>
-                <div id="ap-mau"></div>
-                <div class="bb-row" style="justify-content:space-between;margin-top:10px">
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="apMauAdd()"><i class="fa-solid fa-plus"></i> Thêm bên nhận</button>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="apBbSave()"><i class="fa-solid fa-floppy-disk"></i> Lưu thông tin biên bản</button>
-                </div>
+          <!-- ============ LINK & CÀI ĐẶT ============ -->
+          <div id="bt-cd" class="bt-pane" hidden>
+            <div id="ap-gate-cd"></div>
+            <div id="ap-cd-main" class="cd-layout" hidden>
+              <nav class="cd-nav" aria-label="Mục cài đặt">
+                <a href="#cd-link" onclick="return cdGo('cd-link')"><i class="fa-solid fa-link"></i> Link cho bưu tá</a>
+                <a href="#cd-dm" onclick="return cdGo('cd-dm')"><i class="fa-solid fa-list-check"></i> Gợi ý trên app</a>
+                <a href="#cd-quyen" onclick="return cdGo('cd-quyen')"><i class="fa-solid fa-toggle-on"></i> Chức năng</a>
+                <a href="#cd-bb" onclick="return cdGo('cd-bb')"><i class="fa-solid fa-file-lines"></i> Mẫu biên bản</a>
+                <a href="#cd-gh" onclick="return cdGo('cd-gh')"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="#cd-data" onclick="return cdGo('cd-data')"><i class="fa-solid fa-database"></i> Dữ liệu</a>
+              </nav>
+              <div class="cd-body">
+                <!-- Link cho bưu tá -->
+                <section class="card cd-sec" id="cd-link">
+                  <div class="cd-sec-h"><h3>Link cho bưu tá</h3><span id="dp-link-kind"></span></div>
+                  <p class="hint">Gửi link hoặc mã QR vào nhóm của bưu tá. Bưu tá mở link, chọn tên mình 1 lần là dùng được.</p>
+                  <div class="cd-url">
+                    <code class="dp-url" id="dp-url">—</code>
+                    <div class="cd-url-btns">
+                      <button type="button" class="btn btn-primary btn-sm" onclick="dpCopyLink()"><i class="fa-solid fa-copy"></i> Sao chép</button>
+                      <button type="button" class="btn btn-secondary btn-sm" onclick="dpOpenQR()"><i class="fa-solid fa-qrcode"></i> Mã QR</button>
+                      <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="dpOpenLink()" title="Mở thử trang bưu tá" aria-label="Mở thử trang bưu tá"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                      <button type="button" class="btn btn-secondary btn-sm btn-icon" id="dp-share-btn" onclick="dpShareLink()" title="Chia sẻ" aria-label="Chia sẻ link" hidden><i class="fa-solid fa-share-nodes"></i></button>
+                    </div>
+                  </div>
+                  <div id="dp-link-warn" class="bb-warn" hidden></div>
+                  <div class="dp-lm" id="dp-lm" hidden>
+                    <div class="dp-lm-row" id="dp-gh-row" hidden>
+                      <span class="dp-lm-ic"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                      <span class="dp-lm-t"><b>Tiện ích admin trên điện thoại</b> — bản GitHub, quét biên bản bằng camera trực tiếp.</span>
+                      <span class="dp-lm-b">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="dpOpenQR('admin')"><i class="fa-solid fa-qrcode"></i> Mã QR</button>
+                        <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="dpGhCopy()" title="Sao chép link tiện ích" aria-label="Sao chép link tiện ích"><i class="fa-solid fa-copy"></i></button>
+                        <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="dpGhOpen()" title="Mở tiện ích bản GitHub" aria-label="Mở tiện ích bản GitHub"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                      </span>
+                    </div>
+                    <div class="dp-lm-row" id="dp-fb-row" hidden>
+                      <span class="dp-lm-ic"><i class="fa-solid fa-life-ring"></i></span>
+                      <span class="dp-lm-t"><b>Link dự phòng</b> (Apps Script — chỉ chụp ảnh mã)<code class="dp-url sm" id="dp-url-fb"></code></span>
+                      <span class="dp-lm-b"><button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="dpCopyFb()" title="Sao chép link dự phòng" aria-label="Sao chép link dự phòng"><i class="fa-solid fa-copy"></i></button></span>
+                    </div>
+                    <div class="dp-lm-row tip" id="dp-gh-tip" hidden>
+                      <span class="dp-lm-ic"><i class="fa-solid fa-camera"></i></span>
+                      <span class="dp-lm-t">Trang Apps Script chỉ chụp ảnh mã được (Google chặn camera trực tiếp). Muốn bưu tá quét liên tục: đưa tệp lên <b>GitHub Pages</b> rồi nhập địa chỉ ở mục GitHub bên dưới.</span>
+                      <span class="dp-lm-b"><button type="button" class="btn btn-secondary btn-sm" onclick="dpGoGhSetup()"><i class="fa-brands fa-github"></i> Thiết lập</button></span>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Gợi ý trên app bưu tá -->
+                <section class="card cd-sec" id="cd-dm">
+                  <div class="cd-sec-h"><h3>Gợi ý trên app bưu tá</h3></div>
+                  <div class="dp-cfg-grid">
+                    <div>
+                      <label class="label" for="dp-l-buuta">Danh sách bưu tá <span class="sub">(mỗi dòng 1 tên — thành nút chọn nhanh “Điều cho ai”; người dùng đã đăng ký tự có sẵn)</span></label>
+                      <textarea id="dp-l-buuta" class="field" rows="5" placeholder="Nguyễn Văn A&#10;Trần Văn B"></textarea>
+                    </div>
+                    <div>
+                      <label class="label" for="dp-l-den">Điểm đến thường dùng <span class="sub">(mỗi dòng 1 điểm)</span></label>
+                      <textarea id="dp-l-den" class="field" rows="5" placeholder="Bưu cục Yên Nghĩa&#10;Kho Hà Đông"></textarea>
+                    </div>
+                    <div class="full">
+                      <label class="label" for="dp-l-tb">Dòng thông báo trên đầu app <span class="sub">(để trống nếu không cần)</span></label>
+                      <input id="dp-l-tb" class="field" maxlength="300" placeholder="VD: Hôm nay chốt hàng lấy 8541 lúc 15h00">
+                    </div>
+                  </div>
+                  <div class="cd-sec-f"><span class="hint">“Điều app” / “Phát app” đã có nút riêng ở mục Hình thức, không cần thêm vào danh sách bưu tá.</span><button type="button" class="btn btn-primary btn-sm" onclick="dpSaveLists()"><i class="fa-solid fa-floppy-disk"></i> Lưu</button></div>
+                </section>
+
+                <!-- Chức năng cho bưu tá -->
+                <section class="card cd-sec" id="cd-quyen">
+                  <div class="cd-sec-h"><h3>Chức năng cho bưu tá</h3><span class="hint">Bật / tắt chung cho tất cả — lưu ngay khi bấm</span></div>
+                  <div class="ap-perm" id="ap-perm"></div>
+                </section>
+
+                <!-- Thông tin sẵn trên biên bản -->
+                <section class="card cd-sec" id="cd-bb">
+                  <div class="cd-sec-h"><h3>Thông tin sẵn trên biên bản của bưu tá</h3></div>
+                  <div class="ap-bc">
+                    <div><label class="label" for="ap-bc-code">Mã bưu cục</label><input id="ap-bc-code" class="field mono" maxlength="20"></div>
+                    <div><label class="label" for="ap-bc-name">Tên bưu cục</label><input id="ap-bc-name" class="field" maxlength="60"></div>
+                    <div><label class="label" for="ap-place">Địa điểm lập</label><input id="ap-place" class="field" maxlength="40"></div>
+                  </div>
+                  <label class="label" style="margin-top:14px">Bên nhận thường gặp <span class="sub">(bưu tá chạm chọn nhanh; tối đa 12)</span></label>
+                  <div id="ap-mau"></div>
+                  <div class="cd-sec-f">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="apMauAdd()"><i class="fa-solid fa-plus"></i> Thêm bên nhận</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="apBbSave()"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
+                  </div>
+                </section>
+
+                <!-- GitHub Pages -->
+                <section class="card cd-sec" id="cd-gh">
+                  <div class="cd-sec-h"><h3>GitHub Pages <span class="hint">(để quét camera trực tiếp)</span></h3></div>
+                  <label class="label" for="dp-l-gh">Địa chỉ trang GitHub Pages <span class="sub">(để trống = không dùng)</span></label>
+                  <input id="dp-l-gh" class="field mono" maxlength="200" placeholder="https://ten-tai-khoan.github.io/tienich/" autocomplete="off" spellcheck="false">
+                  <div class="ap-gh" id="ap-gh">
+                    <span class="st" id="ap-gh-st"><b>Tệp cauhinh.js</b> — đưa lên GitHub cạnh index.html thì link bưu tá không cần đoạn #s=… (mở link trơn, biểu tượng ngoài màn hình chính đều chạy).</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="ap-gh-dl" onclick="apGhCfgDownload()"><i class="fa-solid fa-download"></i> Tải cauhinh.js</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="ap-gh-chk" onclick="apGhCfgCheck()"><i class="fa-solid fa-magnifying-glass"></i> Kiểm tra trên GitHub</button>
+                  </div>
+                  <details class="cd-adv">
+                    <summary>Nâng cao: link web app cho bưu tá</summary>
+                    <label class="label" for="dp-l-link">Link web app <span class="sub">(chỉ điền nếu link tự động sai — dán link triển khai có đuôi /exec; để trống = tự động)</span></label>
+                    <input id="dp-l-link" class="field mono" maxlength="300" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
+                  </details>
+                  <div class="cd-sec-f"><span class="hint">Lưu xong, link ở mục “Link cho bưu tá” tự đổi sang bản GitHub.</span><button type="button" class="btn btn-primary btn-sm" onclick="dpSaveLists()"><i class="fa-solid fa-floppy-disk"></i> Lưu</button></div>
+                </section>
+
+                <!-- Dữ liệu -->
+                <section class="card cd-sec" id="cd-data">
+                  <div class="cd-sec-h"><h3>Dữ liệu</h3></div>
+                  <p class="hint" id="dp-data-info"></p>
+                  <div class="cd-sec-f">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="dpCleanNow()"><i class="fa-solid fa-broom"></i> <span id="dp-clean-t">Dọn dữ liệu quá 5 giờ</span></button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="dp-sheet-btn" onclick="dpOpenSheet()"><i class="fa-solid fa-table"></i> Mở Google Sheet</button>
+                  </div>
+                </section>
               </div>
             </div>
           </div>
@@ -2328,6 +2489,33 @@
       <div class="modal-foot">
         <button type="button" class="btn btn-secondary" id="ap-cfm-no">Không</button>
         <button type="button" class="btn btn-danger" id="ap-cfm-ok">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== NGƯỜI DÙNG: THÊM / SỬA ===================== -->
+  <div id="nd-modal" class="modal-back no-print" hidden role="dialog" aria-modal="true" aria-labelledby="nd-m-t">
+    <div class="modal fade-in" style="max-width:560px">
+      <div class="modal-head">
+        <h3 id="nd-m-t">Thêm người dùng</h3>
+        <button type="button" onclick="ndClose()" class="btn btn-secondary btn-sm btn-icon" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" style="gap:12px">
+        <div class="nd-form">
+          <div class="full"><label class="label" for="nd-ten">Họ và tên</label><input id="nd-ten" class="field" maxlength="60" autocomplete="off"></div>
+          <div class="full"><label class="label" for="nd-vt">Vị trí</label><input id="nd-vt" class="field" maxlength="40" autocomplete="off" placeholder="VD: Bưu tá"><div class="nd-vt-q" id="nd-vt-q"></div></div>
+          <div><label class="label" for="nd-sdt">Số điện thoại</label><input id="nd-sdt" class="field mono" inputmode="tel" maxlength="20" autocomplete="off" placeholder="09xx xxx xxx"></div>
+          <div><label class="label" for="nd-manv">Mã nhân viên</label><input id="nd-manv" class="field mono" maxlength="30" autocomplete="off"></div>
+          <div class="full"><label class="label" for="nd-tuyen">Tuyến đường / khu vực phụ trách</label><input id="nd-tuyen" class="field" maxlength="120" list="nd-tuyen-dl" autocomplete="off" placeholder="VD: Yên Nghĩa – Đồng Mai"></div>
+          <div class="full"><label class="label" for="nd-gc">Ghi chú <span class="sub">(chỉ admin thấy)</span></label><textarea id="nd-gc" class="field" rows="2" maxlength="300" style="min-height:72px;height:72px"></textarea></div>
+        </div>
+        <p class="nd-meta" id="nd-meta"></p>
+        <datalist id="nd-tuyen-dl"></datalist>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="nd-del" onclick="ndDelete()" style="margin-right:auto" hidden><i class="fa-solid fa-trash-can"></i> Xóa</button>
+        <button type="button" class="btn btn-secondary" onclick="ndClose()">Hủy</button>
+        <button type="button" class="btn btn-primary" id="nd-save" onclick="ndSave()"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
       </div>
     </div>
   </div>
@@ -2879,7 +3067,7 @@
     /* ============================================================
        TIỆN ÍCH CHUNG
        ============================================================ */
-    const APP_VERSION = "28.11.2";
+    const APP_VERSION = "29.11.1";
     const HAS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
 
     // Thoát ký tự HTML để mã/tên không phá vỡ giao diện
@@ -2933,7 +3121,7 @@
       'tab-code':    { title:'Tạo QR & Barcode Hàng Loạt', desc:'Nhập danh sách mã vận đơn để tạo QR Code và Barcode cho từng mã, sẵn sàng sao chép, trình chiếu hoặc in.', search:'Tìm mã trong danh sách đã tạo...' },
       'tab-baocao':  { title:'Báo Cáo Thống Kê', desc:'Tải file Excel để lập báo cáo tỷ lệ thanh toán QR và tỷ lệ ký nhận của shipper.', search:'Tìm theo mã hoặc tên shipper...' },
       'tab-bienban': { title:'Tạo Biên Bản Bàn Giao', desc:'Nhập mã vận đơn bằng cách dán, quét hoặc tải file Excel, rồi xuất biên bản bàn giao ra PDF / Excel.' },
-      'tab-buuta':   { title:'Quản Lí Bưu Tá', desc:'Điều phối yêu cầu của bưu tá (Hàng lấy 8541 → Hàng lấy → Hàng phát), xếp lịch làm việc, duyệt xin nghỉ / đổi ca, biên bản bưu tá gửi về, bật / tắt chức năng cho bưu tá.', search:'Tìm mã đơn, tên bưu tá, người nhận, điểm đến...' }
+      'tab-buuta':   { title:'Quản Lí Bưu Tá', desc:'Điều phối, lịch làm việc, biên bản và thông tin bưu tá — tự đồng bộ.', search:'Tìm mã đơn, tên, SĐT, tuyến...' }
     };
     let curTab = 'tab-sot';
     let curSub = 'qr';
@@ -5501,9 +5689,9 @@
       const now = new Date(dpNow()), cut = new Date(now);
       cut.setHours(15, 30, 0, 0);
       const m = Math.ceil((cut - now) / 60000);
-      if (m <= 0) return { t:'Đã quá 15h30', c:'late' };
+      if (m <= 0) return { t:'Đã quá 15h30', s:'Quá 15h30', c:'late' };
       const h = Math.floor(m / 60);
-      return { t:'Còn ' + (h ? h + 'g ' : '') + (m % 60) + 'p tới 15h30', c:m <= 30 ? 'hot' : '' };
+      return { t:'Còn ' + (h ? h + 'g ' : '') + (m % 60) + 'p tới 15h30', s:'Còn ' + (h ? h + 'g' : '') + (m % 60) + 'p', c:m <= 30 ? 'hot' : '' };
     }
 
     /* ---------- kết nối & đồng bộ ---------- */
@@ -5575,9 +5763,9 @@
       box.classList.toggle('err', state === 'err');
       if (state === 'busy') $('dp-sync-t').textContent = 'Đang đồng bộ...';
       else if (state === 'err') $('dp-sync-t').textContent = 'Lỗi đồng bộ — sẽ thử lại';
-      else $('dp-sync-t').textContent = 'Đã đồng bộ ' + dpHM(Date.now()) + ':' + dpPad(new Date().getSeconds()) + ' · tự động';
+      else{ $('dp-sync-t').textContent = 'Đồng bộ ' + dpHM(Date.now()); $('dp-sync').title = 'Đã đồng bộ lúc ' + dpHM(Date.now()) + ':' + dpPad(new Date().getSeconds()) + ' · tự đồng bộ mỗi 15 giây khi đang mở trang'; }
       $('dp-sync-btn').disabled = state === 'busy';
-      if (state === 'err' && msg) $('dp-sync').title = msg; else $('dp-sync').title = '';
+      if (state === 'err') $('dp-sync').title = msg || 'Lỗi đồng bộ — sẽ thử lại';
     }
     function dpMerge(rows){
       const first = DP.seen === null;
@@ -5681,9 +5869,16 @@
     function dpGhCopy(){ const u = dpGhLinks().admin; if (u) copyWithToast(u, 'Đã sao chép link tiện ích bản GitHub'); }
     function dpGhOpen(){ const u = dpGhLinks().admin; if (u) window.open(u, '_blank', 'noopener'); }
     function dpGoGhSetup(){
-      const c = $('dp-cfg'); c.open = true;
-      c.scrollIntoView({ behavior:'smooth', block:'start' });
+      btSub('cd'); cdGo('cd-gh');
       setTimeout(() => { try{ $('dp-l-gh').focus({ preventScroll:true }); }catch(e){} }, 450);
+    }
+    // Trang Link & cài đặt: cuộn tới 1 mục (nháy viền để dễ thấy)
+    function cdGo(id){
+      const el = $(id); if (!el) return false;
+      el.scrollIntoView({ behavior:'smooth', block:'start' });
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+      document.querySelectorAll('.cd-nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+      return false;
     }
     function dpOpenQR(kind){
       const admin = kind === 'admin', url = admin ? dpGhLinks().admin : dpShare();
@@ -5722,14 +5917,30 @@
     }
 
     /* ---------- lọc / sắp xếp ---------- */
-    function dpSetF(k, v){ DP.f[k] = v; if (k === 'sort') dpSavePref(); dpRender(); }
+    function dpSetF(k, v){ DP.f[k] = v; if (k === 'sort') dpSavePref(); dpSyncFilterUI(); dpRender(); }
     function dpClearF(){
       DP.f = Object.assign({}, DP_F0, { sort:DP.f.sort });
       searchState['tab-buuta'] = '';
       if (curTab === 'tab-buuta') $('global-search').value = '';
       dpSyncFilterUI(); dpRender();
     }
-    function dpSyncFilterUI(){ ['st','loai','app','time','who','sort'].forEach(k => { const el = $('dp-f-' + k); if (el) el.value = DP.f[k]; }); }
+    function dpSyncFilterUI(){
+      let n = 0;
+      ['st','loai','app','time','who','sort'].forEach(k => {
+        const el = $('dp-f-' + k); if (!el) return;
+        el.value = DP.f[k];
+        const on = k !== 'sort' && DP.f[k] !== DP_F0[k];
+        if (on) n++;
+        const box = el.closest('.dp-sel'); if (box) box.classList.toggle('on', on);
+      });
+      const c = $('dp-fcnt'); if (c){ c.hidden = !n; c.textContent = n; }
+      const x = $('dp-fclear'); if (x) x.hidden = !n && !normQ(searchState['tab-buuta']);
+    }
+    function dpToggleFilters(){
+      const t = document.querySelector('.dp-tools'), open = !t.classList.contains('open');
+      t.classList.toggle('open', open);
+      $('dp-ftoggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
     function dpTileFilter(st, loai){
       const same = DP.f.st === st && DP.f.loai === loai;
       if (same){ DP.f.st = 'act'; DP.f.loai = ''; DP.f.time = 'all'; }
@@ -5779,6 +5990,7 @@
     /* ---------- vẽ giao diện ---------- */
     function dpRender(){
       if (!DP.started) return;
+      if (DP.sub === 'nd' && typeof ndRender === 'function' && NDA.at) ndRender();   // ô tìm kiếm cũng lọc trang Người dùng
       dpBadge(DP.rows.filter(r => r.tt === 'cho').length);
       if (!DP.ok) return;
       dpRenderStats();
@@ -5786,6 +5998,7 @@
       const rows = dpView();
       const codes = rows.reduce((s, r) => s + r.so, 0);
       $('dp-count').innerHTML = 'Đang xem <b>' + fmt(rows.length) + '</b> / ' + fmt(DP.rows.length) + ' yêu cầu · <b>' + fmt(codes) + '</b> mã';
+      dpSyncFilterUI();
       $('dp-list').hidden = DP.view !== 'list';
       $('dp-sum').hidden = DP.view !== 'sum';
       if (DP.view === 'list') dpRenderList(rows); else dpRenderSum(rows);
@@ -5808,25 +6021,25 @@
       const done = DP.rows.filter(r => r.tt === 'xong' && (r.txl || r.t) >= t0);
       const dl = dpDeadline();
       const on = (st, l) => DP.f.st === st && DP.f.loai === l ? ' on' : '';
-      const tile = (cls, st, l, ic, k, n, s) => '<button type="button" class="dp-tile ' + cls + on(st, l) + '" onclick="dpTileFilter(\'' + st + '\',\'' + l + '\')"><span class="k"><i class="fa-solid ' + ic + '"></i> ' + k + '</span><span class="n">' + fmt(n) + '</span><span class="s">' + s + '</span></button>';
+      const tile = (cls, st, l, ic, k, n, s) => '<button type="button" class="dp-tile ' + cls + on(st, l) + '" onclick="dpTileFilter(\'' + st + '\',\'' + l + '\')" aria-pressed="' + (on(st, l) ? 'true' : 'false') + '"><span class="k"><i class="fa-solid ' + ic + '"></i>' + k + '</span><span class="v"><span class="n">' + fmt(n) + '</span><span class="s">' + s + '</span></span></button>';
       const b8 = by('lay8541'), bl = by('lay'), bp = by('phat');
       $('dp-stats').innerHTML =
-        tile('pall', 'cho', '', 'fa-hourglass-half', 'Chờ duyệt', cho.length, fmt(sum(cho)) + ' mã đang chờ') +
-        tile('p8541', 'act', 'lay8541', 'fa-stopwatch', 'Hàng lấy 8541', b8.length, fmt(sum(b8)) + ' mã <span class="dp-dl ' + dl.c + '"><i class="fa-regular fa-clock"></i> ' + dl.t + '</span>') +
-        tile('play', 'act', 'lay', 'fa-box-open', 'Hàng lấy', bl.length, fmt(sum(bl)) + ' mã cần xử lý') +
-        tile('pphat', 'act', 'phat', 'fa-truck-fast', 'Hàng phát', bp.length, fmt(sum(bp)) + ' mã cần xử lý') +
-        tile('pall', 'xong', '', 'fa-circle-check', 'Đã xử lý hôm nay', done.length, fmt(sum(done)) + ' mã');
+        tile('pall', 'cho', '', 'fa-hourglass-half', 'Chờ duyệt', cho.length, fmt(sum(cho)) + ' mã') +
+        tile('p8541', 'act', 'lay8541', 'fa-stopwatch', 'Hàng lấy 8541', b8.length, fmt(sum(b8)) + ' mã <span class="dp-dl sm ' + dl.c + '" title="' + dl.t + '"><i class="fa-regular fa-clock"></i> ' + dl.s + '</span>') +
+        tile('play', 'act', 'lay', 'fa-box-open', 'Hàng lấy', bl.length, fmt(sum(bl)) + ' mã') +
+        tile('pphat', 'act', 'phat', 'fa-truck-fast', 'Hàng phát', bp.length, fmt(sum(bp)) + ' mã') +
+        tile('pall', 'xong', '', 'fa-circle-check', 'Xong hôm nay', done.length, fmt(sum(done)) + ' mã');
     }
     function dpRenderWho(){
       const sel = $('dp-f-who'), names = [...new Set(DP.rows.map(r => r.ten).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
       const cur = DP.f.who;
-      sel.innerHTML = '<option value="">Tất cả bưu tá</option>' + names.map(n => '<option value="' + esc(n) + '"' + (n === cur ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
+      sel.innerHTML = '<option value="">Tất cả</option>' + names.map(n => '<option value="' + esc(n) + '"' + (n === cur ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
       if (cur && names.indexOf(cur) < 0){ DP.f.who = ''; sel.value = ''; }
     }
     function dpRenderList(rows){
       const box = $('dp-list');
       if (!DP.rows.length){
-        box.innerHTML = '<div class="empty"><div class="eico"><i class="fa-regular fa-paper-plane"></i></div><b>Chưa có yêu cầu nào</b>Gửi link (hoặc mã QR) ở trên cho bưu tá. Yêu cầu mới sẽ hiện ở đây kèm âm báo.</div>';
+        box.innerHTML = '<div class="empty"><div class="eico"><i class="fa-regular fa-paper-plane"></i></div><b>Chưa có yêu cầu nào</b>Yêu cầu bưu tá gửi sẽ hiện ở đây kèm âm báo.<div style="margin-top:12px"><button type="button" class="btn btn-secondary btn-sm" onclick="btSub(\'cd\');cdGo(\'cd-link\')"><i class="fa-solid fa-link"></i> Lấy link cho bưu tá</button></div></div>';
         return;
       }
       if (!rows.length){
@@ -5862,45 +6075,44 @@
       const shown = open ? r.ma : r.ma.slice(0, 8), more = r.ma.length - shown.length;
       const dupCodes = act ? r.ma.filter(c => (dup[c] || []).length > 1) : [];
       const dupIds = [...new Set([].concat(...dupCodes.map(c => dup[c].filter(x => x !== r.id))))];
-      const E = esc;
+      const E = esc, A = DP_APP[r.app];
       let h = '<article class="dp-card ' + L.c + ' tt-' + r.tt + (sel ? ' sel' : '') + (DP.fresh.has(r.id) ? ' fresh' : '') + '" data-id="' + E(r.id) + '">' +
         '<label class="dp-ck"><input type="checkbox" data-act="sel"' + (sel ? ' checked' : '') + ' aria-label="Chọn yêu cầu ' + E(r.id) + '"></label><div class="dp-body">';
       h += '<div class="dp-l1"><span class="dp-no">#' + E(dpShort(r.id)) + '</span><span class="dp-time" title="' + E(new Date(r.t).toLocaleString('vi-VN')) + '">' + dpWhen(r.t) + ' · ' + dpAgo(r.t) + '</span>' +
            '<span class="badge ' + T.c + '"><i class="fa-solid ' + T.ic + '"></i> ' + T.n + (r.tt !== 'cho' && r.txl ? ' ' + dpWhen(r.txl) : '') + '</span>' +
            (DP.f.sort !== 'pri' ? '<span class="dp-tag">' + L.n + '</span>' : '') +
-           (DP_APP[r.app] ? '<span class="dp-app a-' + r.app + '" title="Hình thức bưu tá chọn"><i class="fa-solid ' + DP_APP[r.app].ic + '"></i> ' + DP_APP[r.app].n + (DP_APP[r.app].sub ? ' <small>(' + DP_APP[r.app].sub + ')</small>' : '') + '</span>' : '') + '</div>';
-      h += '<div class="dp-l2"><span><i class="fa-solid fa-user"></i> <b>' + E(r.ten) + '</b>' + (r.sdt ? ' · ' + E(r.sdt) : '') + '</span>' +
+           (A ? '<span class="dp-app a-' + r.app + '" title="Hình thức bưu tá chọn"><i class="fa-solid ' + A.ic + '"></i> ' + A.n + (A.sub ? ' <small>(' + A.sub + ')</small>' : '') + '</span>' : '') +
+           (dupCodes.length ? '<span class="dp-dup"><i class="fa-solid fa-clone"></i> ' + dupCodes.length + ' mã trùng với ' + dupIds.map(x => '#' + E(dpShort(x))).join(', ') + '</span>' : '') + '</div>';
+      h += '<div class="dp-l2"><span class="who"><i class="fa-solid fa-user"></i> <b>' + E(r.ten) + '</b>' + (r.sdt ? ' · ' + E(r.sdt) : '') + '</span>' +
            '<span><i class="fa-solid fa-barcode"></i> <b>' + fmt(r.so) + '</b> mã</span>' +
            (r.anh.length ? '<span><i class="fa-regular fa-image"></i> ' + r.anh.length + ' ảnh</span>' : '') +
-           (dupCodes.length ? '<span class="dp-dup"><i class="fa-solid fa-clone"></i> ' + dupCodes.length + ' mã trùng với ' + dupIds.map(x => '#' + E(dpShort(x))).join(', ') + '</span>' : '') + '</div>';
+           (r.cho ? '<span><i class="fa-solid fa-user-group"></i> Cho: <b>' + E(r.cho) + '</b></span>' : '') +
+           (r.den ? '<span><i class="fa-solid fa-location-dot"></i> Đi: <b>' + E(r.den) + '</b></span>' : '') + '</div>';
       if (r.ma.length){
         h += '<div class="dp-codes">' + shown.map(c => '<button type="button" class="dp-code' + ((dup[c] || []).length > 1 && act ? ' dup' : '') + '" data-act="copy1" data-c="' + E(c) + '" title="Bấm để sao chép">' + E(c) + '</button>').join('') +
              (more > 0 ? '<button type="button" class="dp-more" data-act="open">+' + fmt(more) + ' mã</button>' : '') + '</div>';
       }else h += '<div class="dp-nocode"><i class="fa-regular fa-image"></i> Bưu tá chỉ gửi ảnh — mở chi tiết để xem ảnh và đọc mã</div>';
-      if (r.cho || r.den || r.gc){
-        h += '<div class="dp-l3">' + (r.cho ? '<span><i class="fa-solid fa-user-group"></i> Điều cho: <b>' + E(r.cho) + '</b></span>' : '') +
-             (r.den ? '<span><i class="fa-solid fa-location-dot"></i> Đi: <b>' + E(r.den) + '</b></span>' : '') +
-             (r.gc ? '<span class="gc"><i class="fa-regular fa-note-sticky"></i> ' + E(r.gc) + '</span>' : '') + '</div>';
-      }
+      if (r.gc) h += '<div class="dp-gc"><i class="fa-regular fa-note-sticky"></i>' + E(r.gc) + '</div>';
       if (r.gcxl) h += '<div class="dp-xl' + (r.tt === 'tuchoi' ? ' err' : '') + '"><i class="fa-solid fa-reply"></i> ' + E(r.gcxl) + '</div>';
-      if (open) h += dpExtraHTML(r);
-      h += '<div class="dp-acts">' +
+      if (open) h += dpExtraHTML(r, act);
+      h += '</div><div class="dp-acts">' +
         (r.tt === 'cho' ? '<button type="button" class="btn btn-primary btn-sm" data-act="duyet"><i class="fa-solid fa-thumbs-up"></i> Duyệt</button>' : '') +
         (act ? '<button type="button" class="btn btn-success btn-sm" data-act="xong"><i class="fa-solid fa-check-double"></i> Xử lý xong</button>' : '') +
-        (act ? '<button type="button" class="btn btn-danger btn-sm" data-act="tuchoi"><i class="fa-solid fa-ban"></i> Từ chối</button>' : '') +
-        (!act || r.tt === 'duyet' ? '<button type="button" class="btn btn-secondary btn-sm" data-act="cho"><i class="fa-solid fa-rotate-left"></i> Về chờ duyệt</button>' : '') +
-        (r.ma.length ? '<button type="button" class="btn btn-secondary btn-sm" data-act="copy"><i class="fa-solid fa-copy"></i> Sao chép ' + fmt(r.so) + ' mã</button>' : '') +
-        '<button type="button" class="btn btn-secondary btn-sm" data-act="open"><i class="fa-solid fa-chevron-' + (open ? 'up' : 'down') + '"></i> ' + (open ? 'Thu gọn' : 'Chi tiết' + (r.anh.length ? ' & ảnh' : '')) + '</button>' +
-        '</div></div></article>';
+        (!act ? '<button type="button" class="btn btn-secondary btn-sm" data-act="cho"><i class="fa-solid fa-rotate-left"></i> Về chờ duyệt</button>' : '') +
+        (r.ma.length ? '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-act="copy" title="Sao chép ' + fmt(r.so) + ' mã" aria-label="Sao chép ' + fmt(r.so) + ' mã"><i class="fa-solid fa-copy"></i></button>' : '') +
+        '<button type="button" class="btn btn-secondary btn-sm btn-icon' + (open ? ' on' : '') + '" data-act="open" title="' + (open ? 'Thu gọn' : 'Chi tiết' + (r.anh.length ? ', ảnh' : '') + ', từ chối, ghi chú') + '" aria-label="' + (open ? 'Thu gọn' : 'Chi tiết') + '" aria-expanded="' + open + '"><i class="fa-solid fa-' + (open ? 'chevron-up' : 'ellipsis') + '"></i></button>' +
+        '</div></article>';
       return h;
     }
-    function dpExtraHTML(r){
+    function dpExtraHTML(r, act){
       let h = '<div class="dp-extra">';
       if (r.anh.length) h += '<div class="dp-imgs">' + r.anh.map((id, i) => '<button type="button" class="dp-thumb' + (DP.img[id] ? ' ok' : '') + '" data-act="img" data-i="' + i + '" id="dpt-' + esc(id) + '"' + (DP.img[id] ? ' style="background-image:url(' + DP.img[id] + ')"' : '') + ' aria-label="Xem ảnh ' + (i + 1) + '"><span class="ld"><i class="fa-solid fa-spinner fa-spin"></i></span></button>').join('') + '</div>';
       h += '<div class="dp-note"><input class="field" data-note="' + esc(r.id) + '" maxlength="300" placeholder="Ghi chú xử lý (bưu tá sẽ thấy)" value="' + esc(r.gcxl) + '"><button type="button" class="btn btn-secondary btn-sm" data-act="note"><i class="fa-solid fa-floppy-disk"></i> Lưu ghi chú</button></div>';
       h += '<div class="dp-extra-acts">' +
+        (act ? '<button type="button" class="btn btn-danger btn-sm" data-act="tuchoi"><i class="fa-solid fa-ban"></i> Từ chối</button>' : '') +
+        (r.tt === 'duyet' ? '<button type="button" class="btn btn-secondary btn-sm" data-act="cho"><i class="fa-solid fa-rotate-left"></i> Về chờ duyệt</button>' : '') +
         (r.ma.length ? '<button type="button" class="btn btn-secondary btn-sm" data-act="tobb"><i class="fa-solid fa-file-signature"></i> Đưa ' + fmt(r.so) + ' mã vào biên bản</button>' : '') +
-        '<button type="button" class="btn btn-danger btn-sm" data-act="xoa"><i class="fa-solid fa-trash-can"></i> Xóa yêu cầu</button>' +
+        '<button type="button" class="btn btn-secondary btn-sm" data-act="xoa"><i class="fa-solid fa-trash-can"></i> Xóa yêu cầu</button>' +
         '<span class="hint">Gửi lúc ' + esc(new Date(r.t).toLocaleString('vi-VN')) + ' · mã yêu cầu ' + esc(r.id) + '</span></div>';
       return h + '</div>';
     }
@@ -6119,7 +6331,7 @@
     function dpKeepTxt(){ return DP.keepHours ? DP.keepHours + ' giờ' : (DP.keepDays || 7) + ' ngày'; }
     function dpRenderInfo(){
       const cb = $('dp-clean-t'); if (cb) cb.textContent = 'Dọn dữ liệu quá ' + dpKeepTxt();
-      const ta = $('dp-f-time-all'); if (ta) ta.textContent = DP.keepHours ? 'Tất cả (' + DP.keepHours + ' giờ qua)' : 'Tất cả (' + (DP.keepDays || 7) + ' ngày qua)';
+      const ta = $('dp-f-time-all'); if (ta) ta.textContent = DP.keepHours ? DP.keepHours + ' giờ qua' : (DP.keepDays || 7) + ' ngày qua';
       $('dp-data-info').innerHTML = '<i class="fa-solid fa-shield-halved"></i> Lưu ở Google Sheet “Điều phối”, ảnh ở thư mục Drive riêng · tự xóa sau ' + dpKeepTxt() + (DP.keepHours ? ' (kiểm tra 30 phút/lần)' : '') +
         (DP.lastClean ? ' · dọn gần nhất ' + esc(dpWhen(DP.lastClean)) : '');
       $('dp-sheet-btn').hidden = !DP.sheetUrl;
@@ -6166,14 +6378,26 @@
     }
 
     /* ---------- tab con ---------- */
+    const BT_SUBS = ['dp', 'lich', 'bbt', 'nd', 'tb', 'cd'];
     function btSub(k){
-      DP.sub = ['dp', 'lich', 'bbt', 'app'].indexOf(k) >= 0 ? k : 'dp';
+      if (k === 'app') k = 'cd';   // tên cũ "Quyền & thông báo"
+      DP.sub = BT_SUBS.indexOf(k) >= 0 ? k : 'dp';
       document.querySelectorAll('[data-bt]').forEach(b => { const on = b.dataset.bt === DP.sub; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      ['dp', 'lich', 'bbt', 'app'].forEach(x => { $('bt-' + x).hidden = x !== DP.sub; });
+      BT_SUBS.forEach(x => { const el = $('bt-' + x); if (el) el.hidden = x !== DP.sub; });
+      const a = document.querySelector('.bt-tab.active'); if (a && a.scrollIntoView) try{ a.scrollIntoView({ block:'nearest', inline:'nearest' }); }catch(e){}
+      btToolbar();
       if (DP.sub !== 'dp') apOnSub(DP.sub);
     }
+    // Nút trên thanh công cụ đổi theo mục: Xuất Excel chỉ ở Điều phối / Người dùng
+    function btToolbar(){
+      const x = $('tb-bt-xls'); if (!x) return;
+      x.hidden = DP.sub !== 'dp' && DP.sub !== 'nd';
+      x.title = DP.sub === 'nd' ? 'Xuất danh sách người dùng' : 'Xuất yêu cầu điều phối (theo bộ lọc)';
+    }
+    function btExport(){ if (DP.sub === 'nd' && typeof ndExport === 'function') ndExport(); else dpExport(); }
     function dpOnShow(){
       dpStart();
+      btToolbar();
       if (DP.sub !== 'dp') apOnSub(DP.sub);
       if (DP.ok && Date.now() - DP.lastSync > 8000) dpSync(false); else dpSchedule();
       dpRender();
@@ -6181,7 +6405,7 @@
     setInterval(() => {
       if (!DP.ok) return;
       if (curTab === 'tab-buuta' && DP.view === 'list' && !document.hidden){
-        document.querySelectorAll('.dp-gh .dp-dl, .dp-tile .dp-dl').forEach(el => { const d = dpDeadline(); el.className = 'dp-dl ' + d.c; el.innerHTML = '<i class="fa-regular fa-clock"></i> ' + d.t; });
+        document.querySelectorAll('.dp-gh .dp-dl, .dp-tile .dp-dl').forEach(el => { const d = dpDeadline(), sm = el.classList.contains('sm'); el.className = 'dp-dl ' + (sm ? 'sm ' : '') + d.c; el.innerHTML = '<i class="fa-regular fa-clock"></i> ' + (sm ? d.s : d.t); el.title = d.t; });
       }
     }, 30000);
 
@@ -6272,7 +6496,8 @@
     }
     function apRenderAll(){
       if ($('bt-lich') && !$('bt-lich').hidden && apReady('lich')) apRenderLich();
-      if ($('bt-app') && !$('bt-app').hidden && apReady('app')) apRenderApp();
+      if ($('bt-tb') && !$('bt-tb').hidden && apReady('tb')) apRenderTb();
+      if ($('bt-cd') && !$('bt-cd').hidden && apReady('cd')) apRenderCd();
     }
 
     /* ---------- lịch tuần ---------- */
@@ -6516,15 +6741,25 @@
     }
 
     /* ---------- quyền, thông báo, biên bản mặc định ---------- */
-    function apRenderApp(){
+    function apRenderApp(){ apRenderTb(); apRenderCd(); }
+    // Trang Link & cài đặt: chức năng cho bưu tá + thông tin sẵn trên biên bản
+    function apRenderCd(){
       const d = AP.d; if (!d) return;
       const q = d.quyen || {};
       $('ap-perm').innerHTML = AP_QUYEN.map(x => '<label class="ap-sw"><span class="ic"><i class="fa-solid ' + x.ic + '"></i></span><span class="tx"><b>' + x.n + '</b><span class="hint">' + x.d + '</span></span>' +
         '<input type="checkbox" role="switch" data-q="' + x.k + '"' + (q[x.k] !== false ? ' checked' : '') + '><i class="tg" aria-hidden="true"></i></label>').join('');
+      apRenderBbMd();
+    }
+    // Trang Thông báo: danh sách đã gửi
+    function apRenderTb(){
+      const d = AP.d; if (!d) return;
       const tb = d.tb || [];
       $('ap-tb-list').innerHTML = tb.length ? '<div class="ap-tb-h">Đã gửi (30 ngày)</div>' + tb.map(x => '<div class="ap-tb"><span class="ic' + (x.loai === 'lich' ? ' l' : '') + '"><i class="fa-solid ' + (x.loai === 'lich' ? 'fa-calendar-check' : 'fa-bullhorn') + '"></i></span>' +
         '<div class="tx"><b>' + esc(x.tieuDe) + '</b><span class="hint">' + esc(dpWhen(x.t)) + (x.noiDung ? ' · ' + esc(x.noiDung.slice(0, 140)) : '') + '</span></div>' +
-        '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-tbx="' + esc(x.id) + '" title="Xóa thông báo" aria-label="Xóa thông báo"><i class="fa-solid fa-trash-can"></i></button></div>').join('') : '';
+        '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-tbx="' + esc(x.id) + '" title="Xóa thông báo" aria-label="Xóa thông báo"><i class="fa-solid fa-trash-can"></i></button></div>').join('') : '<p class="hint" style="margin:14px 0 0">Chưa gửi thông báo nào trong 30 ngày.</p>';
+    }
+    function apRenderBbMd(){
+      const d = AP.d; if (!d) return;
       const b = d.bbMacDinh || {}, chua = !b.bcCode && !b.bcName && !(b.mau || []).length;
       $('ap-bc-code').value = b.bcCode || (chua ? '024K05' : '');
       $('ap-bc-name').value = b.bcName || (chua ? 'HNI YÊN NGHĨA' : '');
@@ -6637,10 +6872,158 @@
     }
     function apOnSub(k){
       if (k === 'lich'){ if (apReady('lich')){ if (!AP.d) apLoad(''); else { apRenderLich(); if (!AP.dirty) apLoad(AP.tuan, true); } } }
-      else if (k === 'app'){ if (apReady('app')){ if (!AP.d) apLoad(''); else apRenderApp(); } }
+      else if (k === 'tb'){ if (apReady('tb')){ if (!AP.d) apLoad(''); else apRenderTb(); } }
+      else if (k === 'cd'){ if (apReady('cd')){ if (!AP.d) apLoad(''); else apRenderCd(); } }
+      else if (k === 'nd'){ if (apReady('nd') && typeof ndOnShow === 'function') ndOnShow(); }
       else if (k === 'bbt') apBbtLoad(false);
     }
     window.addEventListener('beforeunload', e => { if (AP.dirty){ e.preventDefault(); e.returnValue = ''; } });
+
+    /* ============================================================
+       QUẢN LÍ BƯU TÁ — THÔNG TIN NGƯỜI DÙNG (phía admin)
+       Dữ liệu ở sheet "Người dùng" (Code.gs). Bưu tá tự nhập trên app; admin thêm / sửa / xóa.
+       ============================================================ */
+    const ND_CA = { cn:'Cả ngày', s:'Sáng', c:'Chiều', n:'Nghỉ' };
+    const NDA = { rows:[], at:0, busy:false, f:'', viTri:[], edit:'' };
+    function ndOnShow(){ if (!NDA.at || Date.now() - NDA.at > 60000) ndLoad(false); else ndRender(); }
+    async function ndLoad(force){
+      if (!DP.ok || NDA.busy) return;
+      NDA.busy = true;
+      if (!NDA.at) $('nd-list').innerHTML = '<div class="dp-skel"><i></i><i></i></div>';
+      try{
+        const r = await dpCall('ndDanhSach', DP.pin);
+        NDA.rows = r.rows || []; NDA.viTri = r.viTri || []; NDA.at = Date.now(); NDA.max = r.max || 300;
+        if (r.now) DP.skew = r.now - Date.now();
+        ndRender();
+        if (force) toast('Đã tải lại danh sách người dùng');
+      }catch(err){
+        const old = /not found|Không hỗ trợ thao tác|is not defined|Script function/i.test(err.message);
+        $('nd-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-triangle-exclamation"></i></div><b>' + (old ? 'Máy chủ chưa có phần Người dùng' : 'Chưa tải được danh sách') + '</b>' +
+          esc(old ? 'Dán Code.gs mới vào Apps Script rồi Triển khai → Quản lý bản triển khai → Phiên bản mới.' : err.message) + '</div>';
+        if (/DP_PIN|DP_KHOA/.test(err.message)) dpSync(true);
+      }finally{ NDA.busy = false; }
+    }
+    const ndInit = n => { const p = String(n || '').trim().split(/\s+/).filter(Boolean); return p.length ? (p.length > 1 ? p[p.length - 2][0] + p[p.length - 1][0] : p[0].slice(0, 2)).toUpperCase() : '?'; };
+    function ndSeen(t){
+      if (!t) return { t:'—', on:false };
+      const m = Math.max(0, Math.round((dpNow() - t) / 60000));
+      if (m <= 10) return { t:'Đang dùng app', on:true };
+      if (m < 60) return { t:m + ' phút trước', on:false };
+      return { t:Math.floor(m / 60) + ' giờ trước', on:false };
+    }
+    function ndView(){
+      const q = normQ(searchState['tab-buuta']);
+      return NDA.rows.filter(r => {
+        if (NDA.f === '-' ? r.viTri : (NDA.f && r.viTri !== NDA.f)) return false;
+        if (!q) return true;
+        const hay = (r.ten + ' ' + r.viTri + ' ' + r.sdt + ' ' + r.maNv + ' ' + r.tuyen + ' ' + r.gc).toLowerCase();
+        return q.split(/\s+/).every(t => hay.indexOf(t) >= 0);
+      }).sort((a, b) => a.ten.localeCompare(b.ten, 'vi'));
+    }
+    function ndRender(){
+      const c = $('bt-nd-cnt'); if (c){ c.hidden = !NDA.rows.length; c.textContent = NDA.rows.length; }
+      if (!$('nd-list')) return;
+      const by = {};
+      NDA.rows.forEach(r => { const k = r.viTri || '-'; by[k] = (by[k] || 0) + 1; });
+      const keys = Object.keys(by).filter(k => k !== '-').sort((a, b) => by[b] - by[a] || a.localeCompare(b, 'vi'));
+      if (NDA.f && NDA.f !== '-' && !by[NDA.f]) NDA.f = '';
+      const chip = (k, n, label) => '<button type="button" class="nd-chip' + (NDA.f === k ? ' on' : '') + '" data-ndf="' + esc(k) + '">' + esc(label) + ' <b>' + n + '</b></button>';
+      $('nd-filter').innerHTML = NDA.rows.length ? chip('', NDA.rows.length, 'Tất cả') + keys.map(k => chip(k, by[k], k)).join('') + (by['-'] ? chip('-', by['-'], 'Chưa có vị trí') : '') : '';
+      const online = NDA.rows.filter(r => ndSeen(r.seen).on).length;
+      $('nd-sum').textContent = NDA.rows.length ? fmt(NDA.rows.length) + ' người · ' + online + ' người đang dùng app · bưu tá tự nhập trên app, bạn có thể thêm / sửa giúp.' : 'Bưu tá tự nhập trên app; bạn có thể thêm, sửa giúp.';
+      const rows = ndView();
+      if (!NDA.rows.length){
+        $('nd-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-address-book"></i></div><b>Chưa có người dùng nào</b>Bưu tá mở app, nhập tên + số điện thoại là hiện ở đây. Bạn cũng có thể bấm “Thêm người dùng”.</div>';
+        return;
+      }
+      if (!rows.length){ $('nd-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-magnifying-glass"></i></div><b>Không có người phù hợp</b>Đổi bộ lọc hoặc ô tìm kiếm.</div>'; return; }
+      const tel = s => s ? '<a class="nd-tel" href="tel:' + esc(String(s).replace(/[^\d+]/g, '')) + '">' + esc(s) + '</a>' : '<span class="nd-muted">—</span>';
+      const ca = k => ND_CA[k] ? '<span class="nd-ca ' + k + '">' + ND_CA[k] + '</span>' : '<span class="nd-muted">—</span>';
+      const tb = rows.map(r => { const sn = ndSeen(r.seen); return '<tr data-nd="' + esc(r.id) + '">' +
+        '<td><div class="nd-who"><span class="nd-av' + (sn.on ? ' on' : '') + '">' + esc(ndInit(r.ten)) + '</span><span style="min-width:0"><b>' + esc(r.ten) + '</b><small>' + (r.maNv ? 'Mã NV ' + esc(r.maNv) : (r.nDev ? r.nDev + ' máy' : 'Admin thêm')) + '</small></span></div></td>' +
+        '<td>' + (r.viTri ? esc(r.viTri) : '<span class="nd-muted">—</span>') + '</td>' +
+        '<td>' + tel(r.sdt) + '</td>' +
+        '<td>' + (r.tuyen ? esc(r.tuyen) : '<span class="nd-muted">—</span>') + (r.gc ? '<small class="hint" style="display:block">' + esc(r.gc) + '</small>' : '') + '</td>' +
+        '<td>' + ca(r.ca) + '</td>' +
+        '<td><span class="nd-seen' + (sn.on ? ' on' : '') + '">' + sn.t + '</span></td>' +
+        '<td class="ac"><button type="button" class="btn btn-secondary btn-sm btn-icon" data-nde="' + esc(r.id) + '" title="Sửa" aria-label="Sửa ' + esc(r.ten) + '"><i class="fa-solid fa-pen"></i></button></td></tr>'; }).join('');
+      // thẻ (điện thoại): chỉ hiện ô có dữ liệu, không để dấu "—" trơ trọi
+      const cards = rows.map(r => { const sn = ndSeen(r.seen);
+        const r1 = (r.viTri ? '<span>' + esc(r.viTri) + '</span>' : '') + (r.ca ? ca(r.ca) : '') + (r.seen ? '<span class="nd-seen' + (sn.on ? ' on' : '') + '">' + sn.t + '</span>' : '');
+        const r2 = (r.sdt ? tel(r.sdt) : '') + (r.tuyen ? '<span><i class="fa-solid fa-route"></i> ' + esc(r.tuyen) + '</span>' : '');
+        return '<div class="nd-c" data-nd="' + esc(r.id) + '"><span class="nd-av' + (sn.on ? ' on' : '') + '">' + esc(ndInit(r.ten)) + '</span><div class="tx"><b>' + esc(r.ten) + '</b>' +
+        (r1 ? '<div class="row">' + r1 + '</div>' : '') + (r2 ? '<div class="row">' + r2 + '</div>' : '') + '</div>' +
+        '<div class="acts"><button type="button" class="btn btn-secondary btn-sm btn-icon" data-nde="' + esc(r.id) + '" aria-label="Sửa ' + esc(r.ten) + '"><i class="fa-solid fa-pen"></i></button></div></div>'; }).join('');
+      $('nd-list').innerHTML = '<div class="nd-tbl-wrap"><table class="nd-tbl"><thead><tr><th>Họ và tên</th><th>Vị trí</th><th>Số điện thoại</th><th>Tuyến đường / khu vực</th><th>Ca hôm nay</th><th>Hoạt động</th><th></th></tr></thead><tbody>' + tb + '</tbody></table></div>' +
+        '<div class="nd-cards">' + cards + '</div>';
+    }
+    $('nd-filter').addEventListener('click', e => { const b = e.target.closest('[data-ndf]'); if (!b) return; NDA.f = b.dataset.ndf; ndRender(); });
+    $('nd-list').addEventListener('click', e => { const b = e.target.closest('[data-nde]'); if (b) ndEdit(b.dataset.nde); });
+
+    /* ---------- thêm / sửa ---------- */
+    function ndVtChips(){
+      const list = [...new Set(NDA.viTri.concat(NDA.rows.map(r => r.viTri).filter(Boolean)))].slice(0, 10), cur = $('nd-vt').value.trim().toLowerCase();
+      $('nd-vt-q').innerHTML = list.map(v => '<button type="button" class="' + (v.toLowerCase() === cur ? 'on' : '') + '" data-v="' + esc(v) + '">' + esc(v) + '</button>').join('');
+    }
+    $('nd-vt-q').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; const i = $('nd-vt'); i.value = i.value.trim().toLowerCase() === b.dataset.v.toLowerCase() ? '' : b.dataset.v; ndVtChips(); });
+    $('nd-vt').addEventListener('input', ndVtChips);
+    function ndEdit(id){
+      const r = id ? NDA.rows.find(x => x.id === id) : null;
+      if (id && !r) return;
+      NDA.edit = r ? r.id : '';
+      $('nd-m-t').textContent = r ? 'Sửa thông tin: ' + r.ten : 'Thêm người dùng';
+      $('nd-ten').value = r ? r.ten : ''; $('nd-vt').value = r ? r.viTri : ''; $('nd-sdt').value = r ? r.sdt : '';
+      $('nd-manv').value = r ? r.maNv : ''; $('nd-tuyen').value = r ? r.tuyen : ''; $('nd-gc').value = r ? r.gc : '';
+      $('nd-tuyen-dl').innerHTML = [...new Set(NDA.rows.map(x => x.tuyen).filter(Boolean))].map(v => '<option value="' + esc(v) + '">').join('');
+      $('nd-meta').textContent = r ? 'Cập nhật ' + (r.sua ? dpWhen(r.sua) : '—') + (r.boi ? ' bởi ' + r.boi : '') + (r.nDev ? ' · đã dùng app trên ' + r.nDev + ' máy' : ' · chưa mở app') : 'Người được thêm sẽ có sẵn trong danh sách chọn tên của app bưu tá.';
+      $('nd-del').hidden = !r;
+      ndVtChips();
+      $('nd-modal').hidden = false;
+      setTimeout(() => $('nd-ten').focus(), 40);
+    }
+    function ndClose(){ $('nd-modal').hidden = true; }
+    async function ndSave(){
+      const d = { id:NDA.edit, ten:$('nd-ten').value.trim(), viTri:$('nd-vt').value.trim(), sdt:$('nd-sdt').value.trim(), maNv:$('nd-manv').value.trim(), tuyen:$('nd-tuyen').value.trim(), gc:$('nd-gc').value.trim() };
+      if (!d.ten){ toast('Nhập họ và tên'); $('nd-ten').focus(); return; }
+      const n = d.sdt.replace(/\D/g, '').length;
+      if (d.sdt && (n < 9 || n > 12)){ toast('Số điện thoại chưa đúng (9–12 chữ số)'); $('nd-sdt').focus(); return; }
+      const b = $('nd-save'); b.disabled = true;
+      try{
+        const r = await dpCall('ndLuu', DP.pin, d);
+        ndClose(); sfx('done');
+        toast(r.moi ? 'Đã thêm ' + d.ten : 'Đã lưu thông tin ' + d.ten);
+        NDA.at = 0; ndLoad(false);
+      }catch(err){ sfx('err'); toast('Không lưu được: ' + err.message); }
+      finally{ b.disabled = false; }
+    }
+    async function ndDelete(){
+      const r = NDA.rows.find(x => x.id === NDA.edit); if (!r) return;
+      if (!(await askConfirm('Xóa ' + r.ten + '?', 'Xóa khỏi danh sách người dùng (yêu cầu, lịch đã có vẫn giữ). Nếu người này mở lại app và lưu thông tin, tên sẽ được thêm lại.', 'Xóa'))) return;
+      try{
+        await dpCall('ndXoa', DP.pin, [r.id]);
+        ndClose(); toast('Đã xóa ' + r.ten);
+        NDA.at = 0; ndLoad(false);
+      }catch(err){ toast('Không xóa được: ' + err.message); }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('nd-modal') && !$('nd-modal').hidden) ndClose(); });
+
+    /* ---------- xuất Excel ---------- */
+    function ndExport(){
+      const rows = ndView();
+      if (!rows.length){ toast('Không có người dùng nào để xuất.'); return; }
+      if (typeof XLSX === 'undefined'){ toast('Chưa tải được thư viện Excel.'); return; }
+      const aoa = [['STT', 'Họ và tên', 'Vị trí', 'Số điện thoại', 'Mã NV', 'Tuyến đường / khu vực', 'Ghi chú', 'Ca hôm nay', 'Cập nhật lúc', 'Cập nhật bởi']];
+      rows.forEach((r, i) => aoa.push([i + 1, r.ten, r.viTri, r.sdt, r.maNv, r.tuyen, r.gc, ND_CA[r.ca] || '', r.sua ? new Date(r.sua).toLocaleString('vi-VN') : '', r.boi]));
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      for (let rr = 1; rr < aoa.length; rr++) [3, 4].forEach(c => { const ref = XLSX.utils.encode_cell({ r:rr, c }); if (ws[ref]){ ws[ref].t = 's'; ws[ref].z = '@'; } });
+      ws['!cols'] = [6, 24, 16, 15, 12, 30, 26, 11, 18, 12].map(w => ({ wch:w }));
+      ws['!autofilter'] = { ref:'A1:J' + aoa.length };
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Người dùng');
+      const d = new Date(dpNow());
+      XLSX.writeFile(wb, 'NguoiDung_' + d.getFullYear() + '-' + dpPad(d.getMonth() + 1) + '-' + dpPad(d.getDate()) + '.xlsx');
+      toast('Đã xuất ' + fmt(rows.length) + ' người dùng');
+    }
 
     // Khởi tạo tab biên bản (bọc try/catch: nếu lỗi ở đây thì các tab khác vẫn chạy bình thường)
     try{ bbRestore(); bbRefresh(); }
