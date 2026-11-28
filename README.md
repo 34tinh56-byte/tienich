@@ -15,14 +15,14 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 ## Cài lần đầu
 
-1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 29.11.1 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
+1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 29.11.2 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
    Giữ nguyên: Thực thi bằng **Tôi**, Ai có quyền truy cập **Bất kỳ ai**.
 2. **GitHub:** repository **Public** (ví dụ `tienich`) → Add file → Upload files → kéo **tất cả tệp trong gói** vào → Commit changes.
 3. **Bật Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, thư mục `/ (root)` → Save.
    Đợi 1–2 phút, địa chỉ trang là `https://<tên-tài-khoản>.github.io/tienich/`.
 4. **Nối 2 bên:** mở tiện ích bằng link Apps Script → **Quản lí bưu tá** → trang **Link & cài đặt** → mục **GitHub** → dán địa chỉ GitHub vào ô **Địa chỉ trang GitHub Pages** → **Lưu**.
 5. **Tệp cauhinh.js:** cũng ở mục **GitHub**, bấm **Tải cauhinh.js** → đưa tệp lên repository (Add file → Upload files) → Commit → 1–2 phút sau bấm **Kiểm tra trên GitHub** (báo xanh là xong).
-6. Gửi cho bưu tá link `https://<tên-tài-khoản>.github.io/tienich/dieuphoi.html` (nút **Link & QR cho bưu tá** trên thanh công cụ). Mở link → nhập tên, vị trí, SĐT, tuyến 1 lần → dùng.
+6. Gửi cho bưu tá link `https://<tên-tài-khoản>.github.io/tienich/dieuphoi.html` (nút **Link & QR cho bưu tá** trên thanh công cụ). Mở link → chọn tên mình (không cần mật khẩu) → dùng.
 
 ## Mỗi lần cập nhật phiên bản
 
@@ -42,7 +42,7 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 | **Thông báo** | Soạn thông báo gửi tới app bưu tá |
 | **Link & cài đặt** | Link + QR cho bưu tá, gợi ý trên app (danh sách tên, điểm đến), bật/tắt chức năng, mẫu biên bản, GitHub, dữ liệu |
 
-Thông tin người dùng lưu ở sheet **Người dùng** (tự tạo). Bưu tá đang dùng app sẽ tự gửi thông tin lần mở app đầu tiên sau khi cập nhật; admin sửa giúp được và app tự nhận bản sửa.
+Bưu tá đăng nhập bằng cách chọn tên (không mật khẩu); tên đó tự có trong sheet **Người dùng** (tự tạo). Vị trí, SĐT, mã NV, tuyến **chỉ admin cập nhật** ở trang Người dùng; app bưu tá chỉ hiện để xem, SĐT che bớt (ví dụ 091 ••• 678). SĐT gửi kèm yêu cầu điều phối, đăng ký lịch, biên bản lấy theo hồ sơ này.
 
 ## Lưu ý
 

@@ -548,7 +548,6 @@
     .who.sm button{ min-height:40px; padding:0 13px; font-size:14px; font-weight:600; }
     .who:empty{ display:none; }
     .opt-t{ font-weight:500; color:var(--muted); }
-    .opt-note{ margin:14px 0 -2px; padding:8px 11px; border-radius:10px; background:var(--canvas); color:var(--muted); font-size:13px; line-height:1.45; }
     .two{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     @media (max-width:380px){ .two{ grid-template-columns:1fr; } }
     .pf-note{ display:flex; align-items:flex-start; gap:8px; margin:12px 0 0; font-size:13px; color:var(--muted); line-height:1.45; }
@@ -561,9 +560,13 @@
     .pf-card small{ font-size:13px; color:#C6D2E3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .pf-card .sync{ margin-left:auto; flex:none; font-size:12px; font-weight:700; padding:4px 9px; border-radius:99px; background:rgba(255,255,255,.12); color:#E6EDF6; white-space:nowrap; }
     .pf-card .sync.ok{ background:rgba(22,167,121,.22); color:#B8F0DB; }
-    .pf-card .sync.bad{ background:rgba(240,160,40,.22); color:#FFD98A; }
-    #me-err{ margin:4px 0 8px; padding:10px 12px; border-radius:12px; background:var(--warn-soft); }
-    #me-err[hidden]{ display:none; }
+    #me-save[hidden]{ display:none; }
+    .pf-ro{ margin:16px 0 0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--paper); }
+    .pf-ro .ro-r{ display:flex; align-items:baseline; justify-content:space-between; gap:14px; padding:11px 14px; font-size:14px; }
+    .pf-ro .ro-r + .ro-r{ border-top:1px solid var(--line-2); }
+    .pf-ro .ro-k{ flex:none; color:var(--muted); }
+    .pf-ro .ro-v{ min-width:0; font-weight:600; text-align:right; overflow-wrap:anywhere; }
+    .pf-ro .ro-none{ font-weight:500; color:var(--faint); }
     .set{ display:flex; align-items:center; gap:12px; min-height:56px; padding:8px 0; border-bottom:1px solid var(--line-2); font-size:15px; }
     .set:last-child{ border-bottom:0; }
     .set > i{ width:36px; height:36px; flex:none; border-radius:10px; display:grid; place-items:center; background:var(--ink-soft); }
@@ -983,53 +986,34 @@
 
   <nav class="tabbar" id="tabbar" aria-label="Chức năng"><div class="tabbar-in" id="tabbar-in"></div></nav>
 
-  <!-- Hồ sơ lần đầu -->
+  <!-- Đăng nhập lần đầu: chỉ cần tên -->
   <div class="sheet-back" id="hello" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="hello-t">
       <h3 id="hello-t">Bạn là ai?</h3>
-      <p class="lead">Chọn tên của bạn (đúng tên admin xếp lịch). Chỉ cần làm 1 lần trên máy này.</p>
+      <p class="lead">Chọn tên của bạn để đăng nhập, không cần mật khẩu. Chỉ cần làm 1 lần trên máy này.</p>
       <div class="who" id="hello-who"></div>
       <label class="lb" for="h-ten">Họ và tên</label>
-      <input id="h-ten" class="field" autocomplete="name" maxlength="60" placeholder="VD: Nguyễn Văn A">
-      <p class="opt-note">Vị trí, số điện thoại, tuyến: không bắt buộc — giúp admin liên hệ và phân tuyến.</p>
-      <label class="lb" for="h-vt">Vị trí</label>
-      <div class="who sm" id="h-vt-q"></div>
-      <input id="h-vt" class="field" maxlength="40" placeholder="Hoặc gõ vị trí khác" autocomplete="off">
-      <div class="two">
-        <div><label class="lb" for="h-sdt">Số điện thoại</label><input id="h-sdt" class="field" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xx xxx xxx"></div>
-        <div><label class="lb" for="h-tuyen">Tuyến / khu vực</label><input id="h-tuyen" class="field" maxlength="120" list="dl-tuyen" placeholder="VD: Yên Nghĩa" autocomplete="off"></div>
-      </div>
-      <p class="pf-note"><i class="fa-solid fa-shield-halved"></i> Chỉ admin bưu cục xem được số điện thoại của bạn.</p>
-      <button type="button" class="btn btn-go btn-block" style="margin-top:12px" onclick="saveHello()"><i class="fa-solid fa-check"></i> Bắt đầu</button>
+      <input id="h-ten" class="field" autocomplete="name" maxlength="60" placeholder="Chọn tên ở trên hoặc gõ tên">
+      <p class="pf-note"><i class="fa-solid fa-id-card"></i> Vị trí, số điện thoại, tuyến do admin cập nhật, bạn xem ở mục Thông tin của tôi.</p>
+      <button type="button" class="btn btn-go btn-block" style="margin-top:12px" onclick="saveHello()"><i class="fa-solid fa-right-to-bracket"></i> Bắt đầu</button>
     </div>
   </div>
 
-  <!-- Hồ sơ & cài đặt -->
+  <!-- Thông tin của tôi & cài đặt: chỉ đổi được tên; thông tin khác do admin cập nhật -->
   <div class="sheet-back" id="me" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="me-t">
       <h3 id="me-t">Thông tin của tôi <button type="button" class="x" onclick="closeSheet('me')" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button></h3>
       <div class="pf-card" id="me-card"></div>
-      <p class="pf-note warn" id="me-err" role="alert" hidden></p>
       <label class="lb" for="me-ten">Họ và tên</label>
       <input id="me-ten" class="field" maxlength="60" autocomplete="name">
       <div class="who" id="me-who"></div>
-      <label class="lb" for="me-vt">Vị trí</label>
-      <div class="who sm" id="me-vt-q"></div>
-      <input id="me-vt" class="field" maxlength="40" placeholder="Hoặc gõ vị trí khác" autocomplete="off">
-      <div class="two">
-        <div><label class="lb" for="me-sdt">Số điện thoại</label><input id="me-sdt" class="field" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="09xx xxx xxx"></div>
-        <div><label class="lb" for="me-manv">Mã nhân viên</label><input id="me-manv" class="field" maxlength="30" autocomplete="off" autocapitalize="characters"></div>
-      </div>
-      <label class="lb" for="me-tuyen">Tuyến đường / khu vực phụ trách</label>
-      <input id="me-tuyen" class="field" maxlength="120" list="dl-tuyen" placeholder="VD: Yên Nghĩa – Đồng Mai" autocomplete="off">
-      <div class="who sm" id="me-tuyen-q"></div>
-      <datalist id="dl-tuyen"></datalist>
-      <p class="pf-note" id="me-st"><i class="fa-solid fa-shield-halved"></i> Chỉ admin bưu cục xem được số điện thoại của bạn.</p>
-      <button type="button" class="btn btn-go btn-block" style="margin-top:12px" onclick="saveMe()"><i class="fa-solid fa-floppy-disk"></i> Lưu thông tin</button>
+      <button type="button" class="btn btn-go btn-block" id="me-save" style="margin-top:12px" onclick="saveMe()" hidden><i class="fa-solid fa-user-pen"></i> Đổi tên</button>
+      <div class="pf-ro" id="me-ro" aria-label="Thông tin do admin cập nhật"></div>
+      <p class="pf-note"><i class="fa-solid fa-lock"></i> Vị trí, số điện thoại, mã NV, tuyến do admin cập nhật. Cần sửa, báo admin.</p>
       <div style="margin-top:14px">
         <label class="set"><i class="fa-solid fa-volume-high"></i><span>Âm báo khi quét<small>Bíp khi thêm mã, báo mã trùng</small></span><input type="checkbox" id="me-snd" onchange="setSound(this.checked)"></label>
         <div class="set" id="me-install"><i class="fa-solid fa-mobile-screen"></i><span>Thêm vào màn hình chính<small id="me-install-t"></small></span></div>
-        <div class="set"><i class="fa-solid fa-circle-info"></i><span>Phiên bản 29.11.1<small id="me-mode"></small></span></div>
+        <div class="set"><i class="fa-solid fa-circle-info"></i><span>Phiên bản 29.11.2<small id="me-mode"></small></span></div>
       </div>
     </div>
   </div>
@@ -1594,7 +1578,7 @@
     function sjson(k, d){ try{ const v = JSON.parse(sget(k) || 'null'); return v == null ? d : v; }catch(e){ return d; } }
     const QUYEN0 = { dp:true, bb:true, lich_dk:true, lich_xem:true };
     // APP: trạng thái chung; APP.d = dữ liệu máy chủ gửi về (apTongHop)
-    const APP = { dev:'', me:{ ten:'', sdt:'', maNv:'', viTri:'', tuyen:'', at:0, sync:true }, d:null, v:'', cfg:{ buuTa:[], diemDen:[], thongBao:'', cutoff:'15:30', ghLink:'', quyen:QUYEN0, lich:{ maxOff:2, ahead:14 }, bb:null, keepHours:5, keepDays:0, nd:{ viTri:[], tuyen:[] } },
+    const APP = { dev:'', me:{ ten:'', viTri:'', sdtAn:'', maNv:'', tuyen:'', at:0, sync:true }, d:null, v:'', cfg:{ buuTa:[], diemDen:[], thongBao:'', cutoff:'15:30', ghLink:'', quyen:QUYEN0, lich:{ maxOff:2, ahead:14 }, bb:null, keepHours:5, keepDays:0 },
                   tab:'', loaded:false, legacy:false, loading:false, err:'', first:true, prompt:null };
 
     /* ---------------- Âm báo (Web Audio, không cần file) ---------------- */
@@ -1738,79 +1722,61 @@
     const inApp = () => /FBAN|FBAV|FB_IAB|Messenger|Instagram|Zalo|Line\/|musical_ly|BytedanceWebview/i.test(navigator.userAgent);
     const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-    /* ---------------- Thông tin người dùng (tên dùng cho mọi chức năng; gửi admin để liên hệ, phân tuyến) ---------------- */
-    const VI_TRI0 = ['Bưu tá', 'Nhân viên kho', 'Điều phối', 'Trưởng bưu cục', 'Tài xế'];
+    /* ---------------- Đăng nhập bằng tên + thông tin người dùng ----------------
+       Bưu tá chỉ chọn / đổi tên (không mật khẩu). Vị trí, SĐT, mã NV, tuyến do admin cập nhật ở trang
+       Người dùng — app chỉ hiện để xem; SĐT máy chủ đã che bớt (sdtAn). */
+    const RO = ['viTri', 'sdtAn', 'maNv', 'tuyen'];
     function loadMe(){
       let m = sjson(K.me, null);
       if (!m){
         // chuyển từ bản cũ (tên lưu trong nháp điều phối)
         const d = sjson(K.draft, null);
-        m = { ten:d && d.ten ? String(d.ten) : '', sdt:d && d.sdt ? String(d.sdt) : '' };
+        m = { ten:d && d.ten ? String(d.ten) : '' };
       }
       const s0 = v => String(v == null ? '' : v);
-      const me = { ten:s0(m.ten).slice(0, 60), sdt:s0(m.sdt).slice(0, 30), maNv:s0(m.maNv).slice(0, 30), viTri:s0(m.viTri).slice(0, 40),
+      const me = { ten:s0(m.ten).slice(0, 60), viTri:s0(m.viTri).slice(0, 40), sdtAn:s0(m.sdtAn).slice(0, 30), maNv:s0(m.maNv).slice(0, 30),
                    tuyen:s0(m.tuyen).slice(0, 120), at:Number(m.at) || 0, sync:m.sync };
-      // bản cũ: 1 ô "SĐT / Mã NV" → có chữ cái thì là mã nhân viên
-      if (me.sdt && /[a-z]/i.test(me.sdt) && !me.maNv){ me.maNv = me.sdt; me.sdt = ''; }
-      if (typeof me.sync !== 'boolean') me.sync = !me.ten;   // hồ sơ cũ có tên → chưa gửi admin, sẽ tự gửi
+      if (typeof me.sync !== 'boolean') me.sync = !me.ten;   // hồ sơ bản cũ có tên → chưa gắn với hồ sơ trên máy chủ, sẽ tự gửi
       APP.me = me;
-      if (me.ten) sset(K.me, JSON.stringify(me));
+      if (me.ten) sset(K.me, JSON.stringify(me));            // không giữ SĐT bản cũ tự nhập trên máy
       renderMe();
     }
     function meSave(m){ APP.me = m; sset(K.me, JSON.stringify(m)); renderMe(); }
-    // dùng cho ô "SĐT / Mã NV" khi gửi yêu cầu, đăng ký, biên bản
-    const meLienHe = () => APP.me.sdt || APP.me.maNv || '';
+    // SĐT / mã NV kèm yêu cầu, đăng ký, biên bản: máy chủ tự lấy theo hồ sơ admin cập nhật
+    const meLienHe = () => APP.me.maNv || '';
     function renderMe(){
       $('me-av').innerHTML = APP.me.ten ? esc(initials(APP.me.ten)) : '<i class="fa-solid fa-user"></i>';
       $('me-btn').setAttribute('aria-label', APP.me.ten ? 'Thông tin của tôi: ' + APP.me.ten : 'Thông tin của tôi và cài đặt');
     }
-    function rosterChips(box, inp){
+    // nút chọn tên nhanh (danh sách admin + người dùng đã có)
+    function rosterChips(box, inp, after){
       const list = (APP.cfg.buuTa || []).filter(n => !appOf(n)).slice(0, 40), cur = norm(inp.value);
       box.innerHTML = list.map(n => '<button type="button" data-n="' + esc(n) + '" class="' + (norm(n) === cur ? 'on' : '') + '">' + esc(n) + '</button>').join('');
-      box.onclick = e => { const b = e.target.closest('button[data-n]'); if (!b) return; inp.value = b.dataset.n; rosterChips(box, inp); sfx('tap'); };
-      inp.oninput = () => rosterChips(box, inp);
+      box.onclick = e => { const b = e.target.closest('button[data-n]'); if (!b) return; inp.value = b.dataset.n; rosterChips(box, inp, after); sfx('tap'); };
+      inp.oninput = () => rosterChips(box, inp, after);
+      if (after) after();
     }
-    // nút chọn nhanh cho Vị trí / Tuyến (bấm lại = bỏ chọn)
-    function pickChips(box, inp, list){
-      const cur = norm(inp.value);
-      box.innerHTML = list.map(n => '<button type="button" data-n="' + esc(n) + '" class="' + (norm(n) === cur ? 'on' : '') + '">' + esc(n) + '</button>').join('');
-      box.onclick = e => { const b = e.target.closest('button[data-n]'); if (!b) return; inp.value = norm(inp.value) === norm(b.dataset.n) ? '' : b.dataset.n; pickChips(box, inp, list); sfx('tap'); };
-      inp.oninput = () => pickChips(box, inp, list);
-    }
-    function viTriList(){ const s = new Set(), out = []; VI_TRI0.concat((APP.cfg.nd && APP.cfg.nd.viTri) || []).forEach(v => { const k = norm(v); if (v && !s.has(k)){ s.add(k); out.push(v); } }); return out.slice(0, 10); }
-    const tuyenList = () => ((APP.cfg.nd && APP.cfg.nd.tuyen) || []).slice(0, 12);
-    function fillTuyenDl(){ const dl = $('dl-tuyen'); if (dl) dl.innerHTML = ((APP.cfg.nd && APP.cfg.nd.tuyen) || []).map(v => '<option value="' + esc(v) + '">').join(''); }
-    function sdtOk(v){ const n = String(v || '').replace(/\D/g, '').length; return !v || (n >= 9 && n <= 12); }
+    const tenGo = v => String(v || '').trim().replace(/\s+/g, ' ').slice(0, 60);
     function needHello(){
       if (APP.me.ten || !$('hello').hidden) return;
-      $('h-ten').value = ''; $('h-sdt').value = ''; $('h-vt').value = ''; $('h-tuyen').value = '';
+      $('h-ten').value = '';
       rosterChips($('hello-who'), $('h-ten'));
-      pickChips($('h-vt-q'), $('h-vt'), viTriList());
-      fillTuyenDl();
       $('hello').hidden = false;
     }
     function saveHello(){
-      const ten = $('h-ten').value.trim().replace(/\s+/g, ' ');
-      if (!ten){ $('h-ten').focus(); toast('Vui lòng nhập tên của bạn'); sfx('bad'); return; }
-      const sdt = $('h-sdt').value.trim();
-      if (!sdtOk(sdt)){ $('h-sdt').focus(); toast('Số điện thoại chưa đúng (9–12 chữ số)'); sfx('bad'); return; }
-      meSave({ ten:ten.slice(0, 60), sdt:sdt.slice(0, 20), maNv:'', viTri:$('h-vt').value.trim().slice(0, 40), tuyen:$('h-tuyen').value.trim().slice(0, 120), at:Date.now(), sync:false });
+      const ten = tenGo($('h-ten').value);
+      if (!ten){ $('h-ten').focus(); toast('Vui lòng chọn hoặc gõ tên của bạn'); sfx('bad'); return; }
+      meSave({ ten, viTri:'', sdtAn:'', maNv:'', tuyen:'', at:Date.now(), sync:false });
       $('hello').hidden = true; sfx('done');
       toast('Chào ' + ten + '!');
       bbFillSender(true);
       APP.v = '';
-      mePush(true, true).then(() => reload(true));
+      mePush(false).then(() => reload(true));
     }
     function openMe(){
-      const m = APP.me;
-      $('me-ten').value = m.ten; $('me-sdt').value = m.sdt; $('me-manv').value = m.maNv; $('me-vt').value = m.viTri; $('me-tuyen').value = m.tuyen;
-      rosterChips($('me-who'), $('me-ten'));
-      pickChips($('me-vt-q'), $('me-vt'), viTriList());
-      pickChips($('me-tuyen-q'), $('me-tuyen'), tuyenList());
-      fillTuyenDl();
-      renderMeCard();
-      // lỗi hồ sơ đã hiện ngay trong mục này → tắt thông báo nổi trùng nội dung (đỡ che ô nhập)
-      if (ND.err && /^Chưa gửi được thông tin cho admin/.test($('toast').textContent)){ clearTimeout($('toast')._tm); $('toast').style.display = 'none'; }
+      $('me-ten').value = APP.me.ten;
+      rosterChips($('me-who'), $('me-ten'), meTenBtn);
+      renderMeCard(); renderMeRo();
       $('me-snd').checked = soundOn;
       const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
       $('me-install-t').innerHTML = standalone ? 'Đã cài trên máy này' : (APP.prompt ? '<button type="button" class="btn btn-go btn-sm" style="margin-top:6px" onclick="installApp()"><i class="fa-solid fa-download"></i> Cài đặt ngay</button>'
@@ -1818,72 +1784,73 @@
       $('me-mode').textContent = EXT ? 'Bản GitHub · quét camera trực tiếp' : (HAS_GAS ? 'Bản Apps Script' : 'Chế độ xem trước');
       $('me').hidden = false;
     }
+    // nút Đổi tên chỉ hiện khi đã chọn / gõ tên khác tên đang dùng
+    function meTenBtn(){ const v = tenGo($('me-ten').value); $('me-save').hidden = !v || norm(v) === norm(APP.me.ten); }
     function renderMeCard(){
       const m = APP.me, sub = [m.viTri, m.tuyen].filter(Boolean).join(' · ') || 'Chưa có vị trí / tuyến';
-      const loi = HAS_GAS && !ND.old && m.ten && !m.sync && ND.err ? ND.err : '';
-      const st = !HAS_GAS ? '' : (ND.old ? '' : (m.ten && m.sync ? '<span class="sync ok"><i class="fa-solid fa-circle-check"></i> Admin đã nhận</span>' :
-        (loi ? '<span class="sync bad"><i class="fa-solid fa-triangle-exclamation"></i> Chưa gửi được</span>' : (m.ten ? '<span class="sync"><i class="fa-solid fa-clock-rotate-left"></i> Chờ gửi</span>' : ''))));
+      const st = !HAS_GAS || ND.old || !m.ten ? '' : (m.sync ? '<span class="sync ok"><i class="fa-solid fa-circle-check"></i> Đã đăng nhập</span>' : '<span class="sync"><i class="fa-solid fa-clock-rotate-left"></i> Đang gửi</span>');
       $('me-card').innerHTML = '<span class="av">' + (m.ten ? esc(initials(m.ten)) : '<i class="fa-solid fa-user"></i>') + '</span><span class="tx"><b>' + esc(m.ten || 'Chưa nhập tên') + '</b><small>' + esc(sub) + '</small></span>' + st;
-      $('me-err').hidden = !loi;
-      $('me-err').innerHTML = loi ? '<i class="fa-solid fa-triangle-exclamation"></i><span>' + esc(loi) + '</span>' : '';
     }
+    // bảng chỉ xem: thông tin admin cập nhật
+    function renderMeRo(){
+      const m = APP.me, v = x => x ? esc(x) : '<span class="ro-none">Chưa có</span>';
+      $('me-ro').innerHTML = [['Vị trí', m.viTri], ['Số điện thoại', m.sdtAn], ['Mã nhân viên', m.maNv], ['Tuyến đường / khu vực', m.tuyen]]
+        .map(r => '<div class="ro-r"><span class="ro-k">' + r[0] + '</span><span class="ro-v">' + v(r[1]) + '</span></div>').join('');
+    }
+    // đổi tên = đăng nhập bằng tên khác; thông tin chỉ xem lấy lại theo tên mới
     async function saveMe(){
-      const ten = $('me-ten').value.trim().replace(/\s+/g, ' ');
-      if (!ten){ $('me-ten').focus(); toast('Vui lòng nhập tên'); sfx('bad'); return; }
-      const sdt = $('me-sdt').value.trim();
-      if (!sdtOk(sdt)){ $('me-sdt').focus(); toast('Số điện thoại chưa đúng (9–12 chữ số)'); sfx('bad'); return; }
-      const doi = norm(ten) !== norm(APP.me.ten);
-      meSave({ ten:ten.slice(0, 60), sdt:sdt.slice(0, 20), maNv:$('me-manv').value.trim().slice(0, 30), viTri:$('me-vt').value.trim().slice(0, 40),
-               tuyen:$('me-tuyen').value.trim().slice(0, 120), at:Date.now(), sync:false });
-      closeSheet('me'); sfx('tap');
-      bbFillSender(doi);
-      const ok = await mePush(false, true);
-      if (ok) toast('Đã lưu và gửi thông tin cho admin');
-      else if (!HAS_GAS || ND.old) toast('Đã lưu thông tin trên máy');
-      if (doi){ APP.v = ''; reload(true); }
+      const ten = tenGo($('me-ten').value);
+      if (!ten){ $('me-ten').focus(); toast('Vui lòng chọn hoặc gõ tên'); sfx('bad'); return; }
+      closeSheet('me');
+      if (norm(ten) === norm(APP.me.ten)) return;
+      meSave({ ten, viTri:'', sdtAn:'', maNv:'', tuyen:'', at:Date.now(), sync:false });
+      sfx('tap');
+      bbFillSender(true);
+      const ok = await mePush(false);
+      if (ok) toast('Đã đổi tên: ' + APP.me.ten);
+      else if (!HAS_GAS || ND.old) toast('Đã đổi tên trên máy này');
+      APP.v = ''; reload(true);
     }
-    // Gửi hồ sơ lên máy chủ (sheet "Người dùng"). Lỗi mạng → giữ "chờ gửi", lần tải sau tự gửi lại.
-    // err: lỗi máy chủ báo về hồ sơ (vd tên đã có người dùng trên máy khác) — hiện trong Thông tin của tôi
-    const ND = { busy:false, old:false, tried:0, err:'', told:false };
-    const ndTrung = e => /máy khác/.test(String(e && e.message || ''));
-    // moLai: người dùng vừa bấm lưu → bị báo trùng tên thì mở lại Thông tin của tôi để sửa ngay
-    async function mePush(quiet, moLai){
+    // Gửi tên lên máy chủ (gắn máy với hồ sơ trong sheet "Người dùng"). Lỗi mạng → lần tải sau tự gửi lại.
+    // at: lúc máy chủ vừa nhận tên — dữ liệu tải từ trước lúc đó là bản cũ, không dùng để đồng bộ
+    const ND = { busy:false, old:false, tried:0, at:0 };
+    // hồ sơ máy chủ trả về → hồ sơ trên máy (thông tin chỉ xem lấy theo máy chủ)
+    function meTu(sv){
+      const m = Object.assign({}, APP.me);
+      if (sv){ if (sv.ten) m.ten = String(sv.ten).slice(0, 60); RO.forEach(k => { m[k] = String(sv[k] || ''); }); }
+      return m;
+    }
+    async function mePush(quiet){
       if (!HAS_GAS || ND.old || ND.busy || !APP.me.ten) return false;
       ND.busy = true; ND.tried = Date.now();
       try{
-        const m = APP.me;
-        const r = await runR('ndLuuHoSo', { dev:APP.dev, ten:m.ten, viTri:m.viTri, sdt:m.sdt, maNv:m.maNv, tuyen:m.tuyen });
-        const sv = r && r.me;
-        ND.err = '';
-        meSave(Object.assign({}, APP.me, sv ? { ten:sv.ten || m.ten } : {}, { sync:true }));
+        const ten = APP.me.ten;
+        const r = await runR('ndLuuHoSo', { dev:APP.dev, ten });
+        if (APP.me.ten !== ten) return false;   // vừa đổi sang tên khác trong lúc gửi → lượt sau gửi tiếp
+        ND.at = Date.now();
+        meSave(Object.assign(meTu(r && r.me), { sync:true }));
         return true;
       }catch(e){
         if (notFound(e)) ND.old = true;   // Code.gs chưa cập nhật phần Người dùng
-        else if (ndTrung(e)){
-          ND.err = e.message;
-          if (moLai) openMe();
-          else if (!ND.told) toast('Chưa gửi được thông tin cho admin: ' + e.message, 9000);
-          ND.told = true;
-        }
-        else if (!quiet) toast('Chưa gửi được cho admin (' + e.message + ') — sẽ tự gửi lại', 4000);
+        else if (!quiet) toast('Chưa gửi được tên lên máy chủ (' + e.message + ') — sẽ tự gửi lại', 4000);
         return false;
       }finally{
         ND.busy = false;
-        if (!$('me').hidden) renderMeCard();
+        if (!$('me').hidden){ renderMeCard(); renderMeRo(); }
       }
     }
-    // Đồng bộ với hồ sơ trên máy chủ sau mỗi lần tải dữ liệu
-    function meSync(srv){
+    // Đồng bộ với hồ sơ trên máy chủ sau mỗi lần tải dữ liệu (t0 = lúc bắt đầu lượt tải)
+    function meSync(srv, t0){
       if (APP.legacy || ND.old || !APP.me.ten) return;
-      const lau = Date.now() - ND.tried > 60000;   // gửi lại tối đa 1 lần / phút
-      if (!srv || !APP.me.sync){ if (lau && !ND.err) mePush(true); return; }   // bị báo trùng tên → chờ người dùng sửa rồi Lưu
-      // admin sửa giúp trên trang quản lí → nhận bản mới
-      const k = ['ten', 'viTri', 'sdt', 'maNv', 'tuyen'];
-      if (k.some(x => String(srv[x] || '') !== String(APP.me[x] || ''))){
-        const doiTen = norm(srv.ten) !== norm(APP.me.ten);
-        meSave(Object.assign({}, APP.me, { ten:srv.ten || APP.me.ten, viTri:srv.viTri || '', sdt:srv.sdt || '', maNv:srv.maNv || '', tuyen:srv.tuyen || '', sync:true }));
-        if (doiTen){ bbFillSender(true); APP.v = ''; }
-      }
+      if (t0 && t0 < ND.at) return;   // tải từ trước lúc vừa gửi tên → bản cũ, chờ lượt sau
+      if (!srv || !APP.me.sync){ if (Date.now() - ND.tried > 60000) mePush(true); return; }   // máy chưa gắn hồ sơ → gửi lại tối đa 1 lần / phút
+      // admin cập nhật thông tin hoặc sửa tên ở trang Người dùng → nhận bản mới
+      const m = meTu(srv);
+      if (!['ten'].concat(RO).some(k => String(m[k] || '') !== String(APP.me[k] || ''))) return;
+      const doiTen = norm(m.ten) !== norm(APP.me.ten);
+      meSave(m);
+      if (doiTen){ bbFillSender(true); APP.v = ''; }
+      if (!$('me').hidden){ renderMeCard(); renderMeRo(); }
     }
     function closeSheet(id){ $(id).hidden = true; }
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); APP.prompt = e; });
@@ -1942,6 +1909,7 @@
       return APP.loadP;
     }
     async function reload1(quiet){
+      const t0 = Date.now();
       try{
         let d = null;
         // lượt tải đầu: dùng lượt gọi đã bắt đầu ngay đầu trang (chạy song song lúc trang còn đang dựng)
@@ -1958,7 +1926,7 @@
         }
         APP.err = ''; APP.gate = '';
         if (d && d.same && APP.loaded){ if (d.now) APP.d.now = d.now; }   // không có gì mới
-        else apply(d);
+        else apply(d, t0);
       }catch(e){
         APP.err = e.message;
         if (!APP.loaded){ showGate('err', e.message); }
@@ -1968,13 +1936,13 @@
         if (APP.again){ APP.again = false; setTimeout(() => reload(true), 0); }
       }
     }
-    function apply(d){
+    function apply(d, t0){
       const first = !APP.loaded;
       APP.d = d; APP.loaded = true; APP.v = d.v || '';
       const c = d.cfg || {};
       APP.cfg = { buuTa:c.buuTa || [], diemDen:c.diemDen || [], thongBao:c.thongBao || '', cutoff:c.cutoff || '15:30', ghLink:c.ghLink || '',
                   quyen:Object.assign({}, QUYEN0, c.quyen || {}), lich:c.lich || { maxOff:2, ahead:14 }, bb:c.bb || null,
-                  keepHours:Number(c.keepHours) || 0, keepDays:Number(c.keepDays) || 0, nd:c.nd || { viTri:[], tuyen:[] } };
+                  keepHours:Number(c.keepHours) || 0, keepDays:Number(c.keepDays) || 0 };
       cfgKeep();
       $('v-gate').hidden = true; $('tabbar').hidden = false;
       // thông tin chung
@@ -1994,20 +1962,20 @@
       headerShift();
       if (APP.tab === 'lich') renderLich();
       if (first) needHello();
-      if ('me' in d) meSync(d.me);
+      if ('me' in d) meSync(d.me, t0);
     }
     // Lưu tạm trên máy phần cài đặt chung (không có dữ liệu yêu cầu / SĐT) → lần mở sau hiện ngay nút chọn nhanh, đúng chức năng
     function cfgKeep(){
       const c = APP.cfg, b = c.bb || {};
       sset(K.cfg, JSON.stringify({ buuTa:c.buuTa.slice(0, 200), diemDen:c.diemDen.slice(0, 100), cutoff:c.cutoff, quyen:c.quyen, lich:c.lich, keepHours:c.keepHours, keepDays:c.keepDays,
-        bb:{ bcCode:b.bcCode || '', bcName:b.bcName || '', place:b.place || '' }, nd:{ viTri:(c.nd.viTri || []).slice(0, 12), tuyen:(c.nd.tuyen || []).slice(0, 40) }, at:Date.now() }));
+        bb:{ bcCode:b.bcCode || '', bcName:b.bcName || '', place:b.place || '' }, at:Date.now() }));
     }
     function cfgWarm(){
       const c = sjson(K.cfg, null);
       if (!c || typeof c !== 'object' || Date.now() - (Number(c.at) || 0) > 30 * 86400000) return false;
       APP.cfg = Object.assign({}, APP.cfg, { buuTa:Array.isArray(c.buuTa) ? c.buuTa : [], diemDen:Array.isArray(c.diemDen) ? c.diemDen : [], cutoff:c.cutoff || '15:30',
         quyen:Object.assign({}, QUYEN0, c.quyen || {}), lich:c.lich || APP.cfg.lich, keepHours:Number(c.keepHours) || 0, keepDays:Number(c.keepDays) || 0,
-        bb:c.bb && c.bb.bcName ? { bcCode:c.bb.bcCode, bcName:c.bb.bcName, place:c.bb.place, mau:[] } : null, nd:c.nd || APP.cfg.nd });
+        bb:c.bb && c.bb.bcName ? { bcCode:c.bb.bcCode, bcName:c.bb.bcName, place:c.bb.place, mau:[] } : null });
       if (APP.cfg.bb) $('top-bc').textContent = 'Bưu cục ' + APP.cfg.bb.bcName;
       return true;
     }

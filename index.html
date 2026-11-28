@@ -150,7 +150,7 @@
       if (!cur && !noBar) bar('setup');
     })();
   </script>
-  <title>Tiện ích công việc - Phiên bản 29.11.1</title>
+  <title>Tiện ích công việc - Phiên bản 29.11.2</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#EEF5FC">
   <link rel="preconnect" href="https://script.google.com">
@@ -1491,7 +1491,7 @@
       <div class="side-foot">
         <button type="button" class="btn btn-secondary side-theme" onclick="openTheme()" title="Tùy chỉnh giao diện"><i class="fa-solid fa-palette"></i><span>Tùy chỉnh giao diện</span></button>
         <div class="support">
-          <div><b>Phiên bản 29.11.1</b></div>
+          <div><b>Phiên bản 29.11.2</b></div>
           <div class="row"><span id="side-mode" class="badge b-ok"><i class="fa-solid fa-circle-check"></i> Apps Script</span></div>
           <div class="row" style="justify-content:flex-start">Tìm nhanh: <kbd>Ctrl</kbd><kbd>K</kbd></div>
         </div>
@@ -1512,7 +1512,7 @@
           <div class="tb-chips">
             <span class="chip"><i class="fa-regular fa-clock" style="color:var(--blue)"></i><span id="clock-text" class="mono">--:--:--</span></span>
             <span class="chip"><span class="dot" id="mode-dot"></span><span id="mode-text">Apps Script</span></span>
-            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 29.11.1</span>
+            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 29.11.2</span>
           </div>
         </div>
 
@@ -2134,7 +2134,7 @@
                 <div class="nd-head">
                   <div class="nd-title">
                     <h3>Thông tin người dùng</h3>
-                    <span class="hint" id="nd-sum">Bưu tá tự nhập trên app; bạn có thể thêm, sửa giúp.</span>
+                    <span class="hint" id="nd-sum">Bưu tá chọn tên trên app là có trong danh sách; vị trí, SĐT, mã NV, tuyến do bạn cập nhật.</span>
                   </div>
                   <div class="nd-acts">
                     <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="ndLoad(true)" title="Tải lại" aria-label="Tải lại danh sách người dùng"><i class="fa-solid fa-rotate"></i></button>
@@ -3067,7 +3067,7 @@
     /* ============================================================
        TIỆN ÍCH CHUNG
        ============================================================ */
-    const APP_VERSION = "29.11.1";
+    const APP_VERSION = "29.11.2";
     const HAS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
 
     // Thoát ký tự HTML để mã/tên không phá vỡ giao diện
@@ -6881,7 +6881,7 @@
 
     /* ============================================================
        QUẢN LÍ BƯU TÁ — THÔNG TIN NGƯỜI DÙNG (phía admin)
-       Dữ liệu ở sheet "Người dùng" (Code.gs). Bưu tá tự nhập trên app; admin thêm / sửa / xóa.
+       Dữ liệu ở sheet "Người dùng" (Code.gs). Bưu tá đăng nhập bằng tên trên app; vị trí, SĐT, mã NV, tuyến chỉ admin sửa.
        ============================================================ */
     const ND_CA = { cn:'Cả ngày', s:'Sáng', c:'Chiều', n:'Nghỉ' };
     const NDA = { rows:[], at:0, busy:false, f:'', viTri:[], edit:'' };
@@ -6930,7 +6930,7 @@
       const chip = (k, n, label) => '<button type="button" class="nd-chip' + (NDA.f === k ? ' on' : '') + '" data-ndf="' + esc(k) + '">' + esc(label) + ' <b>' + n + '</b></button>';
       $('nd-filter').innerHTML = NDA.rows.length ? chip('', NDA.rows.length, 'Tất cả') + keys.map(k => chip(k, by[k], k)).join('') + (by['-'] ? chip('-', by['-'], 'Chưa có vị trí') : '') : '';
       const online = NDA.rows.filter(r => ndSeen(r.seen).on).length;
-      $('nd-sum').textContent = NDA.rows.length ? fmt(NDA.rows.length) + ' người · ' + online + ' người đang dùng app · bưu tá tự nhập trên app, bạn có thể thêm / sửa giúp.' : 'Bưu tá tự nhập trên app; bạn có thể thêm, sửa giúp.';
+      $('nd-sum').textContent = NDA.rows.length ? fmt(NDA.rows.length) + ' người · ' + online + ' người đang dùng app · bưu tá chỉ chọn tên trên app; vị trí, SĐT, mã NV, tuyến do bạn cập nhật.' : 'Bưu tá chọn tên trên app là có trong danh sách; vị trí, SĐT, mã NV, tuyến do bạn cập nhật.';
       const rows = ndView();
       if (!NDA.rows.length){
         $('nd-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-address-book"></i></div><b>Chưa có người dùng nào</b>Bưu tá mở app, nhập tên + số điện thoại là hiện ở đây. Bạn cũng có thể bấm “Thêm người dùng”.</div>';
