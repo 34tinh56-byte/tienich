@@ -8,29 +8,32 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 | Tệp | Dùng cho |
 |---|---|
-| `index.html` | Tiện ích admin: so sánh phát sót, tạo QR, biên bản bàn giao, quản lý bưu tá |
-| `dieuphoi.html` | Trang bưu tá gửi yêu cầu điều phối |
+| `index.html` | Tiện ích admin: so sánh phát sót, tạo QR, biên bản bàn giao, quản lí bưu tá (điều phối, lịch làm việc, biên bản bưu tá, quyền & thông báo) |
+| `dieuphoi.html` | **App bưu tá**: điều phối, biên bản (xuất PDF + gửi bản sao cho admin), lịch làm, thông báo |
+| `cauhinh.js` | Link máy chủ của bưu cục — **tải trong tiện ích admin** (xem bước 5). Có tệp này thì link bưu tá không cần đoạn `#s=…` |
+| `buuta.webmanifest`, `icon-*.png`, `admin-*.png` | Biểu tượng khi bưu tá “Thêm vào màn hình chính” |
 
 ## Cài lần đầu
 
-1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 27.11c → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
+1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 28.11 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
    Giữ nguyên: Thực thi bằng **Tôi**, Ai có quyền truy cập **Bất kỳ ai**.
-2. **GitHub:** tạo repository **Public**, ví dụ tên `tienich` → Add file → Upload files → kéo `index.html`, `dieuphoi.html` (và tệp này) vào → Commit changes.
+2. **GitHub:** repository **Public** (ví dụ `tienich`) → Add file → Upload files → kéo **tất cả tệp trong gói** vào → Commit changes.
 3. **Bật Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, thư mục `/ (root)` → Save.
    Đợi 1–2 phút, địa chỉ trang là `https://<tên-tài-khoản>.github.io/tienich/`.
-4. **Nối 2 bên:** mở tiện ích bằng link Apps Script → **Quản lí bưu tá** → mở phần *Gợi ý cho trang bưu tá & dữ liệu* → dán địa chỉ GitHub vào ô **Địa chỉ trang GitHub Pages** → **Lưu cài đặt**.
-5. Thẻ link ở đầu tab giờ hiện **link bưu tá bản GitHub** (gửi link / mã QR này cho bưu tá).
-   Dòng **Tiện ích trên điện thoại** có mã QR: quét bằng điện thoại để mở tiện ích bản GitHub, rồi thêm vào màn hình chính.
+4. **Nối 2 bên:** mở tiện ích bằng link Apps Script → **Quản lí bưu tá** → mở *Gợi ý cho trang bưu tá & dữ liệu* → dán địa chỉ GitHub vào ô **Địa chỉ trang GitHub Pages** → **Lưu cài đặt**.
+5. **Tệp cauhinh.js:** ngay dưới ô địa chỉ GitHub bấm **Tải cauhinh.js** → đưa tệp lên repository (Add file → Upload files) → Commit → 1–2 phút sau bấm **Kiểm tra trên GitHub** (báo xanh là xong).
+6. Gửi cho bưu tá link `https://<tên-tài-khoản>.github.io/tienich/dieuphoi.html` (hoặc mã QR ở thẻ link đầu tab). Mở link → chọn tên mình 1 lần → dùng.
 
 ## Mỗi lần cập nhật phiên bản
 
-- Apps Script: thay tệp → Triển khai → Phiên bản mới (link không đổi).
-- GitHub: Add file → Upload files → kéo `index.html` / `dieuphoi.html` mới vào (đè tệp cũ) → Commit. Trang tự cập nhật sau 1–2 phút.
+- Apps Script: thay tệp → Triển khai → Quản lý bản triển khai → Phiên bản mới (**link /exec không đổi** nên `cauhinh.js` giữ nguyên).
+- GitHub: Upload files → kéo các tệp mới vào (đè tệp cũ) → Commit. Trang tự cập nhật sau 1–2 phút.
+- Chỉ khi tạo *bản triển khai mới* (link /exec khác) mới cần tải lại `cauhinh.js` và thay trên GitHub.
 
 ## Lưu ý
 
-- Repository Public nên ai cũng xem được **mã giao diện** — trong đó không có mật khẩu hay dữ liệu. Dữ liệu, ảnh và mã PIN nằm ở Apps Script / Google.
+- Repository Public nên ai cũng xem được **mã giao diện** và link web app trong `cauhinh.js` — trong đó không có mật khẩu hay dữ liệu. Dữ liệu, ảnh và mã PIN nằm ở Apps Script / Google; các thao tác của admin vẫn cần mã PIN.
 - Nên đặt **mã PIN quản trị** (`MA_PIN_QUAN_TRI` trong Code.gs, ít nhất 8 ký tự gồm chữ và số).
-- Mỗi trang (Apps Script và GitHub) nhớ riêng trên máy: PIN đã nhập, biên bản đang làm dở, nháp của bưu tá.
-- Link GitHub có đoạn `#s=…` là mã web app của bạn. Mở 1 lần là máy nhớ; lần sau mở `…/tienich/` không cần đoạn đó.
-- Báo **"Không nối được máy chủ Apps Script"**: kiểm tra đã triển khai *Phiên bản mới*, quyền truy cập *Bất kỳ ai*, và link `/exec` đúng.
+- Bưu tá mở link trong **Zalo / Messenger** mà camera không chạy: bấm ⋯ → *Mở bằng trình duyệt* (Chrome / Safari). App tự hiện hướng dẫn này.
+- Thêm vào màn hình chính: Android (Chrome) menu ⋮ → *Thêm vào màn hình chính*; iPhone (Safari) nút Chia sẻ → *Thêm vào MH chính*.
+- Báo **"Chưa tải được dữ liệu / Không nối được máy chủ"**: kiểm tra đã triển khai *Phiên bản mới*, quyền truy cập *Bất kỳ ai*, và `cauhinh.js` đúng link (nút *Kiểm tra trên GitHub*).

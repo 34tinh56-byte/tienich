@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <script>
+    /* Bản GitHub: đọc tệp cauhinh.js (link máy chủ Apps Script của bưu cục) nếu có — chạy trước cầu nối */
+    (function(){
+      var W = window;
+      if (W.google && W.google.script && W.google.script.run) return;
+      if (!/^https?:$/.test(location.protocol)) return;
+      if (/(^|\.)googleusercontent\.com$|(^|\.)script\.google\.com$/.test(location.hostname)) return;
+      try{ document.write('<script src="cauhinh.js?v=' + Math.floor(Date.now() / 6e5) + '"><\/script>'); }catch(e){}
+    })();
+  </script>
+  <script>
     /* ============================================================
        CẦU NỐI CHO BẢN GITHUB PAGES (để quét camera trực tiếp)
        - Trong Apps Script: google.script.run có sẵn → không làm gì.
@@ -10,6 +20,9 @@
          (hàm doPost trong Code.gs) qua Internet. Dữ liệu vẫn chỉ nằm ở Sheet / Drive của bạn.
        - Link dạng  …/#s=<ID triển khai>  (tài khoản Workspace thêm &d=<tên miền>).
          ID được nhớ trên máy (chỉ ID, không có dữ liệu) để lần sau mở không cần đoạn #s=.
+       - Có tệp cauhinh.js cạnh trang (admin tải từ tiện ích, đưa lên GitHub) thì link
+         không cần đoạn #s= nữa — mở link trơn hay biểu tượng ngoài màn hình chính đều nối được.
+       - Thứ tự ưu tiên: đoạn #s= trên link → cauhinh.js → ID đã nhớ trên máy.
        ============================================================ */
     (function(){
       var W = window;
@@ -34,9 +47,12 @@
       }
       function execUrl(x){ return 'https:\/\/script.google.com' + (x.d ? '/a/macros/' + x.d : '/macros') + '/s/' + x.id + '/exec'; }
       var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
-      var cur = null, hid = q('s'), hd = q('d');
-      if (ID_RE.test(hid)){ cur = { id:hid, d:DOM_RE.test(hd) ? hd : '' }; save(cur); }
-      else{ var st = load(); if (st && ID_RE.test(st.id || '')) cur = { id:st.id, d:DOM_RE.test(st.d || '') ? st.d : '' }; }
+      var cur = null, src = '', hid = q('s'), hd = q('d');
+      var C = W.TIENICH_CFG && typeof W.TIENICH_CFG === 'object' ? parse(W.TIENICH_CFG.exec || W.TIENICH_CFG.id || '') : null;
+      if (ID_RE.test(hid)){ cur = { id:hid, d:DOM_RE.test(hd) ? hd : '' }; save(cur); src = 'link'; }
+      else if (C && C.id && ID_RE.test(C.id)){ cur = { id:C.id, d:DOM_RE.test(C.d || '') ? C.d : '' }; src = 'cauhinh'; }
+      else{ var st = load(); if (st && ID_RE.test(st.id || '')){ cur = { id:st.id, d:DOM_RE.test(st.d || '') ? st.d : '' }; src = 'may'; } }
+      var noBar = !!W.TIENICH_NO_BAR;   // trang tự hiện hướng dẫn (app bưu tá)
 
       /* ---------- gọi máy chủ ---------- */
       function ping(x){
@@ -76,7 +92,7 @@
                 function(e){
                   clearTimeout(timer);
                   var err = netErr(e);
-                  if (err.conn && !failShown && !everOk){ failShown = true; bar('err', err.message); }
+                  if (err.conn && !failShown && !everOk && !noBar){ failShown = true; bar('err', err.message); }
                   if (fail) setTimeout(function(){ fail(err, uo); }, 0);
                   else if (W.console) console.error(err.message);
                 });
@@ -93,7 +109,7 @@
         return px;
       }
       function link(page){ return cur ? base + (page || '') + '#s=' + cur.id + (cur.d ? '&d=' + encodeURIComponent(cur.d) : '') : ''; }
-      W.TIENICH_EXT = { id:cur ? cur.id : '', d:cur ? cur.d : '', base:base, exec:cur ? execUrl(cur) : '', link:link, setup:function(){ bar('setup'); } };
+      W.TIENICH_EXT = { id:cur ? cur.id : '', d:cur ? cur.d : '', src:src, base:base, exec:cur ? execUrl(cur) : '', link:link, parse:parse, setup:function(){ bar('setup'); } };
       if (cur){ W.google = W.google || {}; W.google.script = { get run(){ return runner(); } }; }
 
       /* ---------- thanh hướng dẫn: chưa nối máy chủ / nối lỗi ---------- */
@@ -131,12 +147,14 @@
         };
         if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
       }
-      if (!cur) bar('setup');
+      if (!cur && !noBar) bar('setup');
     })();
   </script>
-  <title>Tiện ích công việc - Phiên bản 27.11c</title>
+  <title>Tiện ích công việc - Phiên bản 28.11</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#EEF5FC">
+  <link rel="icon" type="image/png" sizes="192x192" href="admin-192.png">
+  <link rel="apple-touch-icon" href="admin-180.png">
   <!-- Icon (Font Awesome – đã có sẵn trong dự án) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Font chữ: Inter (chính) + Be Vietnam Pro (dự phòng tiếng Việt) + JetBrains Mono (chỉ dùng cho mã vận đơn) -->
@@ -232,7 +250,7 @@
       display:flex; flex-direction:column; padding:20px 16px 16px; z-index:60; overflow:hidden;
     }
     .brand{ display:flex; align-items:center; gap:12px; padding:2px 6px 18px; border-bottom:1px solid var(--line); }
-    .logo{ width:48px; height:48px; flex:none; display:block; filter:drop-shadow(0 6px 10px rgba(18,59,104,.25)); }
+    .logo{ width:48px; height:48px; flex:none; display:block; filter:drop-shadow(0 6px 12px rgba(18,59,104,.28)); }
     .brand-name{ font-size:19px; font-weight:800; letter-spacing:-.01em; color:var(--navy); line-height:1.15; }
     .brand-slogan{ font-size:12px; color:var(--muted-strong); margin-top:3px; line-height:1.3; }
     .nav-label{ font-size:12px; font-weight:600; color:var(--muted); padding:18px 10px 8px; }
@@ -1148,6 +1166,114 @@
       .bt-head .seg-btn{ flex:1; justify-content:center; padding:10px 8px; }
       .dp-sync{ width:100%; justify-content:space-between; }
     }
+    /* =====================================================================
+       QUẢN LÍ BƯU TÁ — LỊCH LÀM VIỆC / BIÊN BẢN BƯU TÁ / QUYỀN & THÔNG BÁO
+       ===================================================================== */
+    .bt-head .seg{ max-width:100%; }
+    .ap-week{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 16px; padding:14px 16px; }
+    .ap-week-nav{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .ap-week-t{ display:flex; flex-direction:column; gap:4px; min-width:190px; }
+    .ap-week-t b{ font-size:17px; color:var(--navy); }
+    .ap-week-acts{ display:flex; flex-wrap:wrap; gap:8px; }
+    .ap-grid-card{ padding:14px 16px; }
+    .ap-brush{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-bottom:12px; }
+    #ap-brush{ display:flex; flex-wrap:wrap; gap:6px; }
+    .ap-b{ min-height:36px; padding:0 12px; border-radius:10px; border:1.5px solid var(--line); background:#fff; font-size:13px; font-weight:700; color:#3E5A7C; }
+    .ap-b.on{ outline:3px solid var(--blue); outline-offset:1px; }
+    .ap-grid-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:var(--r-sm); background:#fff; }
+    .ap-grid{ width:100%; min-width:760px; border-collapse:collapse; font-size:13px; }
+    .ap-grid th, .ap-grid td{ padding:5px 4px; border-bottom:1px solid #EAF1F8; text-align:center; }
+    .ap-grid thead th{ background:#F4F8FD; font-size:12.5px; font-weight:700; color:var(--muted-strong); line-height:1.2; }
+    .ap-grid thead th small{ display:block; font-weight:600; color:var(--muted); }
+    .ap-grid th.td, .ap-grid td.td{ background:#FFFBEA; }
+    .ap-grid .nm{ text-align:left; padding-left:12px; font-weight:700; color:var(--navy); max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; position:sticky; left:0; background:#fff; z-index:1; box-shadow:1px 0 0 #EAF1F8; }
+    .ap-grid thead .nm{ background:#F4F8FD; }
+    .ap-grid .gc{ min-width:150px; }
+    .ap-grid .ac{ white-space:nowrap; width:76px; }
+    .ap-gc{ width:100%; min-height:34px; border:1px solid transparent; border-radius:8px; padding:4px 8px; font-size:12.5px; background:transparent; }
+    .ap-gc:hover, .ap-gc:focus{ border-color:var(--line); background:#fff; outline:none; }
+    .ap-c{ position:relative; width:100%; min-width:64px; min-height:36px; border-radius:9px; border:0; font-size:12.5px; font-weight:800; cursor:pointer; transition:transform .08s ease; }
+    .ap-c:active{ transform:scale(.95); }
+    .ap-c.req::after{ content:""; position:absolute; top:3px; right:3px; width:9px; height:9px; border-radius:50%; background:#F0603C; box-shadow:0 0 0 2px #fff; }
+    .ap-v-cn{ background:#123B68; color:#fff; } .ap-v-s{ background:#FFE08A; color:#5C4200; } .ap-v-c{ background:#EDE4FF; color:#5B21B6; }
+    .ap-v-n{ background:#FFE8EE; color:#C42B50; } .ap-v-x{ background:#F4F7FB; color:#9AA8BA; }
+    .ap-b.ap-v-cn{ border-color:#123B68; } .ap-b.ap-v-s{ border-color:#F2C94C; } .ap-b.ap-v-c{ border-color:#C4B5FD; } .ap-b.ap-v-n{ border-color:#F7B6C6; }
+    .ap-ib{ width:32px; height:32px; border-radius:9px; border:0; background:none; color:var(--muted); }
+    .ap-ib:hover{ background:#EEF4FB; color:var(--navy); }
+    .ap-grid tfoot td{ background:#FAFCFF; font-weight:700; color:var(--muted-strong); }
+    .ap-grid tfoot td.over{ background:#FFE8EE; color:#C42B50; }
+    .ap-grid tfoot .nm{ background:#FAFCFF; font-size:12.5px; }
+    .ap-empty{ padding:22px 12px !important; color:var(--muted-strong); text-align:center !important; }
+    .ap-add{ display:flex; gap:8px; margin-top:12px; max-width:460px; }
+    .ap-add .field{ min-height:40px; padding:8px 12px; }
+    .ap-dirty{ margin-top:12px; padding:10px 12px; border-radius:var(--r-xs); background:#FFF6E3; border:1px solid #F6DDA6; color:#7C5200; font-size:13px; }
+    .btn.pulse{ animation:apPulse 1.6s ease infinite; }
+    @keyframes apPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(var(--accent-rgb),.5); } 50%{ box-shadow:0 0 0 6px rgba(var(--accent-rgb),0); } }
+    .ap-sec-h{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 14px; margin-bottom:12px; }
+    .ap-sec-h h3{ margin:0; font-size:16px; color:var(--navy); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .ap-dk{ display:flex; align-items:center; gap:12px; padding:12px; border:1px solid var(--line); border-radius:var(--r-sm); margin-bottom:8px; background:#fff; }
+    .ap-dk.sel{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12); }
+    .ap-ck input{ width:20px; height:20px; accent-color:var(--blue); }
+    .ap-dk-day{ flex:none; width:58px; height:58px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#F0E9FE; color:#5B21B6; line-height:1.1; }
+    .ap-dk-day b{ font-size:13px; } .ap-dk-day span{ font-size:16px; font-weight:800; }
+    .ap-dk-b{ flex:1; min-width:0; font-size:14px; color:var(--navy); }
+    .ap-dk-b .hint{ margin-top:3px; }
+    .ap-dk-a{ display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+    .ap-bulk{ position:sticky; bottom:12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; padding:10px 12px; border-radius:var(--r-sm); background:var(--navy); color:#fff; }
+    .ap-bulk b{ margin-right:auto; }
+    .ap-bbt{ display:flex; align-items:center; gap:14px; padding:12px; border:1px solid var(--line); border-radius:var(--r-sm); margin-bottom:8px; background:#fff; }
+    .ap-bbt-n{ flex:none; width:74px; text-align:center; line-height:1.1; padding:8px 4px; border-radius:12px; background:#E3F7EF; color:#0B7A58; }
+    .ap-bbt-n b{ display:block; font-size:20px; } .ap-bbt-n span{ display:block; font-size:11.5px; font-weight:700; }
+    .ap-bbt-b{ flex:1; min-width:0; font-size:14px; color:var(--navy); }
+    .ap-bbt-codes{ margin-top:4px; font-size:12px; color:var(--muted-strong); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ap-perm{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:10px; }
+    .ap-sw{ position:relative; display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:var(--r-sm); background:#fff; cursor:pointer; }
+    .ap-sw .ic{ width:40px; height:40px; flex:none; border-radius:12px; display:grid; place-items:center; background:var(--blue-soft); color:var(--blue); }
+    .ap-sw .tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+    .ap-sw .tx b{ color:var(--navy); font-size:14.5px; }
+    .ap-sw input{ position:absolute; opacity:0; width:1px; height:1px; }
+    .ap-sw .tg{ flex:none; position:relative; width:46px; height:26px; border-radius:99px; background:#CBD5E1; transition:background-color .15s ease; }
+    .ap-sw .tg::after{ content:""; position:absolute; left:3px; top:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .15s ease; }
+    .ap-sw input:checked + .tg{ background:var(--ok); }
+    .ap-sw input:checked + .tg::after{ transform:translateX(20px); }
+    .ap-sw input:focus-visible + .tg{ outline:3px solid var(--blue); outline-offset:2px; }
+    .ap-sw:has(input:not(:checked)) .ic{ background:#EEF1F5; color:#94A3B8; }
+    .ap-tb-form{ display:flex; flex-direction:column; gap:8px; }
+    .ap-tb-form textarea.field{ min-height:6rem; height:6rem; font-family:inherit; font-size:14px; }
+    .ap-bc{ display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:12px; }
+    .ap-bbt-tools{ display:flex; align-items:center; gap:8px; flex-wrap:nowrap; }
+    .ap-bbt-tools .field{ width:260px; min-height:40px; padding:8px 12px; }
+    .ap-tb-h{ margin:16px 0 8px; font-size:12.5px; font-weight:700; color:var(--muted-strong); }
+    .ap-tb{ display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid #EAF1F8; }
+    .ap-tb .ic{ width:34px; height:34px; flex:none; border-radius:10px; display:grid; place-items:center; background:#FFEAE3; color:#E2533A; }
+    .ap-tb .ic.l{ background:#F0E9FE; color:#6D28D9; }
+    .ap-tb .tx{ flex:1; min-width:0; display:flex; flex-direction:column; font-size:14px; color:var(--navy); }
+    .ap-tb .tx .hint{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ap-mau{ display:grid; grid-template-columns:1.3fr .8fr 1fr 1.6fr auto; gap:6px; margin-bottom:6px; }
+    .ap-mau .field{ min-height:40px; padding:8px 10px; font-size:13px; }
+    .ap-gh{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:8px; padding:10px 12px; border-radius:var(--r-xs); background:#F4F8FD; border:1px dashed #C9DCEF; font-size:12.5px; color:var(--muted-strong); }
+    .ap-gh b{ color:var(--navy); }
+    .ap-gh .st{ flex:1 1 220px; min-width:0; }
+    .ap-gh .st.ok{ color:#05694A; } .ap-gh .st.err{ color:#B3254A; }
+    @media (max-width:720px){
+      .bt-head .seg{ display:flex; flex-wrap:nowrap; width:100%; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+      .bt-head .seg::-webkit-scrollbar{ display:none; }
+      .bt-head .seg .seg-btn{ flex:none; white-space:nowrap; padding:10px 13px; }
+      .ap-week-nav{ flex-wrap:nowrap; width:100%; }
+      .ap-week-t{ flex:1; min-width:0; }
+      .ap-week-t b{ font-size:15.5px; }
+      #ap-week-now{ flex:none; }
+      .ap-bc{ grid-template-columns:1fr 1fr; }
+      .ap-bbt-tools{ width:100%; }
+      .ap-bbt-tools .field{ flex:1; width:auto; }
+      .ap-mau{ grid-template-columns:1fr 1fr; padding-bottom:8px; border-bottom:1px dashed var(--line); }
+      .ap-mau .btn{ grid-column:2; justify-self:end; }
+      .ap-dk{ flex-wrap:wrap; }
+      .ap-dk-a{ width:100%; }
+      .ap-bbt{ flex-wrap:wrap; }
+      .ap-bbt .ap-dk-a{ width:100%; justify-content:flex-start; }
+      .ap-week-acts .btn{ flex:1 1 auto; }
+    }
     /* ---- Biên bản: quét nhanh, nhắc kiểm tra, dữ liệu phiên trước ---- */
     .bb-bigscan{ width:100%; min-height:66px; flex-direction:column; gap:3px; font-size:15px; border-radius:18px; white-space:normal; text-align:center; }
     .bb-bigscan span{ display:inline-flex; align-items:center; gap:8px; }
@@ -1199,26 +1325,14 @@
 </head>
 <body>
 
-  <!-- Logo mới: hộp hàng ba mặt, mặt trái mang các ô QR -->
+  <!-- Logo: khung quét + kiện hàng có băng dính (nền theo màu chủ đề) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="lgBase" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
         <stop offset="0" style="stop-color:var(--accent-light)"/><stop offset="1" style="stop-color:var(--accent-deep)"/>
       </linearGradient>
     </defs>
-    <symbol id="logo-mark" viewBox="0 0 64 64">
-      <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#lgBase)"/>
-      <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="17.3" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>
-      <path d="M32 13 L48 22 L32 31 L16 22 Z" fill="#fff"/>
-      <path d="M16 22 L32 31 V50 L16 41 Z" fill="#fff" fill-opacity=".86"/>
-      <path d="M48 22 L32 31 V50 L48 41 Z" fill="#20B8B0"/>
-      <g transform="translate(16 22) matrix(1 .5625 0 1 0 0)" fill="#123B68">
-        <rect x="3" y="6" width="4" height="4" rx="1"/>
-        <rect x="9" y="6" width="4" height="4" rx="1"/>
-        <rect x="3" y="12" width="4" height="4" rx="1"/>
-        <rect x="9" y="15" width="4" height="4" rx="1" opacity=".55"/>
-      </g>
-    </symbol>
+    <symbol id="logo-mark" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lgBase)"/><path d="M12 23v-7a4 4 0 0 1 4-4h7M41 12h7a4 4 0 0 1 4 4v7M52 41v7a4 4 0 0 1-4 4h-7M23 52h-7a4 4 0 0 1-4-4v-7" fill="none" stroke="#FFC52E" stroke-width="3.6" stroke-linecap="round"/><path d="M32 16 46.5 23.8 32 31.6 17.5 23.8Z" fill="#FFFFFF"/><path d="M17.5 23.8 32 31.6V48L17.5 40.2Z" fill="#FFFFFF" fill-opacity=".86"/><path d="M46.5 23.8 32 31.6V48L46.5 40.2Z" fill="#FFFFFF" fill-opacity=".62"/><path d="M24.75 19.9 39.25 27.7V44.1" fill="none" stroke="#0B2440" stroke-width="2.6" stroke-linejoin="round" opacity=".8"/></symbol>
   </svg>
 
   <div class="scrim no-print" id="scrim" onclick="toggleDrawer(false)"></div>
@@ -1258,7 +1372,7 @@
       <div class="side-foot">
         <button type="button" class="btn btn-secondary side-theme" onclick="openTheme()" title="Tùy chỉnh giao diện"><i class="fa-solid fa-palette"></i><span>Tùy chỉnh giao diện</span></button>
         <div class="support">
-          <div><b>Phiên bản 27.11c</b></div>
+          <div><b>Phiên bản 28.11</b></div>
           <div class="row"><span id="side-mode" class="badge b-ok"><i class="fa-solid fa-circle-check"></i> Apps Script</span></div>
           <div class="row" style="justify-content:flex-start">Tìm nhanh: <kbd>Ctrl</kbd><kbd>K</kbd></div>
         </div>
@@ -1279,7 +1393,7 @@
           <div class="tb-chips">
             <span class="chip"><i class="fa-regular fa-clock" style="color:var(--blue)"></i><span id="clock-text" class="mono">--:--:--</span></span>
             <span class="chip"><span class="dot" id="mode-dot"></span><span id="mode-text">Apps Script</span></span>
-            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 27.11c</span>
+            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 28.11</span>
           </div>
         </div>
 
@@ -1681,14 +1795,14 @@
             <div class="bb-right">
               <div class="bb-stats">
                 <div class="stat"><span class="stat-ico si-blue"><i class="fa-solid fa-barcode"></i></span><div><div class="stat-label">Tổng mã</div><div class="stat-num" id="bb-st-total">0</div></div></div>
-                <div class="stat"><span class="stat-ico si-green"><i class="fa-solid fa-file-lines"></i></span><div><div class="stat-label">Số biên bản</div><div class="stat-num" id="bb-st-pages">0</div></div></div>
+                <div class="stat"><span class="stat-ico si-green"><i class="fa-solid fa-file-lines"></i></span><div><div class="stat-label">Số trang</div><div class="stat-num" id="bb-st-pages">0</div></div></div>
                 <div class="stat"><span class="stat-ico si-amber"><i class="fa-solid fa-table-cells"></i></span><div><div class="stat-label">Còn trống</div><div class="stat-num" id="bb-st-free">124</div></div></div>
               </div>
 
               <div class="card">
                 <div class="card-head" style="margin-bottom:12px">
                   <div class="card-title"><span class="bb-step">4</span> Xem trước &amp; xuất file</div>
-                  <span class="hint">Mỗi biên bản tối đa 124 mã, dư sẽ tự sang biên bản kế tiếp.</span>
+                  <span class="hint">Mỗi trang 124 mã; nhiều hơn tự sang trang tiếp theo (số thứ tự nối tiếp), phần ký tên ở cuối trang cuối.</span>
                 </div>
                 <div class="bb-pvbox">
                   <div class="bb-ribbon"><span><i class="fa-regular fa-eye"></i> Xem trước trực tiếp</span><span id="bb-ribbon-tpl">SHOP BTM</span></div>
@@ -1722,7 +1836,9 @@
           <div class="bt-head">
             <div class="seg" role="tablist" aria-label="Quản lí bưu tá" style="margin-bottom:0">
               <button type="button" class="seg-btn active" data-bt="dp" onclick="btSub('dp')" role="tab"><i class="fa-solid fa-route"></i> Điều phối <span class="slot-cnt" id="bt-cnt" hidden>0</span></button>
-              <button type="button" class="seg-btn" data-bt="lich" onclick="btSub('lich')" role="tab"><i class="fa-regular fa-calendar-days"></i> Lịch làm việc <span class="bt-soon">Sắp ra mắt</span></button>
+              <button type="button" class="seg-btn" data-bt="lich" onclick="btSub('lich')" role="tab"><i class="fa-regular fa-calendar-days"></i> Lịch làm việc <span class="slot-cnt" id="bt-lich-cnt" hidden>0</span></button>
+              <button type="button" class="seg-btn" data-bt="bbt" onclick="btSub('bbt')" role="tab"><i class="fa-solid fa-file-signature"></i> Biên bản bưu tá <span class="slot-cnt" id="bt-bbt-cnt" hidden>0</span></button>
+              <button type="button" class="seg-btn" data-bt="app" onclick="btSub('app')" role="tab"><i class="fa-solid fa-toggle-on"></i> Quyền &amp; thông báo</button>
             </div>
             <div class="dp-sync" id="dp-sync" hidden><span class="dot"></span><span id="dp-sync-t">Đang kết nối...</span><button type="button" class="btn btn-secondary btn-sm" onclick="dpSync(true)" id="dp-sync-btn"><i class="fa-solid fa-rotate"></i> Đồng bộ</button></div>
           </div>
@@ -1857,6 +1973,11 @@
                   <div class="full">
                     <label class="label" for="dp-l-gh"><i class="fa-brands fa-github" style="color:var(--blue)"></i> Địa chỉ trang GitHub Pages <span class="sub">(để bưu tá và bạn quét camera trực tiếp — dán địa chỉ trang GitHub của bạn; để trống = không dùng)</span></label>
                     <input id="dp-l-gh" class="field mono" maxlength="200" placeholder="https://ten-tai-khoan.github.io/tienich/" autocomplete="off" spellcheck="false">
+                    <div class="ap-gh" id="ap-gh">
+                      <span class="st" id="ap-gh-st"><b>Tệp cauhinh.js</b> — đưa lên GitHub cạnh index.html thì link bưu tá không cần đoạn #s=… (mở link trơn, biểu tượng ngoài màn hình chính đều chạy).</span>
+                      <button type="button" class="btn btn-secondary btn-sm" id="ap-gh-dl" onclick="apGhCfgDownload()"><i class="fa-solid fa-download"></i> Tải cauhinh.js</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="ap-gh-chk" onclick="apGhCfgCheck()"><i class="fa-solid fa-magnifying-glass"></i> Kiểm tra trên GitHub</button>
+                    </div>
                   </div>
                   <div class="full">
                     <label class="label" for="dp-l-link"><i class="fa-solid fa-link" style="color:var(--blue)"></i> Link web app cho bưu tá <span class="sub">(chỉ điền nếu link tự động ở trên sai — dán link triển khai có đuôi /exec; để trống = tự động)</span></label>
@@ -1881,12 +2002,114 @@
 
           <!-- ============ LỊCH LÀM VIỆC ============ -->
           <div id="bt-lich" class="bt-pane" hidden>
-            <div class="card">
-              <div class="soon-wrap">
-                <div class="soon-orb"><i class="fa-regular fa-calendar-days"></i></div>
-                <span class="badge b-warn"><i class="fa-solid fa-hourglass-half"></i> Sắp ra mắt</span>
-                <h3>Lịch làm việc</h3>
-                <p>Phần lịch làm việc của bưu tá đang được chuẩn bị và sẽ cập nhật ở phiên bản sau. Điều phối vẫn dùng bình thường.</p>
+            <div id="ap-gate-lich"></div>
+            <div id="ap-lich-main" class="bt-pane" hidden>
+              <div class="card ap-week">
+                <div class="ap-week-nav">
+                  <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="apWeek(-7)" aria-label="Tuần trước"><i class="fa-solid fa-chevron-left"></i></button>
+                  <div class="ap-week-t"><b id="ap-week-t">Tuần</b><span id="ap-week-st"></span></div>
+                  <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="apWeek(7)" aria-label="Tuần sau"><i class="fa-solid fa-chevron-right"></i></button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="apWeek(0)" id="ap-week-now">Tuần này</button>
+                </div>
+                <div class="ap-week-acts">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="apCopyPrev()"><i class="fa-solid fa-clone"></i> Chép lịch tuần trước</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="ap-save" onclick="apSave()"><i class="fa-solid fa-floppy-disk"></i> Lưu lịch</button>
+                  <button type="button" class="btn btn-success btn-sm" id="ap-pub" onclick="apPublish(false)"><i class="fa-solid fa-bullhorn"></i> Công bố cho bưu tá</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="ap-unpub" onclick="apPublish(true)" hidden><i class="fa-solid fa-eye-slash"></i> Thôi công bố</button>
+                </div>
+              </div>
+
+              <div class="card ap-grid-card">
+                <div class="ap-brush" role="radiogroup" aria-label="Bấm vào ô để">
+                  <span class="hint">Bấm vào ô để:</span>
+                  <div id="ap-brush"></div>
+                </div>
+                <div class="ap-grid-wrap"><table class="ap-grid" id="ap-grid"></table></div>
+                <form class="ap-add" onsubmit="apAddRow(event)">
+                  <input id="ap-add-in" class="field" list="ap-roster" maxlength="60" placeholder="Thêm bưu tá vào lịch tuần này" autocomplete="off">
+                  <datalist id="ap-roster"></datalist>
+                  <button class="btn btn-secondary btn-sm"><i class="fa-solid fa-user-plus"></i> Thêm</button>
+                </form>
+                <div class="ap-dirty" id="ap-dirty" hidden><i class="fa-solid fa-circle-exclamation"></i> Có thay đổi chưa lưu — bấm <b>Lưu lịch</b> (lịch đã công bố sẽ cập nhật cho bưu tá ngay khi lưu).</div>
+              </div>
+
+              <div class="card">
+                <div class="ap-sec-h">
+                  <h3><i class="fa-solid fa-inbox" style="color:var(--blue)"></i> Đăng ký nghỉ / đổi ca của bưu tá</h3>
+                  <div class="seg" style="margin:0">
+                    <button type="button" class="seg-btn active" data-dkf="cho" onclick="apDkF('cho')">Chờ duyệt <span class="slot-cnt" id="ap-dk-cnt">0</span></button>
+                    <button type="button" class="seg-btn" data-dkf="xl" onclick="apDkF('xl')">Đã xử lý</button>
+                  </div>
+                </div>
+                <div id="ap-dk-list"></div>
+                <div class="ap-bulk" id="ap-dk-bulk" hidden>
+                  <b id="ap-dk-bulk-t">0 đăng ký</b>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="apDkAct(null, 'duyet')"><i class="fa-solid fa-check"></i> Duyệt</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="apDkAct(null, 'tuchoi')"><i class="fa-solid fa-ban"></i> Từ chối</button>
+                </div>
+              </div>
+
+              <details class="card dp-cfg">
+                <summary><span class="ti"><i class="fa-solid fa-sliders"></i></span> Quy định đăng ký lịch <i class="fa-solid fa-chevron-down chev"></i></summary>
+                <div class="dp-cfg-grid">
+                  <div><label class="label" for="ap-maxoff"><i class="fa-solid fa-user-slash" style="color:var(--blue)"></i> Số người được nghỉ cả ngày tối đa / ngày <span class="sub">(0 = không giới hạn)</span></label><input id="ap-maxoff" class="field" type="number" min="0" max="50" inputmode="numeric"></div>
+                  <div><label class="label" for="ap-ahead"><i class="fa-solid fa-calendar-plus" style="color:var(--blue)"></i> Cho đăng ký trước tối đa <span class="sub">(ngày)</span></label><input id="ap-ahead" class="field" type="number" min="1" max="60" inputmode="numeric"></div>
+                </div>
+                <div class="dp-cfg-foot"><span class="hint">Bưu tá thấy số người đã nghỉ mỗi ngày; ngày đã đủ người thì không chọn được “Nghỉ cả ngày”.</span><button type="button" class="btn btn-primary btn-sm" onclick="apSaveRule()"><i class="fa-solid fa-floppy-disk"></i> Lưu quy định</button></div>
+              </details>
+            </div>
+          </div>
+
+          <!-- ============ BIÊN BẢN BƯU TÁ ============ -->
+          <div id="bt-bbt" class="bt-pane" hidden>
+            <div id="ap-gate-bbt"></div>
+            <div id="ap-bbt-main" class="bt-pane" hidden>
+              <div class="card">
+                <div class="ap-sec-h">
+                  <h3><i class="fa-solid fa-file-signature" style="color:var(--blue)"></i> Biên bản bưu tá đã lập <span class="hint" id="ap-bbt-sum"></span></h3>
+                  <div class="ap-bbt-tools">
+                    <input id="ap-bbt-q" class="field" placeholder="Tìm tên, bên nhận, mã vận đơn..." oninput="apBbtRender()" aria-label="Tìm biên bản">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="apBbtLoad(true)"><i class="fa-solid fa-rotate"></i> Làm mới</button>
+                  </div>
+                </div>
+                <p class="hint" style="margin:0 0 12px">Bưu tá xuất PDF trên điện thoại, bản sao tự gửi về đây (lưu 30 ngày). Bấm <b>Mở để in / xuất</b> để đưa vào mục Tạo Biên Bản Bàn Giao.</p>
+                <div id="ap-bbt-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ APP BƯU TÁ: QUYỀN, THÔNG BÁO, BIÊN BẢN MẶC ĐỊNH ============ -->
+          <div id="bt-app" class="bt-pane" hidden>
+            <div id="ap-gate-app"></div>
+            <div id="ap-app-main" class="bt-pane" hidden>
+              <div class="card">
+                <div class="ap-sec-h"><h3><i class="fa-solid fa-toggle-on" style="color:var(--blue)"></i> Chức năng cho bưu tá <span class="hint">· bật / tắt chung cho tất cả</span></h3></div>
+                <div class="ap-perm" id="ap-perm"></div>
+              </div>
+
+              <div class="card">
+                <div class="ap-sec-h"><h3><i class="fa-solid fa-bullhorn" style="color:var(--blue)"></i> Gửi thông báo cho bưu tá</h3></div>
+                <div class="ap-tb-form">
+                  <input id="ap-tb-t" class="field" maxlength="120" placeholder="Tiêu đề (VD: Họp đầu tuần)">
+                  <textarea id="ap-tb-n" class="field" rows="3" maxlength="1000" placeholder="Nội dung"></textarea>
+                  <div class="bb-row" style="justify-content:space-between"><span class="hint">Bưu tá thấy ở mục Thông báo của app, có âm báo và số chưa đọc.</span><button type="button" class="btn btn-primary btn-sm" id="ap-tb-send" onclick="apTbSend()"><i class="fa-solid fa-paper-plane"></i> Gửi thông báo</button></div>
+                </div>
+                <div id="ap-tb-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="ap-sec-h"><h3><i class="fa-solid fa-file-lines" style="color:var(--blue)"></i> Thông tin sẵn trên biên bản của bưu tá</h3></div>
+                <div class="ap-bc">
+                  <div><label class="label" for="ap-bc-code">Mã bưu cục</label><input id="ap-bc-code" class="field mono" maxlength="20"></div>
+                  <div><label class="label" for="ap-bc-name">Tên bưu cục</label><input id="ap-bc-name" class="field" maxlength="60"></div>
+                  <div><label class="label" for="ap-place">Địa điểm lập</label><input id="ap-place" class="field" maxlength="40"></div>
+                </div>
+                <label class="label" style="margin-top:14px">Bên nhận thường gặp <span class="sub">(bưu tá chạm chọn nhanh; tối đa 12)</span></label>
+                <div id="ap-mau"></div>
+                <div class="bb-row" style="justify-content:space-between;margin-top:10px">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="apMauAdd()"><i class="fa-solid fa-plus"></i> Thêm bên nhận</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="apBbSave()"><i class="fa-solid fa-floppy-disk"></i> Lưu thông tin biên bản</button>
+                </div>
               </div>
             </div>
           </div>
@@ -2086,6 +2309,18 @@
   </div>
   <div id="dp-print-root"></div>
 
+  <!-- ===================== XÁC NHẬN (dùng chung trong tiện ích admin) ===================== -->
+  <div id="ap-cfm" class="modal-back no-print" hidden role="alertdialog" aria-modal="true" aria-labelledby="ap-cfm-t">
+    <div class="modal fade-in" style="max-width:440px">
+      <div class="modal-head"><h3 id="ap-cfm-t">Xác nhận</h3></div>
+      <div class="modal-body"><p class="hint" id="ap-cfm-p" style="font-size:14px;margin:0"></p></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="ap-cfm-no">Không</button>
+        <button type="button" class="btn btn-danger" id="ap-cfm-ok">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================== BIÊN BẢN: NHẮC KIỂM TRA TRƯỚC KHI TẠO ===================== -->
   <div id="bb-check" class="modal-back no-print" hidden role="dialog" aria-modal="true" aria-labelledby="bb-check-title">
     <div class="modal fade-in" style="max-width:560px">
@@ -2189,6 +2424,428 @@
   <input type="file" id="sc-files" accept="image/*" multiple class="sc-sr" tabindex="-1" aria-hidden="true" onchange="Scan.onFiles(event)">
 
   <script>
+    /* ============================================================
+       BIÊN BẢN BÀN GIAO — dựng trang dùng chung (tiện ích admin + app bưu tá)
+       - Trang 1 giữ đúng form Excel mẫu: 124 mã (4 cột × 31 dòng).
+       - Hơn 124 mã: tự sang trang mới; trang sau có đầu trang gọn, số thứ tự nối tiếp;
+         phần ghi chú + ký tên chỉ ở cuối trang cuối (trang cuối chỉ kẻ đủ số dòng cần).
+       BBS.pages(codes) → các trang; BBS.html(trang, info, clean); BBS.pdf(...); BBS.workbook(...)
+       ============================================================ */
+    const BBS = (function(){
+      const LOGO = 'data:image' + String.fromCharCode(47) + 'jpeg;base64,' + [
+      "_9j_4AAQSkZJRgABAQEAYABgAAD_2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB",
+      "AQEBAQEBAQEBAQEBAQH_2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB",
+      "AQEBAQEBAQH_wAARCAA2AMcDASIAAhEBAxEB_8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL_8QAtRAAAgEDAwIEAwUF",
+      "BAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVW",
+      "V1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi",
+      "4+Tl5ufo6erx8vP09fb3+Pn6_8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL_8QAtREAAgECBAQDBAcFBAQAAQJ3AAEC",
+      "AxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVm",
+      "Z2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq",
+      "8vP09fb3+Pn6_9oADAMBAAIRAxEAPwD+_iiiigAooooAK+E_+Cjf7Xt7+xB+yz4y+O+j6JoniXxPpereFfD_AIT8PeIbi9t9I1fW",
+      "PEGt2trNBevp00F95dvo0erX0YtponM9rEHbyi4b7sr+Wf8A4OaPjH_ZXgD9nP4E2V6VuPF3iXxP8R9ds1YMDpXhSzsdD0Yzrncg",
+      "utU129ktSBh30y5yRswfi_EPPq3DXBfEGcYar7HGYfAulgaqUG6eNxdWjhMLOMakZQlKnUrSqRjKE03T1jJXR_S_0OvCfAeN30mv",
+      "B3w3zrL1mnDmdcW0cbxXgJTr06eK4V4ewWP4g4gw1erhqtCvSoYvA5bTwNWpRr0KsYY5qnWpVJU5x4f9mf8A4OAf2o_2if2gvg_8",
+      "DtP_AGf_AIKWMvxL8eeH_C9zqEF_4+mnsNLvrxTrN_BG2tSRtc2ekw3txbCZDB9oSLzwYt4r76_4Kz_8FZ_HP_BPzx58J_Afw3+H",
+      "Xgrx_qvjfwxrfijxAfGVzrttDpdpaanb6bpUdi2iajZs01w6ajJcrcxyoUS3MTofMB_A7_g3u+DE_wASf29bfx5cWzvofwO+G_ij",
+      "xpc3LRRvaf2_r32bwX4csZHcM8d3Idc1TWbFo1U40C6LSALsf9Of+DkL9lDWPFXgb4a_tZ+GruweH4XwXHgP4haZealZWF0dA8R6",
+      "tZv4a1jR7W6kik1a5tdcuZ7HUrGyea_S1vbW+is5bO01K5tPxTJeJfETHeEPEPFUc5xeKziGaxngsRKhhFVw2TZbUw9PNKuGpxwd",
+      "OjUbnVqSm506z9lRrcivBpf6g+KXgj9DThf9pD4OeAFTw24cyDw3r8C1MLxVklDMuJXgM88SeN8DnOP4EwOb4urxLjMxw6pUMDgc",
+      "PhaWGxuApSxuZ5fHFKUcTCb+c_CH_Bxn+2P8QdbtvDXgH9kj4ZeNvEN3uNtoXhOD4oa_q0yopZmi0_S9VurlkUAlnEYRQOWFe5_B",
+      "j_gtn+3_APGX9ovwN+zJF+x_8M_B3xE8Za5babd2Hiyx+K2k3nhrRlZ5tZ8S6xpt5qdvewaZo2nW93ezSukMUzW4t1uEeQMPGf8A",
+      "g2n+K3wW0Dxf8ePhTr66Zpvxu8dnwzrngnVb_wApbzxD4T8OWWqDXvDGjySgPHdaVdXUeu3tnbyM+qWcv2mSMroSsP6t7n4PeALv",
+      "4taf8cLzSLOb4jaV4Dvvhvo+vyw24utM8L6xrdp4g1extJfLEofU9Q07TPOkkkkaGCx8izFsl7qQvPd4CwnHPFvD+S8RT8S8bL6x",
+      "mK_tLLKGAylwoYPDYtwxODlifqTr0swqUadOSToqlCGKhKPP7tQ_Jvpa8QfRU+j14x+J3gxQ+gzwlRp5NwfJ8E8bZlxd4iRxOacR",
+      "Z3w7h8VkHEtPJZ8TLJ8bwhhc0xuNo1IU8xq4+vX4dxFKvOhKtXwFP8d_+CqH_BYG6_YG8X_Dz4U_DPwh4O+J_wAUta0qfxN46tPE",
+      "19q9tpPhPQJU+z6LH5Gi31veJq2u3gurm3hurlkttLtFZluJLxJofye_4iaf2lD0_Z1+Bx_7inj_AP8Al9X63_G__ggn+zN+0R8W",
+      "vHvxq+Jvxn_aE1nxz8RPEd34j127h17wJBaQvPmGz0rTLUeBHFno2jaclnpGkWm+RrbTdPtIHmmdZJZPyH_4Km_8Ehf2Sv2EP2YL",
+      "v4ueB_Hvxi1v4h6t428KeEfCWl+K9Z8J3eiTy6jcyXmtXF9baZ4S0q+kS20HT79LcxX0IjvrizeQSxq0TebxxPxtwVfP+IcLmmBy",
+      "ThvAxr4mhhKWY5VVnQy_DKMKbcKmVVatTF4hKFSdNVrPEYhUabjGF39v9FKn+y64kyjwh8HeJPD_AIn8UvG7i3E5RkWa8QZnwbx9",
+      "l+EzHjDiCpUxWLw1HEYDxAy3LsDw5kVSWJwGExk8tg1lOT1MyxSq1cWoRs_8RNH7Sn_RuvwO_wDBp4__APl9Xqfwm_4ODP2tPi34",
+      "ls9C074Dfs9eF9KnN0t9438VT_GqTwfor21s1ysOp3fhC18Wav8AarvCQWlrZaNezvLNG8qQ2omuYfwL_YQ_Zmi_a+_ay+EHwE1G",
+      "61XT_DnjDWbuTxbqeiPax6tpnhjR9LvtX1e9sHvba8tEuFgshbxyT2lykbXIfyX2nH9i3gf_AIIUfCL4ZaQ_h_4bfte_tyfD3QJL",
+      "uW_k0PwP8a4PCejvfTqiz3j6ZoHhzT7JrqZY41luDAZZFjRXchFA+a4EzTxl4yozzTC8QYnEZThcW8LiIfWMjwFevXhSp1pUqcsT",
+      "lUrUuSpBVatKftISkoxjzO6_dvpacC_sz_o1ZjQ8Ps78HOHsm8Q89yCln+VYj+xfFbizK8ryjFY3G5bTzHF0si8QKbeYPE4KvVwG",
+      "W46i8FiqNGpWxVVUOSE+P+Ff_BRT9uP43eNdO+Hnwq0v9hPxh4u1KG8uodNt3_bN023gsdOhM99e3+s618GNO0LTLaCMBEm1PU7K",
+      "K5uZILK2klu7iCCT91PB6+LF8NaL_wAJ3PoE_i86fbnxC_hW21Kz8Of2q0Stdpo1vq95f6munxylktmvbl7iSNVlkWJnMSeP_s2_",
+      "s4eGP2Z_AEHgXQPGfxR+Ity93NqOs+OPjD49174ieN9d1CdiWlutX1y5mi0+yhTEVro2h2ml6RAfOuvsT6jeX97d_Q3Sv6Y4dy_N",
+      "cHhFVznMcVjMdXhB1MPWxFPEYfBW972VKdPD0o1aqelTERfJNWjSpwUXOp_hv4zcY8AcTcQSwXhpwNw1wrwrlOIr08FmuWZLjspz",
+      "niXV0lmGYUMdn2b1cBgatNRqYLJ6tKOMwknOrjsdiqteOHwRRRRX0J+NhRRRQAUUUUAFFFFABRRRQAUUUUAFGR6013VFLMcAAk_Q",
+      "d_pX8bv_AAUI_wCCwf7bFh+1J4_8I_si6x4j8KfB34f3k3gqyvrf4U6P4mTxf4g0O8urbxF4mg1LxL4U1iaTTLnUlmstHexmj0+7",
+      "06xt9Qt1lW8FzN8lxjxnlPBOXUMxzaGNrxxOKWEw+Gy_DfWsVVqezlVqSVNzpwjSo00pVJznFe_CMeacuVf0J9HD6NHiJ9KHjHM+",
+      "DfD7E8MZXWyTJKmfZxnvGWcf2Fw9l2FeKpYLBYetjY0MVWqY_M8XUqUMDhMNha9Saw2Kr1vYYajKs_7InJUZHOCM_TPOOnOOlf59",
+      "3_Bdj42t8Y_+CiXxM023uhc6B8FtC8K_BzRTFdPNALjQrWXX_FRMIZora6g8aeKPEGm3PljfJHplt55DRhI9c_8ABYL_AIK7kY_4",
+      "WZ4rH_dB_AR_Mf8ACvRn6Hivy98fWHxq+JfjDxb8QvHHhnxtrvi_xrrmr+J_E2sSeEdUtpNS1rWbqa_1G8a3s9NhtYDPczSSeVbQ",
+      "wwxghYo0UBR_M_iv4qZdxrw_hckyPL89w98zo4zHyx+B9hCpQwtGs8PTp+xqYlzf1qt7SakoJKnBpyei_wBxf2ff0BOMfoweMWf+",
+      "KXitxl4TZw6fAmZcO8I0uEeMIZrXwma55mOXf2vjMZHM8Nk8cPTeRZZ9Sw9TDzr1JTxeJhKNOFpS_q1_4N7_AAv4d+BX7GP7S37W",
+      "XjdF0_SPEniS+ubvVYYmubw+Afgl4b1K8uI4InMam6fXte8UwxWkEmbyaCyVpDJtWD8Av2qf2tP2jv8AgqX+1B4f0si5Nv4v8aWH",
+      "g34GfBqz1N_+EZ8Kx67fw6To8HmSpbQXWuX7TxXHiTxTe2qXFzNLMIY7DSbez0y0_tM_Yq_ZQ0ew_wCCYPww_Zv8Tw3mjL8RvgFN",
+      "F4wYWaW+q6bq3xX0K51nUbmWymSEJq2kS69FvtbxAyXtgILsHbID_GJ8f_8Agnr+3P8AsD_F+w8RL8PfGt5beB_FNp4l+G3xw+Gm",
+      "jah4m8MXM+hanHf+H9eW_wBLtb1vDWsRS29vdS6D4ltNP1C3uYX8uG+sVivbjs4_yXiDKOA_DnJsNhMzq8LYfL6GK4phlVOpPESx",
+      "2Lr4bH1Y4qNOE5QgsPjMX9VlXpSwixsU6_LOnTUflPoh+Jvg74lfS1+mb4nZzxFwRgvHvNuL83yPwDxPH+NwVDKKXDOS5dnvB+Ar",
+      "8PVMdjMNRrYqpmvDHD0M8pZRjYZ_LhXE1aWSxlhMfjnW+o_21P8Agj5+0T_wT5+Gfwz_AGlfh18RdW8b33hNLbU_in4j8A2d74ev",
+      "_g74pWaF9L17QdQtNQbV7zwmkk50248QPHp91Y3cUd1eWsFhqapY5P7QX_BbT45_tGfsceGPgF4ks9U8MfGXSvGvhfVPEHxr8Ha3",
+      "P4dfxR4a8KWtzc2twbLR30650Txbfa6umy6s+nSPod7ZwXLQWdhJKtvXo+vf8Fxv+CmHjX4eaj8MJfhd8MLnUdV0a68Oax4ptvgT",
+      "4s1nxTqdhqFgdMu1v_D+teI9a8CXF1fRSTLeQTeCG0u4E7wDSY4zsP5ReLv2Mv2t_Cvw9tPjF4y_Z0+Knhj4d63rh0q08Q6j4J1D",
+      "SLaXUrqKW7hRNC+zQarYaXOqyLY6jJpNtok8qCysrt51ENfE59mmEwE8wXhTPivC5DmuTqhxHl1fK8y+q4R044eEsRTxNR4mdOtO",
+      "MU62KUsPVw9SdeNDETwuJVKh_UvhP4fcRcX0uDq37QbD_R+z_wAV+AfEZ5p4J8b5T4gcEzzviRY6pmuMhkOPybBQyPC4rLMJUrNZ",
+      "fkNTD5xg81wOFy6rmeUYbOsmea51_YT_AMEAvEv7T_xI_Zy8efE_9oL4o+P_AIieGtd8aw6J8JB481m7165tNH8N2c1t4gvNP1DV",
+      "I5NUksLrWbn7BErX93ZK2kulstvJFOrfnP8A8HM3xrh1D4lfs8_s_afepK3hnwtrfxS8R2UcpYw3Pim_bw34a85EYosgtPD2vzlJ",
+      "V81YpbeRMRzKW_RT_gh1+29p_wAVPgl4Y_ZR8deB5fhd8Tvgj4TsdF8Lxf2BdeHdC+JXgzSYZk_t7TYZ7a3tv+EvsQBdeNbeMtca",
+      "vdXM3ieFCtzqaWP8wn_BUDxZ8R_2hv27P2jviJD4Q8Z32iQeOrvwP4QaPQtXvLQeE_h5bQeCtGm06aGzMAs9UXRp9fKwu0Ru9Xu5",
+      "A7NIzH9J41z6hh_BLh3LctzHGZxWzt4HL8VisR9bqYxywfNmecUsTDEOviqLoYn6vgo0605WoxoOEpUqsGfxL9GDwpzTOf2pXjLx",
+      "pxrwfwx4cZZ4Ww4p4yyPIconw7geGfYcQ+z4G8N8bkFfK3lmR5jHM8klmnEuIxuWUKalmlfNI4nD4XG4TEUj9Of+Dan4Hf8ACTfH",
+      "j45fH3UbJnsPhb4G0XwN4euZbYmJvE_xGvr661CeyuiwX7RpXhzwrc219AgLpD4lspHKLKiyf0V_tn_8FCNE_ZE+IHwT+FWn_Bb4",
+      "lfHn4j_HQeLH8K+DfhdJob65FH4Vj02SR5bPVru2luRqC3t49sbVXWOHSNQlmddkav8AOP8AwQj+AE3wR_YC8G6nrGmvpnin4w+K",
+      "PEvxS1+O4t5re8EGoNaeH_DkFwl1FFdQfZ_Dfh7THNq6rHFc3F3IiEzu7_mx_wAFFvGPw28Tf8FaNCl+NXxT_aE+Avw8+BPwBjsv",
+      "C3xV_Z58M67rHjiH4heI7g3B8PaTqGjeBvHq6RbXei+Jtan1a+uNIUNa2T6ebu1n1C1E31WSTxfAPhLwvDB1KODzbOcdllWriMQs",
+      "NThh5Z7jamOxdSq8wpywdOWHyfDQpQqYyCoUpzpurFaRf4B4r_6ufS2_aFeO+L4lwmYcScBeHPCfHWCy3KMkqZ7i8Vm9Lwp4cwPC",
+      "fDmDy+jwjiqfEmPpZr4i51jMxxeC4Yr_ANqY7A4fGrBzShUr0v1d8d_8FR9Y+E37POsftGfGD9jL9oX4X+GNB+Jfhf4ean4f8Wt4",
+      "VsfE0Fr4pj2WvjT7O2orZ_8ACMW+qva6DJcy3cLvrF9aWqLmQGvVNO_4KN_Dbxb+0nrf7PXww8G+J_iVp_gH4a23xR+MPxj0C90W",
+      "H4afCzRr3TNQ1iy0fWb+e7e91DxPdadaWk8ek2duiFtQ8pLt5dK1xNN_M_4__E+z+LP7KHwV_wCCeX7Muv8Axb_ah8e_tj2uozTf",
+      "Fr9p3RtTvfEngL4PXHj3Wdd1n4ofEaW88O+Dk0zUPDcWg3o+G1lNo2lahFpXh_S9a0+y1bVU0uPWfmr9nzxRcfstf8Exv+Cl37NV",
+      "z4J1Cy+P_wAHfF_jX4c+IPE2neH9Xt9U+LOjfFW5bwJ4R8YWuqCOS41GbR9Ij8QaZDp1jeXceg6Xp+jT70l1iSW49WvxlneFzSjh",
+      "45lTxGU0cjlmWPzKWX4GrzZvlWUZhnmL4cwmLwEIZdXxGZ5fWyrEVMVhqM6eBpUKlHCqWMxnssP8Dlf0bvDPPuBMdnD4JxWTeImZ",
+      "+KNLgrhTgmnxnxJgIUfDnj3xF4R8KuHfGjiHh_izGYjjXJ8n4G4xyzjzJ8Jkeb4+ljOKcfnGEzPP5YbhjhWWOzX9C_Af_Bcn4feI",
+      "9K+HfxD8afsp_tI_DP4AfFLxrZ+APCXx81zS_DereCj4j1K6urWxh1iDRdXnvLKBpbK5W4k09tYkia3uhDDcpbSSD2b43_8ABVbT",
+      "fhh8fvin+z98PP2YPjf+0Nr_AMEfCPhbxr8Vda+Ff_CNXGn+FtF8V6Dpvia0f7JqWowXt7LBourWN3MqrAu55olYi2uJI_kT9kP_",
+      "AIJK+LvEfwH_AGVLX9qH9pjxx40+Dnw_0fwb8ZPDn7LmieEtC8EeDvDnjjWNOfxTHp_jPxPZX+pa342j8M6h4gv7Z57iLSp53Nyk",
+      "UlnbSvE35f8AibwJ+0x45+Cf_BUb9v34V_Fz4q+Aptf_AGjLvwd_wrDw7oB0i4+KXwVXxpo_hW20251OO3tvFWkL4W8DeMNGazu_",
+      "Dt3GZ9K0XUrV83c8V3bediuJvETLspwFTHxrRxWPw1XNeWnl+QSzalgcn4ar5tnslh4VquV08JLMMRlVHAU8V7TN5YWGOhKksTOj",
+      "Th9pkPgd9DrjbxF4rwHB9fLamR8J5ng+AoTzHjHxew3AWacZeInjdlvh_wCFFKtnmLy_Acc4jP6fB+Q+IOY8YV8hoYfw8w+eYrhT",
+      "F4fMHklHMcZif388ef8ABXn4HeH_ANmr4BftKeAfAPxH+LGmftH_ABAg+F3w6+Hnhy00qw+INx46a61DS7zw5c6ZfX8llLqdhrmn",
+      "vozRadfX1vf3dxaPpt1dQXMUrbMX_BUDT_Bvwi+L_wAbf2kf2XP2g_2YvA_wptfCn2OT4laVoEmq_EjW_F17qun6d4X8B6fYasov",
+      "tZiudOh+2Nez2enWcOoW1xe3trbiSZPw9_bKuPgXo_i__glZ8F7Wb4pfs0_s9_Dr4JS_tDeKNd+AvhXxTrvijwV4v+Ihefw1N4cv",
+      "F8M+PL+PxnB4z8J67f3eqavpur6nDDr02p6kY7i8tr5fuPxT8U_+Cd19+xLa_C39oL46ftjfH_4JfH_x94vt7H4o_F_wb8R9f+Jn",
+      "hXxJ8OofDlw1zAuj_DTR9X8O6XoWpXekP4amPgvUrDU9XvNQW6i1GwGqCHqocZZ_XxmdUqufZFgp5Pk2FjTWI_s3C5ZiM4lw_l1f",
+      "EYrE08XTqZ5Ty6ecZxhadGtQmsJSdF0cR7sqnL83nH0cfB_KuG_C7HYHwo8WOI8N4k+IufVsXLJ48bZ7x1lPhxh_F3i_KsqyHIcd",
+      "kWNw_hPjuN6Hht4d8QYvH5dmuErZ3mUsfSzXJ+SrTwKxX6D_AAU_4KDeIfiDZfEjxX8Yf2Sfjv8Asu_C34efDfUvipN8Ufi7DoUf",
+      "h3UfC+lol3PD9l0+7_tKDWn0gz6sun2kGqRQ21pOlzdwyyWSXnKfs2f8FK_FP7UHj3wRZeB_2Kv2jtG+B3xCm1U+Gf2ifFVp4f07",
+      "wXLpem2Oo3UGu32mRXtxc2mlarNp4stOeHULy7muL21H2PJmWL8t_wBiX9oe68C_Ab9sXQv2ofEXxw+Ov_BN7Sdc0H4M_A3xt8Tv",
+      "hh4tuPib4v8ACvjSfUfDusaOmjx20XibUvCmheGDbXd_d_Z4bjTbexmuLLT9K1C4t_DFtt_8EtPFHiPwz+294g+Dv7GfxH+Nvxe_",
+      "4JxWfw61HxHdyfGPwh4r0LSPhb431K4vZbPwj4J1Dxto+ha3JDFex2zwfZ9K0xNTj1DVZL3T7y40+XxDqm2X8ZZpisRwZS_tavOn",
+      "nFetSzDCrA5HPPZYmWY1qGHrvCUqEcNV4Tnh8vxsY51lXs8QoVaGNqv2Dpqfn8X_AEcOA8jyj6SuPh4fZdhcd4e5RluZcH51U4q8",
+      "UqXhTh8ko8IZTmOdZbQ4izDMqmd4L6QVDNOMeFK1fwv8RFismeNwWfcJ5c5ZtRxNTDf0+IWKgsACfQEfoST+tOpBnHzAA+1LX7Qf",
+      "5p_1_X9a79QooooAKZJLHCrPLIkSKMs8jqiqB1LMxAAHqTivizxF+1Z8WdD8Q+INDsf2Ef2rvFVlo2uatpNj4o0G5_ZxTQvElnpu",
+      "oXFla6_oq6z+0BpOsLpGswQJqWmjVtK0vU1srmAahp1jdia0h+IP+Cn37QPifxF+wtD4Z1Twj4j_AGafGH7RPx7+EP7P+mWPxu1v",
+      "wTosujaPrPxA8O614m8VeJ9b8C+LPHnh3RfAVz4Z0XWNN17W31d7nSdHur28ntLeQ2nnfO5jxLgMBgMyxsVXrzy7CYjEujLCY_Cx",
+      "rSoyp0YUY4nF4DDYWMq2Jr0KEJOu0_aOpFThFyP2HgrwU4t4u4t4H4aqf2bluH414hyfJaeaYfPeFeIa2XYXMqWLx+KzSvkXDnFm",
+      "eZ_UpZZkuWZtmmJof2NTqRWBeEr_AFXFVY0JftOt1YXmVivLWcKAWWG4hlIBPU7XbAJwOR9OcU0adpp4FpZnA7QQHp1_gPSvwpj8",
+      "e+Ff2bP2btX+LnwA_wCGKLL46ar8WPDfgHwh4P8A2Sb28+Lmh_tBppieG9bufgXLqUWjw+JbL4h61p2p6nqD6hp2my23g7TbrQ_E",
+      "2rSLpU2oSpzl_wDt+_G7WvDX7I+oj9oj4K_CLV_2wPG_xO8a6zfeIfDGj3vg79nH4L_B_wAIS3Hin4c6ld+Kr_wre638VrfxNrei",
+      "aXquoeJLnT45_E+lX2kaHoSaXFcNfeXU41yzDxjDH0prErB4fGyhhZUKuGjRxuNp4DCw+t4rG4ejHEVMTVpQqUKleMqUJLFzksAv",
+      "rZ9nh_ozcaZxUr4vhjF0HkcM+zzhqGKz+jmuXZxUzHhfhzHcV5_iJZHkfDuZ4+rk2EyTLcdicLmuFy6rRxmLovh6jQnxZU_sCP78",
+      "HT9NBINtZDqcG3gyADgk_KOnQn1oOnaawwbWyIYdPs8HI9vl_Wvwn_Z8_ar_AGz_ANpS5_Zq+Hfh_wCIXhfwZqvjn4eftA_F7xz8",
+      "VtS+D1pfXPi74OeG_iJB4D+B3jLQfBNxq2n6b4Z8S+P7G9tfE+nrLJN4dv8ATUm1WLSLvT3trKTkP2df2_v2pfjX8dFvtR8YfC3w",
+      "N8FfB3jD4zaX8UdC+JWqfBLwpb6H8OPhDputaYPEwurP4l3_AMaT46ute0m18R+MZNY+Hvg74eeF_C97PcRRXun_ANn6jeqHHOSV",
+      "HgbYTM1HMa8MPhpywdCMZ1Pq+DxOI3xkGoYGnj8M8VUbjF805YZ1qdOdVaY36LXiRgP9a44jPuCPa8F5VWzjPaFPiLNKtahhp5zx",
+      "PkWSUacKWQYiVfHcU5hwfnlLI8BSpYjEc9HD0M2hlWMxuHwb_oTjWONQEZdpwFAIx8oxgc84A6dqjuDbjBuJIUQgIVmZAjh2ACkS",
+      "EKdzlVAIOSQvOcV_O74A_bu_at174KftJ3eo_Gf4QD9ov4Wa98MvDVz4V16f4DeHvgxpM3j7VdZ16a8+Bvxnh+JTeDvifqdx8MfC",
+      "nivU9C8I_EjWNI8Qabqul27eJ4IbG5WW7+vvC_iKw_bT_wCCYvjbxj4q+K3iPxBaeM_BnjnxDo_xJ1_wH4a+GXivwZr_AMN9Yub3",
+      "RNRuNF8F6x4h8Jy6j4I8b+Dxd2+u+G9RvtF1uCzjdFubeSRZejB8ZYDMozjl+HxM8Q8oxua0aOLlhsNGdPB18RhqmHq1IYjFSo14",
+      "1sM6eIUqTWEdSl7aVTmcl5fEX0ceKuC6mDxHF2b5Phsjl4h8MeH2Y5nkVDPc7rYTE8TZdlOdYTOcJhKuT5PTzHK62U5xTzDKakMZ",
+      "Tq8RUcLjv7Lw+GqUVhJfqwllpENwBHDp8V04ZwEito7hlBwWG0CRgpGC2CMjB5q5LDb3ESxTLFMhxhZQkiMVxyUbKsQSO3ykjGOK",
+      "_nF8A_En42+HPDv7MP7RfxV+L_grwh8fv2_INL8LWHxX8d2ELfDP9lr4CeB_hzqfjvT_AA34N8P+KdU0bRr7x58RXsk1rXNT8S3F",
+      "ta6h4t8TbH0p9P0eO1u_Wvhf_wAFE_iJD4g_Zc8P_FL4tfDq08DfET4r_tayar8ddf0bw_4H8N_FP4Gfs86Xplp4d8RaUt5fjQtG",
+      "1Dxh4i8TWZs7zw1dSw6tbaMLnTYYrXU1ifkw_HOVNRhi8JicA6ywtWEKrwi5KGYvASwEsYni6U8LUrYbMsLi68qsFg8PCo8I8fWx",
+      "9Kvh6XuZz9Fjjqh9cq5DnWScVU8qWd4XF1cD_b3+25lwnLjPCcV0uGpLJMbSz7CZXn3AnEPD+Xww2KXEOc18D_beG4WwPC+NynNc",
+      "d+7Udlp6MrxQWqSLkI8cUCspKlW2sqgjKkggHkZB4zUEljpMMbNNDp8UYyWeWK2jUBiSSzOABznkkcg1+GfwL_aj_bP_AGo9e_Zv",
+      "8KeDfiJ4Y+F7fGX4Z_Hz9pTxlrurfCvR_E+o+F_gcfiTpvgn9n_StC0ue+07Thr+oWOoWeu2Wsaq+owa1pt3Nqt_aanb26Wj+qft",
+      "Va38NfEv7avwa+B_7V_xE8P+Gv2d_C37PmsfFyHR_iD4qsPAfw8+N_xZ_wCElm8M31n4sNzqeiaL4gtvAHh6xj8RnwbfSXejSSeK",
+      "Yb280q4gs4wOpcV4Gvl7x+CwlX6vLG5fgMPXzGVDLsFPE5hClUUqmIlWrSoUcLh61KpiKtSlT9+rQwtGU8RVtT8Gr9H_AIjyni7_",
+      "AFT4iz_LXmeE4Z4w4uznK+D4ZrxhxLhcl4OxGPwFehgspw+CwNDM82zvNcuxuEyTAYTMcYvquDzHPszjhMmwMqmJ_YK1azaAG0lt",
+      "5Ld8hGgeOSEgfKQhRmQgHjaDgdMDpWRrl34X8PWF3rviXUNC0TS7YxG+1nXrrT9OsLbzpo7aD7VqGoSQ20Pm3EsNvF5sqeZNJHEm",
+      "ZHVT_Ox8K_iN42+Fuq_HPVP2LdV8N+Efgf8AtKftj_s9_BT9kXRtd0S91X4a282geHdbvP2mPiD8OvDsk0C33gjxBpOnFdIt9CvN",
+      "N0S4vPB+oS6LNprl7xrvxT+O3xc+KYH7LHxu+Ifhbxvofin_AIKa_Dj4BaR4+_sHR_hg2seAvhHpGn_F_wCJsGp2FhfXmjSz6N8R",
+      "PD+j+B9Osoplu9XtruKG6mvrqYxTcD46w31RyngKrxbdajRUJwrZbWxKqunglDF+0o4h4bH0nQxdDEPAxhHDYrDOpJTr0Z1fsaf0",
+      "VM8nxBChR4qy5cP04YLMcx+sUcTgeOMtyNZfRxvE0sXw0sPjcqp51wlj1mXD2bZSuJZzq55kecQwtJ4fLMxo4P8AoS07U_B+oavq",
+      "ej6VrPh2+13QobIaxpWn3+l3WraJBqtsLzTP7RsbeWS806LUbKRbmx+1xRJeWrrNb+ZEyvW2dOsXDEwwuZCPNYpGxlIzgS5U7tvJ",
+      "Geh56DFfgh8Mf2mPjr8T_iXpKfBe4+EngPWP2pf2s_2mNMs_iOvwz0bX5YP2XP2V_DWoeAtD8UeKRZah4e1Hxf4jvPFGgt4e0HUd",
+      "R1aaHTGbRtOfdokV1bzec+Kv+CkX7Unhz4X_AAJ8OvrmkXniT4weP_2oraD47QeH_g94Se4+HvwJ8ZQ+GfCklhonxY+IPgX4PWXi",
+      "Dxa08upaveXOvXyad4Wsk1LTPDWp3l6z2F_6+5RTw8q9ehjVSTqOnWpYeLo1n7XDU6NKm54l1VWqUMbl9SdSpThg4vFUorESvCD4",
+      "o_RN8RcbmuHyjK8x4Y_tGpTwTxWV5hn06OZ5fD6hnGIzbHYunhspWD+pYDG8NcUYalgcNisVxBVp5LiJPK3KFSqv6PmWGKDa7JHC",
+      "gOWZlRFUEnBYnaqgcdRgd6oRRaRPHJHA1hNEzAypCbaSNpMqcyKmVLHYo55O0HkjNfkH+0x8avjBoX_BIrWfGfxr8YfDOx+OHxN+",
+      "GPhXwbeeM_h9rlpc_DUeI_jF4l03wr4e1zSPEWkz3ekXGnR6N4hsdW1XWNCu7rw6ph1PUNFvrnQora8k_Pf4SfEQ_s8+MP2ofit8",
+      "Nrn4ESJ+z1+wrey2Mv7KXjTxL8Qf2f8AxN8StW1O2h8N6r8bdW1bT9O0yX4o2mp6RaXNvJplpfKPC2p6_fazqcamNLe8x43wuXY7",
+      "A4aWDquliMsw2a4qdWcKWKwWGxdHMcUoTwqnXlKtSwmV4ivWpNuLbp0o4mm5KrLHg_6MOd8XcK8U55h+I8D9fyXjXPOBcjw2X4TF",
+      "4_I+JM5yHNOC+H5VsNxBVwmWUqWX5nxDx1lOV5bieTD4uFOni8xxWS4nDwlg6H9RI07T8c29owVQBuhhIRF6KoK4VF5woAAJJ6km",
+      "snW73wloFhFceItS0DRdLub+y06CbXLzTdP0+bVNRnFrp9jDJqEkNvJqGoXUiW9naozT3c7JDBHJI20_iT4r_bp_aB8Qr8TNP+A3",
+      "xU_Z38U3fwl_ZE+Ddxq_ijxH4o8D6N4A8S_tifFfxLeu_gyx8b3Wp6b4QgvrLwLpN9eaF4cm8QWNndeJrqw07WYYLVLpk47wt+3D",
+      "qvxM8P8A7Kml694qt_i9aeKfiF+0V8V_ilqXxF+Enwz0+bwl4C_ZE8Dzahrljpf_AAgeteLPAE73Xj_UdFPgn4qeGNSu49UhjKaX",
+      "dRTNMhqrxxkzm6UIV1Uq026FWvTpfVMRJY7A5fOFOph8VVqVlTrYuTqSpR9lCnhMRVdWpSotrmwn0XPEiOHp5hjp5csJhq8P7RwO",
+      "AxeZ_wBu5bQq8LcT8W4bE4rC5nkWBwuVzxuV5Bh_qFHMascZi8Vn+S4CGBweOzClQf7_AP2Kz8kW+2EQYwIAsawsD8xUxgBCpxna",
+      "AB3wRTrazsrJClrFb28QJcJDHFEikgBmwgUcgjJPsOmBX4DfDP8AbK_bR0A_szeOfif468C_EPT_AIwfsufHr9qPxr8G_DnwrtvD",
+      "OreHfhv4P8Gt4m+F9_pviCLX73Wr_wAR67rGueD9A1SOSwstHW0u7iGHSn1JDqB4z4Mft0ft0fEv4W_Fn4s6f4__AGbbff8AAux8",
+      "S_D_AMNfFXxj8A_Bem6Z8ZvFesxWXhjw74abwd8XvEd_F4Lewi1Cw0vUfjh4i8M6l4j8WJY6c8WiW8eqRWajx7kspUYfVM2VarSr",
+      "VoUHg8O68cNRwWFx7quMccocsqWKwsI0Y1vb0qtanGrQo316sR9EzxHw9HMsS+I_DqWXZfj8vy2tmf8ArRmVPLq+c47ijPOElgKc",
+      "qnC08XKphsbw7n2MqZjVyp5Ticqy3F4_AZjjKcWo_wBHG5f7w9eo6etLX85_if8A4KE_HTTP2V_B3xU0D456LeX1n8WviDpPxsvf",
+      "Efhb9nHw38Z_DHgb4c6XbaX4kX4QeCbv4pQfCT4z6fo3jp1iuPE3hrxDdXt9pWpabp1ppS6m13cWn6yTfH_4k+Cvh98JL7S_gZ8b",
+      "v2nrnxd8PdA8R6r44+F+gfCjwTbyXl9pdlc+drfhH4j_ABW8EX3hjUdXS4GpDQrGPVIdKEj6fcXUdxAYx6WA4syvMXW9jHFRhQwW",
+      "Ax1SborEfusxlUhQjCnl8swr1JQnTlTryjh1CjVUqc3GUZSfxfFvgDx7wessWPeSYitmvEvFfC2FoU8yWVOGY8H0cFiczli8ZxWu",
+      "FMpwVOvhsfh8XltKvnM8TmGBqU8bhvbUa0KFP7Mor5Y+Ff7QvxF+I3i1PDfiP9kj9ob4N6Y2mXt+fGXxJn+CUvhpbi0aERaWw8B_",
+      "GHxtr32+_Erm0K6G1mBby_abu2Ji8wr38JiaONpOth5TlTU5U26lHEYaSlG3MvZ4vD4Srb3laSpOEr+7OVpcv5NnuTZjw1j3lucU",
+      "8PSxio0sRyYLMsozuj7Ktz+zf13h3N+IMu537OXNR_tD6xStH22Ho89P2n1PXIeL_h_4F+IFtaWXjvwZ4U8aWVhObqxs_Fnh3R_E",
+      "lpZ3TLsa6tbbWbK9ht7kx5jM8KJKUO0sV4oorWcIVIyhUhGpCStKE4xnCSunaUJxnGSuk7SjJXSdrpW4cPiMRhK1PE4TEYjC4mjL",
+      "no4jC16+FxFKdpR5qWIw1fDV6UuWUo81KvTlyylHm5ZSUsfQvg78J_C8unTeGPhl8P8Aw5No9xqd3o82g+DPDmjy6Td61b2VprN1",
+      "pkmm6bavYXOr2mmaba6nPaNDLf22nWEF280VnbpH8663+xD8G_GH7Rkfx48ZeHfCvinT7H4Ua38NtL+Fes+BfDF_4GtdT8U+PNK8",
+      "feKPiJdWF7aXNtqXjTXNS0XS7W41S5sPtSW9osn2qSZ3YlFctbLcBiYU6dfB4apToVqOKpQlQpckK+Hv7GfIqShLk5n7k4Tpu0Oa",
+      "nJ06fs_oMq404uyPE5hjsp4lz3A47NMox+RY7HUc1zB42vlWaTw7x+EWNq46tjKCxLw9Pmr4XFYXF0+av9XxmGeKxksX9YW_hTw3",
+      "aasuvWug6Na62mlw6GmsW+l2MOrLotu7S2+jjUY4BdjS7eVjLBp_m_ZIZSXjhVjkcUfgT8FD4i8R+MD8IfhcfFvjHT7jSPF_ig_D",
+      "_wAJHxF4r0m8hNveaX4l1o6QdT13T7u3Zre6s9Turq2uIGaGWJoyVooredChUUVUoUJqEnOCnRozUJuLg5xU6MlGbg3BziozcG4O",
+      "Ti3F+NQzPM8K6zwuZ5nhXiKEMLiJYXM8ywssRhadaniKeFryw2Y4eVfC08RSpV6eFryrYWnXpUq8MNCtTp1oYy_s0fs7p4KX4ap8",
+      "Cfg2vw5XVY9dHgFfhd4GHgoa3Ehjj1keFToR0JdWRGZF1IWAvFRiqzBWYH0+Pwp4ai0D_hFI9B0ZPC40xdEHhtNLsU0BdGW3+yDS",
+      "V0ZYBpy6b9lxbfYFtxaeQBD5Pl_LRRShhsPTv7PD0KV6caL9lQo0r0YuTjRbp0abdGLnNxpX9lHnny0o88+bTF5znOYJRzDOM4zB",
+      "LG18ySx+b5tj0syxSpLFZiljs1xqWYYpUKCxOYJLH4lUKCxOOxCoUVRwfE_wr+Gfjbwva+CPGXw98D+LfBdk1i1p4Q8UeE9A8QeF",
+      "7VtL2nS2t9A1bT7vSoG00pGdPMdov2Mon2fy9q4reK_g78JvHeiaP4a8b_DL4feMvDnh25s7zQNA8WeC_DfiPRNDutPVUsLnSNK1",
+      "nTLyx02eyRFS0msoIJbZVUQPGFABRSlhsNNTU8PQmqkYQqc9GjP2lOm1KnTnz0pc9Om0nTpz56dNpOEINJooZxnGF+rfVc4zjC_U",
+      "sViMdg_q2b5thvqeOxcPZ4vHYP6tmmH+qY3F0_3eLxuE+q4zFU_3eJxmJp+4+ntfCvhyy1lvEVpoWjW2vPpkGiya1BpVjFq8mjWs",
+      "hltdIfU0gF62l20x863sDP8AZYZcyRxKxJrD8d_C34a_FKxttL+Jnw98D_ETS7G8h1Cx03x14S0DxbYWWoW7K8N9aWmv2GoW9veR",
+      "OiPFdQxpPGyKVcFVwUVc6NGrTnSq0aVSlU_iUqlKlOnU1T9+nOlOnPWMW+eE78sbt8sbY4bH5hg8VQx+DzDMMJjsK4vC47C4_HYX",
+      "HYVwjUhTeFxuGxuHxmF9nGrVjD6ti8NyRq1VDkVWqqmtL4N8LTjQRL4d0KQeFZluPC4fSNPf_hG7hLGbTUuPD++3b+xpo9PuLixj",
+      "l077O6Wc81qG8iRkOPdfCz4bXwgW88AeCbtbXxXP47tluvCmg3C23je6mkuLnxlAJrBxF4ruZ5ZZ7jxEgXV5ppZZHvC8jElFHsqT",
+      "XK6VJqyVnSpSVkopK0qT0ShBJbJQgkkoQUFSx+PoyUqOYZhRknNqVHMMwoyi6k69So4ujj6Li6lTFYqpUaa56mKxVSfPUxWJniLO",
+      "lfDf4f6HLpc2i+CfCOkSaJaavYaK+l+GtF09tJsfEF42o67Z6Y1pYwtYWus6i76hq1vamGHUb5jd3iTXBMhwte+B_wAGfFXhnTPB",
+      "Xij4TfDTxL4M0W7j1DR_CPiDwH4W1nwxpV_FI80d7pug6jpVzpdjdRyyPIk9raxSpI7OjqzMSUUnQoSg6cqNGVOUeWVOVGjKEo+6",
+      "uWUHScJRtCCcZQlFqELr3IcmtPNc2o4iljKObZrQxdCrHEUMXQzXNKGLo14Ou4V6OLo5nSxVGvB4rFOFaliaVaDxWJcKsfrOI+sd",
+      "DrPw98CeI_D1v4S8R+DfCviDwraJaR2vhnW_D2kar4eto9PQR6fHb6JfWdxpkKWEYWOyWO1UWsahIBGoxS6V8PvA2haDc+FdD8G+",
+      "FdG8LXsFzbXnhnS_D2k6f4fu7e9g+zXlvdaLZ2kGm3EF3bf6Pcwy2zxzwEwyq0ZKkooVCipc_saXPyKnzulTcvZpcqp8zp83s1Fu",
+      "Ps+f2fK3H2bi+UzWPx6orDLH45YZYn66sOsdjVh1jXKMvriw6xqoLGc0IS+tqgsXzQjL61zRjKPIL+z78B08DXHwvj+C3wmi+Gl1",
+      "enUbn4dx_DnwcngW41AlGN9P4RXRR4fmuy0cbG4l055iyKS5KjGzb_CH4W2dpYWFn8OfAlpZaVoF54T0uztvB_h2G107wtqLrJqH",
+      "hqxt49NWK08P38qJLeaNbpHp11IqvcW0rAGiiphhcLBpww2Gi4wVKLjhsOrU03JU1bDq1NSlKSpq0FKUpKClKUpdVXPc9rqpGvnu",
+      "e141sXXx9aNbPM7rRq4_FQpUsVj6sa2c1Y1MfiqVChSxOOqRqY3E0qNGliMZiKVGjTpblv4H8IWl9Zana+GfD9tqemaGPDGmajb6",
+      "JpcF_pvhndAx8OWF5Harc2eglrW2Y6Pbyx6fvt4H+z7oYyvnsX7Nf7PEGj+KPD0PwJ+DUXh_xvqC6r400JPhd4GXRvF+pozOmo+K",
+      "NMXQRZeIL9HZnS81aG7uFZmYSAsxJRTqYbDVlarh8PVSjOKVShQqJRqQVOpFKdCdo1KcVCcVaM4LknGcPdJwud53gnJ4LO86wTnP",
+      "CVJvB51nODc6mAxNTG4CrN4TN8K51cDjatXGYGpP2lTBYypUxeCqYPFTnip2L_8AZ2+Aeq23g6z1P4J_CPUbP4dhR8PbW++Gvgu7",
+      "tvAYRo2UeDILnRZYvC6q8UTgaGljtaNCpBVcewoixqEXOBnr15JJ_U_gOBxRRTp0KFFydKjRpOagpulRpUnJU4KnTUnTpU3JU4JQ",
+      "pqTkqcEoQUIpRWOLzPM8wjRhmGZZlmEMPLFTw8MfmWY4+GHnjcRPF42eHhjswxsKE8bi6lTF4ydCFCeMxVSeKxcsViZzxM30UUVq",
+      "cR__2Q=="
+    ].join('').split('_').join(String.fromCharCode(47));
+      const ROWS = 31, PER = 124;
+      const COLS = [80, 202, 80, 137, 80, 130, 91, 135];
+      const URLS = {
+        h2c: 'https:\/\/cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+        pdf: 'https:\/\/cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+        xl:  'https:\/\/cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'
+      };
+      const libs = {};
+      function load(k){
+        if ((k === 'h2c' && window.html2canvas) || (k === 'pdf' && window.jspdf) || (k === 'xl' && window.ExcelJS)) return Promise.resolve();
+        if (libs[k]) return libs[k];
+        return libs[k] = new Promise((res, rej) => {
+          const s = document.createElement('script');
+          s.src = URLS[k]; s.async = true; s.onload = res;
+          s.onerror = () => { delete libs[k]; rej(new Error('Không tải được thư viện (kiểm tra mạng).')); };
+          document.head.appendChild(s);
+        });
+      }
+      const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+      const pxOf = pt => Math.round(pt * 4 / 3 * 100) / 100;
+
+      // Các dòng chữ dùng chung cho bản xem trước, PDF và Excel
+      function texts(i){
+        return {
+          date: i.place + ', Ngày ' + i.d + ' Tháng ' + i.m + ' Năm ' + i.y,
+          a: 'Bên Bàn Giao (A): Mã BC: ' + i.bcCode + ' '.repeat(49) + 'Tên BC: ' + i.bcName,
+          aRole: 'Chức vụ: ' + i.aRole,
+          bRole: 'Chức vụ: ' + i.bRole,
+          note: '*Bên B xác nhận đã nhận đúng số lượng và mã vận đơn chi tiết như trên' + (i.kho ? ' tại ' + i.kho : '') +
+                (i.addr ? '\nđịa chỉ: ' + i.addr + '.' : '') + '\nBiên bản được lập thành 02 bản, mỗi bên giữ 01 bản.',
+          tiep: 'Ngày ' + i.d + '/' + i.m + '/' + i.y + '   ·   Bên giao: ' + (i.sender || '……') + '   ·   Bên nhận: ' + (i.bName || '……')
+        };
+      }
+      // Số dòng ghi chú ước tính → tăng chiều cao dòng ghi chú nếu địa chỉ dài
+      function noteExtraPt(note){
+        const lines = note.split('\n').reduce((s, t) => s + Math.max(1, Math.ceil(t.length / 92)), 0);
+        return Math.max(0, lines - 3) * 18;
+      }
+
+      // Chia trang: mỗi trang 124 mã; trang cuối (khi có nhiều trang) chỉ kẻ đủ số dòng cần (tối thiểu 4)
+      function pages(codes){
+        codes = codes || [];
+        const out = [];
+        for (let i = 0; i < codes.length || !out.length; i += PER) out.push({ codes:codes.slice(i, i + PER), start:i });
+        out.forEach((p, k) => {
+          p.k = k; p.n = out.length; p.first = k === 0; p.last = k === out.length - 1;
+          p.rows = !p.first && p.last ? Math.max(4, Math.ceil(p.codes.length / 4)) : ROWS;
+        });
+        return out;
+      }
+      // Trang của mã thứ i (0-based) và số thứ tự trong trang
+      const pageOf = i => Math.floor(i / PER);
+
+      function html(p, info, clean){
+        const T = texts(info);
+        const ph = (txt, cls) => txt ? E(txt) : (clean ? '' : '<span class="ph">' + cls + '</span>');
+        const tr = (h, inner) => '<tr style="height:' + pxOf(h) + 'px">' + inner + '</tr>';
+        const td = (c, st, txt, cls) => '<td colspan="' + c + '" class="' + (cls || '') + '" style="' + st + '">' + txt + '</td>';
+        let h = '<table><colgroup>' + COLS.map(w => '<col style="width:' + w + 'px">').join('') + '</colgroup>';
+        if (p.first){
+          h += tr(30.9, '<td colspan="8" style="padding:0;position:relative"><img src="' + LOGO + '" alt="" style="position:absolute;left:1px;top:1px;width:138px;height:37px"></td>');
+          h += tr(45.9, td(3, 'text-align:center;font-weight:700;font-size:16px;white-space:pre-line;line-height:1.25', 'CÔNG TY TNHH MTV CPN THUẬN PHONG\nCHI NHÁNH HÀ NỘI') + '<td></td>' +
+                        td(4, 'text-align:center;font-weight:700;font-size:16px;white-space:pre-line;line-height:1.25', 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc Lập – Tự Do – Hạnh Phúc\n* * * *'));
+          h += tr(38.1, '<td colspan="8"></td>');
+          h += tr(21.9, '<td colspan="5"></td>' + td(3, 'text-align:right;font-style:italic;font-size:17.3px', E(T.date)));
+          h += tr(24.6, td(8, 'text-align:center;font-weight:700;font-size:26.7px', 'BIÊN BẢN BÀN GIAO - ĐỒNG KIỂM'));
+          h += tr(19.2, td(8, 'font-weight:700;font-size:20px;white-space:pre', E(T.a)));
+          h += tr(30, td(1, 'font-size:19px', '&nbsp;&nbsp;Ông/Bà:', 'ov') + td(1, 'text-align:center;font-size:14.7px', ph(info.sender, '(nhập tên người bàn giao)'), 'ov') +
+                      '<td colspan="4"></td>' + td(2, 'font-size:20px', E(T.aRole)));
+          h += tr(19.2, td(8, 'font-weight:700;font-size:20px', 'Bên Nhận Bàn Giao (B): '));
+          h += tr(24, td(1, 'font-size:19px', '&nbsp;&nbsp;Ông/Bà:', 'ov') + td(1, 'text-align:center;font-size:14.7px', ph(info.bName, '(tên bên nhận)'), 'ov') +
+                      '<td colspan="4"></td>' + td(2, 'font-size:20px', info.bRole ? E(T.bRole) : (clean ? '' : '<span class="ph">Chức vụ:</span>')));
+          h += tr(19.5, td(8, 'font-weight:700;font-style:italic;font-size:17.3px', 'Hai bên cùng xác nhận việc bàn giao chi tiết như sau:'));
+        } else {
+          // Đầu trang gọn cho các trang tiếp theo
+          h += tr(24.6, td(6, 'text-align:left;font-weight:700;font-size:22px', 'BIÊN BẢN BÀN GIAO - ĐỒNG KIỂM (tiếp theo)') +
+                        td(2, 'text-align:right;font-weight:700;font-size:17.3px', 'Trang ' + (p.k + 1) + '/' + p.n));
+          h += tr(21.9, td(8, 'font-style:italic;font-size:16px;white-space:pre', E(T.tiep)));
+          h += tr(6.8, '<td colspan="8"></td>');
+        }
+        let hd = '';
+        for (let k = 0; k < 4; k++) hd += td(1, 'text-align:center;font-weight:700;font-style:italic;font-size:18.7px', 'Stt', 'b') + td(1, 'text-align:center;font-weight:700;font-size:18.7px', 'Mã vận đơn', 'b');
+        h += tr(20.1, hd);
+        for (let r = 0; r < p.rows; r++){
+          let row = '';
+          for (let c = 0; c < 4; c++){
+            const idx = c * p.rows + r, code = p.codes[idx] || '';
+            const fs = code.length > 16 ? 15.5 : 18.7;
+            row += td(1, 'text-align:center;font-size:18.7px', p.start + idx + 1, 'b') + td(1, 'text-align:left;padding-left:6px;font-size:' + fs + 'px', E(code), 'b');
+          }
+          h += tr(18, row);
+        }
+        if (p.last){
+          h += tr(18 + 33 + noteExtraPt(T.note), td(8, 'font-style:italic;font-size:18.7px;white-space:pre-line;line-height:1.3;vertical-align:middle', E(T.note)));
+          h += tr(18, '<td colspan="8"></td>');
+          h += tr(18, '<td></td>' + td(1, 'text-align:center;font-weight:700;font-size:16px', 'NGƯỜI BÀN GIAO', 'ov') + '<td colspan="3"></td>' + td(1, 'text-align:center;font-weight:700;font-size:16px', 'NGƯỜI NHẬN BÀN GIAO', 'ov') + '<td colspan="2"></td>');
+          h += tr(20.1, '<td></td>' + td(1, 'text-align:center;font-style:italic;font-size:16px', 'KÍ VÀ GHI RÕ HỌ TÊN') + '<td colspan="3"></td>' + td(1, 'text-align:center;font-style:italic;font-size:16px', 'KÍ VÀ GHI RÕ HỌ TÊN') + '<td colspan="2"></td>');
+          h += tr(18, '<td colspan="8"></td>');
+        } else {
+          h += tr(24, td(8, 'text-align:right;font-style:italic;font-size:16px;vertical-align:bottom', 'Trang ' + (p.k + 1) + '/' + p.n + ' — còn tiếp trang sau'));
+        }
+        return h + '</table>';
+      }
+
+      // Tất cả các trang để in (mỗi trang 1 tờ A4)
+      function printHTML(pg, info){
+        return pg.map(p => '<div class="bb-pp"><div class="bb-sheet clean">' + html(p, info, true) + '</div></div>').join('');
+      }
+
+      // PDF: dựng từng trang thành ảnh rồi ghép vào khổ A4
+      async function pdf(pg, info, onProgress){
+        await Promise.all([load('h2c'), load('pdf')]);
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit:'mm', format:'a4', orientation:'portrait' });
+        const host = document.createElement('div');
+        host.style.cssText = 'position:fixed;left:-12000px;top:0;width:935px;background:#fff;pointer-events:none';
+        host.innerHTML = '<div class="bb-sheet clean"></div>';
+        document.body.appendChild(host);
+        const el = host.firstChild;
+        try{
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          for (let i = 0; i < pg.length; i++){
+            if (onProgress) onProgress(i + 1, pg.length);
+            el.innerHTML = html(pg[i], info, true);
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            const canvas = await html2canvas(el, { scale:2, backgroundColor:'#ffffff', useCORS:true, logging:false });
+            const w = 210 - 2 * 7, h = w * canvas.height / canvas.width;
+            const y = pg[i].first ? Math.max(5, (297 - h) / 2) : 7;
+            if (i > 0) doc.addPage('a4', 'portrait');
+            doc.addImage(canvas.toDataURL('image/jpeg', 0.93), 'JPEG', 7, y, w, h, undefined, 'FAST');
+            canvas.width = canvas.height = 0;
+          }
+        } finally { host.remove(); }
+        return doc.output('blob');
+      }
+
+      // Excel: 1 trang tính, mỗi trang biên bản ngắt trang riêng (in 1 lần ra đủ các trang)
+      function workbook(XL, info, pg, logoB64){
+        const T = texts(info);
+        const wb = new XL.Workbook();
+        wb.creator = 'Tiện ích công việc';
+        const logoId = wb.addImage({ base64:logoB64, extension:'jpeg' });
+        const FN = 'Times New Roman';
+        const thin = { style:'thin', color:{ argb:'FF000000' } };
+        const box = { top:thin, left:thin, bottom:thin, right:thin };
+        const widths = [10.7, 28.1, 10.7, 18.9, 10.7, 17.9, 12.3, 18.6];
+        const ws = wb.addWorksheet('Biên bản', {
+          views:[{ showGridLines:false }],
+          pageSetup:{ paperSize:9, orientation:'portrait', scale:70, fitToPage:false, horizontalCentered:true, verticalCentered:true,
+                      margins:{ left:0, right:0, top:0, bottom:0, header:0, footer:0 } }
+        });
+        widths.forEach((w, i) => { ws.getColumn(i + 1).width = w; });
+        const put = (addr, v, o) => {
+          const c = ws.getCell(addr);
+          c.value = v;
+          c.font = { name:FN, size:o.sz, bold:!!o.b, italic:!!o.i };
+          c.alignment = { horizontal:o.h, vertical:'middle', wrapText:!!o.w, shrinkToFit:!!o.s, indent:o.ind || 0 };
+          if (o.box) c.border = box;
+          return c;
+        };
+        let R = 0;
+        pg.forEach(p => {
+          const o = R, row = n => o + n, H = {};
+          let n;
+          if (p.first){
+            Object.assign(H, { 1:15, 2:15, 3:0.9, 4:45.9, 5:38.1, 6:21.9, 7:24.6, 8:19.2, 9:30, 10:19.2, 11:24, 12:19.5, 13:20.1 });
+            ws.addImage(logoId, { tl:{ col:0.02, row:o + 0.02 }, ext:{ width:138, height:37 } });
+            ws.mergeCells('A' + row(4) + ':C' + row(4)); put('A' + row(4), 'CÔNG TY TNHH MTV CPN THUẬN PHONG\nCHI NHÁNH HÀ NỘI', { sz:12, b:1, h:'center', w:1 });
+            ws.mergeCells('E' + row(4) + ':H' + row(4)); put('E' + row(4), 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc Lập – Tự Do – Hạnh Phúc\n* * * *', { sz:12, b:1, h:'center', w:1 });
+            ws.mergeCells('F' + row(6) + ':H' + row(6)); put('F' + row(6), T.date, { sz:13, i:1, h:'right' });
+            ws.mergeCells('A' + row(7) + ':H' + row(7)); put('A' + row(7), 'BIÊN BẢN BÀN GIAO - ĐỒNG KIỂM', { sz:20, b:1, h:'center' });
+            put('A' + row(8), T.a, { sz:15, b:1, h:'left' });
+            put('A' + row(9), '   Ông/Bà:', { sz:15 });
+            put('B' + row(9), info.sender, { sz:11, h:'center' });
+            put('G' + row(9), T.aRole, { sz:15 });
+            put('A' + row(10), 'Bên Nhận Bàn Giao (B): ', { sz:15, b:1, h:'left' });
+            put('A' + row(11), '   Ông/Bà: ', { sz:15 });
+            put('B' + row(11), info.bName, { sz:11, h:'center' });
+            put('G' + row(11), info.bRole ? T.bRole : 'Chức vụ:', { sz:15 });
+            put('A' + row(12), 'Hai bên cùng xác nhận việc bàn giao chi tiết như sau:', { sz:13, b:1, i:1, h:'left' });
+            n = 13;
+          } else {
+            Object.assign(H, { 1:24.6, 2:21.9, 3:6.8, 4:20.1 });
+            ws.mergeCells('A' + row(1) + ':F' + row(1)); put('A' + row(1), 'BIÊN BẢN BÀN GIAO - ĐỒNG KIỂM (tiếp theo)', { sz:16, b:1, h:'left' });
+            ws.mergeCells('G' + row(1) + ':H' + row(1)); put('G' + row(1), 'Trang ' + (p.k + 1) + '/' + p.n, { sz:13, b:1, h:'right' });
+            ws.mergeCells('A' + row(2) + ':H' + row(2)); put('A' + row(2), T.tiep, { sz:12, i:1, h:'left' });
+            n = 4;
+          }
+          ['A', 'C', 'E', 'G'].forEach((col, k) => {
+            const codeCol = String.fromCharCode(col.charCodeAt(0) + 1);
+            put(col + row(n), 'Stt', { sz:14, b:1, i:1, h:'center', box:1 });
+            put(codeCol + row(n), 'Mã vận đơn', { sz:14, b:1, h:'center', box:1 });
+            for (let r = 0; r < p.rows; r++){
+              const idx = k * p.rows + r;
+              put(col + row(n + 1 + r), p.start + idx + 1, { sz:14, h:'center', box:1 });
+              put(codeCol + row(n + 1 + r), p.codes[idx] || null, { sz:14, h:'left', ind:1, s:1, box:1 });
+            }
+          });
+          for (let r = 0; r < p.rows; r++) H[n + 1 + r] = 18;
+          let m = n + p.rows;
+          if (p.last){
+            Object.assign(H, { [m + 1]:18, [m + 2]:33 + noteExtraPt(T.note), [m + 3]:18, [m + 4]:18, [m + 5]:20.1, [m + 6]:18 });
+            ws.mergeCells('A' + row(m + 1) + ':H' + row(m + 2)); put('A' + row(m + 1), T.note, { sz:14, i:1, h:'left', w:1 });
+            put('B' + row(m + 4), 'NGƯỜI BÀN GIAO', { sz:12, b:1, h:'center' });
+            put('F' + row(m + 4), 'NGƯỜI NHẬN BÀN GIAO', { sz:12, b:1, h:'center' });
+            put('B' + row(m + 5), 'KÍ VÀ GHI RÕ HỌ TÊN', { sz:12, i:1, h:'center' });
+            put('F' + row(m + 5), 'KÍ VÀ GHI RÕ HỌ TÊN', { sz:12, i:1, h:'center' });
+            m += 6;
+          } else {
+            H[m + 1] = 24;
+            ws.mergeCells('A' + row(m + 1) + ':H' + row(m + 1)); put('A' + row(m + 1), 'Trang ' + (p.k + 1) + '/' + p.n + ' — còn tiếp trang sau', { sz:12, i:1, h:'right' });
+            m += 1;
+          }
+          Object.keys(H).forEach(k => { ws.getRow(o + Number(k)).height = H[k]; });
+          R = o + m;
+          if (!p.last) ws.getRow(R).addPageBreak();
+        });
+        // A$1:H$R → ExcelJS ghi '…'!$A$1:$H$R (tham chiếu tuyệt đối chuẩn của Excel)
+        ws.pageSetup.printArea = 'A$1:H$' + R;
+        return wb;
+      }
+
+      return { LOGO, ROWS, PER, pages, pageOf, html, printHTML, pdf, workbook, texts, load };
+    })();
+  </script>
+
+  <script>
     /* Báo lỗi ngay trên màn hình (nếu có) để dễ chụp gửi lại — không làm hỏng giao diện khi mọi thứ bình thường */
     (function(){
       function show(msg){
@@ -2211,7 +2868,7 @@
     /* ============================================================
        TIỆN ÍCH CHUNG
        ============================================================ */
-    const APP_VERSION = "27.11c";
+    const APP_VERSION = "28.11";
     const HAS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
 
     // Thoát ký tự HTML để mã/tên không phá vỡ giao diện
@@ -2265,7 +2922,7 @@
       'tab-code':    { title:'Tạo QR & Barcode Hàng Loạt', desc:'Nhập danh sách mã vận đơn để tạo QR Code và Barcode cho từng mã, sẵn sàng sao chép, trình chiếu hoặc in.', search:'Tìm mã trong danh sách đã tạo...' },
       'tab-baocao':  { title:'Báo Cáo Thống Kê', desc:'Tải file Excel để lập báo cáo tỷ lệ thanh toán QR và tỷ lệ ký nhận của shipper.', search:'Tìm theo mã hoặc tên shipper...' },
       'tab-bienban': { title:'Tạo Biên Bản Bàn Giao', desc:'Nhập mã vận đơn bằng cách dán, quét hoặc tải file Excel, rồi xuất biên bản bàn giao ra PDF / Excel.' },
-      'tab-buuta':   { title:'Quản Lí Bưu Tá', desc:'Điều phối yêu cầu của bưu tá: duyệt, xử lý, tổng hợp theo thứ tự Hàng lấy 8541 → Hàng lấy → Hàng phát. Lịch làm việc sắp ra mắt.', search:'Tìm mã đơn, tên bưu tá, người nhận, điểm đến...' }
+      'tab-buuta':   { title:'Quản Lí Bưu Tá', desc:'Điều phối yêu cầu của bưu tá (Hàng lấy 8541 → Hàng lấy → Hàng phát), xếp lịch làm việc, duyệt xin nghỉ / đổi ca, biên bản bưu tá gửi về, bật / tắt chức năng cho bưu tá.', search:'Tìm mã đơn, tên bưu tá, người nhận, điểm đến...' }
     };
     let curTab = 'tab-sot';
     let curSub = 'qr';
@@ -3209,7 +3866,7 @@
     function sfx(k){ if (!soundOn) return; try{ (SFX[k] || SFX.ok)(); }catch(e){} }
     const SFX_LIST = [
       ['ok','fa-circle-check','Thêm mã thành công'], ['dup','fa-clone','Mã bị trùng'], ['bad','fa-triangle-exclamation','Mã không hợp lệ'],
-      ['full','fa-flag-checkered','Đủ 124 mã / biên bản'], ['done','fa-file-circle-check','Xuất file / xử lý xong'], ['warn','fa-circle-exclamation','Cần xem lại thông tin'],
+      ['full','fa-flag-checkered','Đủ 124 mã / trang'], ['done','fa-file-circle-check','Xuất file / xử lý xong'], ['warn','fa-circle-exclamation','Cần xem lại thông tin'],
       ['err','fa-circle-xmark','Có lỗi'], ['ping','fa-bell','Yêu cầu điều phối mới']
     ];
     function renderSoundGrid(){
@@ -3486,193 +4143,7 @@
     const BB_MAX = 124;          // 4 cột x 31 dòng
     const BB_ROWS = 31;
     // Logo J&T (base64). Dau gach cheo duoc doi thanh gach duoi de ma nguon khong chua hai gach cheo lien nhau (tranh bi hieu nham la chu thich)
-    const BB_LOGO = 'data:image' + String.fromCharCode(47) + 'jpeg;base64,' + [
-      "_9j_4AAQSkZJRgABAQEAYABgAAD_2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB",
-      "AQEBAQEBAQEBAQEBAQH_2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB",
-      "AQEBAQEBAQH_wAARCAA2AMcDASIAAhEBAxEB_8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL_8QAtRAAAgEDAwIEAwUF",
-      "BAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVW",
-      "V1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi",
-      "4+Tl5ufo6erx8vP09fb3+Pn6_8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL_8QAtREAAgECBAQDBAcFBAQAAQJ3AAEC",
-      "AxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVm",
-      "Z2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq",
-      "8vP09fb3+Pn6_9oADAMBAAIRAxEAPwD+_iiiigAooooAK+E_+Cjf7Xt7+xB+yz4y+O+j6JoniXxPpereFfD_AIT8PeIbi9t9I1fW",
-      "PEGt2trNBevp00F95dvo0erX0YtponM9rEHbyi4b7sr+Wf8A4OaPjH_ZXgD9nP4E2V6VuPF3iXxP8R9ds1YMDpXhSzsdD0Yzrncg",
-      "utU129ktSBh30y5yRswfi_EPPq3DXBfEGcYar7HGYfAulgaqUG6eNxdWjhMLOMakZQlKnUrSqRjKE03T1jJXR_S_0OvCfAeN30mv",
-      "B3w3zrL1mnDmdcW0cbxXgJTr06eK4V4ewWP4g4gw1erhqtCvSoYvA5bTwNWpRr0KsYY5qnWpVJU5x4f9mf8A4OAf2o_2if2gvg_8",
-      "DtP_AGf_AIKWMvxL8eeH_C9zqEF_4+mnsNLvrxTrN_BG2tSRtc2ekw3txbCZDB9oSLzwYt4r76_4Kz_8FZ_HP_BPzx58J_Afw3+H",
-      "Xgrx_qvjfwxrfijxAfGVzrttDpdpaanb6bpUdi2iajZs01w6ajJcrcxyoUS3MTofMB_A7_g3u+DE_wASf29bfx5cWzvofwO+G_ij",
-      "xpc3LRRvaf2_r32bwX4csZHcM8d3Idc1TWbFo1U40C6LSALsf9Of+DkL9lDWPFXgb4a_tZ+GruweH4XwXHgP4haZealZWF0dA8R6",
-      "tZv4a1jR7W6kik1a5tdcuZ7HUrGyea_S1vbW+is5bO01K5tPxTJeJfETHeEPEPFUc5xeKziGaxngsRKhhFVw2TZbUw9PNKuGpxwd",
-      "OjUbnVqSm506z9lRrcivBpf6g+KXgj9DThf9pD4OeAFTw24cyDw3r8C1MLxVklDMuJXgM88SeN8DnOP4EwOb4urxLjMxw6pUMDgc",
-      "PhaWGxuApSxuZ5fHFKUcTCb+c_CH_Bxn+2P8QdbtvDXgH9kj4ZeNvEN3uNtoXhOD4oa_q0yopZmi0_S9VurlkUAlnEYRQOWFe5_B",
-      "j_gtn+3_APGX9ovwN+zJF+x_8M_B3xE8Za5babd2Hiyx+K2k3nhrRlZ5tZ8S6xpt5qdvewaZo2nW93ezSukMUzW4t1uEeQMPGf8A",
-      "g2n+K3wW0Dxf8ePhTr66Zpvxu8dnwzrngnVb_wApbzxD4T8OWWqDXvDGjySgPHdaVdXUeu3tnbyM+qWcv2mSMroSsP6t7n4PeALv",
-      "4taf8cLzSLOb4jaV4Dvvhvo+vyw24utM8L6xrdp4g1extJfLEofU9Q07TPOkkkkaGCx8izFsl7qQvPd4CwnHPFvD+S8RT8S8bL6x",
-      "mK_tLLKGAylwoYPDYtwxODlifqTr0swqUadOSToqlCGKhKPP7tQ_Jvpa8QfRU+j14x+J3gxQ+gzwlRp5NwfJ8E8bZlxd4iRxOacR",
-      "Z3w7h8VkHEtPJZ8TLJ8bwhhc0xuNo1IU8xq4+vX4dxFKvOhKtXwFP8d_+CqH_BYG6_YG8X_Dz4U_DPwh4O+J_wAUta0qfxN46tPE",
-      "19q9tpPhPQJU+z6LH5Gi31veJq2u3gurm3hurlkttLtFZluJLxJofye_4iaf2lD0_Z1+Bx_7inj_AP8Al9X63_G__ggn+zN+0R8W",
-      "vHvxq+Jvxn_aE1nxz8RPEd34j127h17wJBaQvPmGz0rTLUeBHFno2jaclnpGkWm+RrbTdPtIHmmdZJZPyH_4Km_8Ehf2Sv2EP2YL",
-      "v4ueB_Hvxi1v4h6t428KeEfCWl+K9Z8J3eiTy6jcyXmtXF9baZ4S0q+kS20HT79LcxX0IjvrizeQSxq0TebxxPxtwVfP+IcLmmBy",
-      "ThvAxr4mhhKWY5VVnQy_DKMKbcKmVVatTF4hKFSdNVrPEYhUabjGF39v9FKn+y64kyjwh8HeJPD_AIn8UvG7i3E5RkWa8QZnwbx9",
-      "l+EzHjDiCpUxWLw1HEYDxAy3LsDw5kVSWJwGExk8tg1lOT1MyxSq1cWoRs_8RNH7Sn_RuvwO_wDBp4__APl9Xqfwm_4ODP2tPi34",
-      "ls9C074Dfs9eF9KnN0t9438VT_GqTwfor21s1ysOp3fhC18Wav8AarvCQWlrZaNezvLNG8qQ2omuYfwL_YQ_Zmi_a+_ay+EHwE1G",
-      "61XT_DnjDWbuTxbqeiPax6tpnhjR9LvtX1e9sHvba8tEuFgshbxyT2lykbXIfyX2nH9i3gf_AIIUfCL4ZaQ_h_4bfte_tyfD3QJL",
-      "uW_k0PwP8a4PCejvfTqiz3j6ZoHhzT7JrqZY41luDAZZFjRXchFA+a4EzTxl4yozzTC8QYnEZThcW8LiIfWMjwFevXhSp1pUqcsT",
-      "lUrUuSpBVatKftISkoxjzO6_dvpacC_sz_o1ZjQ8Ps78HOHsm8Q89yCln+VYj+xfFbizK8ryjFY3G5bTzHF0si8QKbeYPE4KvVwG",
-      "W46i8FiqNGpWxVVUOSE+P+Ff_BRT9uP43eNdO+Hnwq0v9hPxh4u1KG8uodNt3_bN023gsdOhM99e3+s618GNO0LTLaCMBEm1PU7K",
-      "K5uZILK2klu7iCCT91PB6+LF8NaL_wAJ3PoE_i86fbnxC_hW21Kz8Of2q0Stdpo1vq95f6munxylktmvbl7iSNVlkWJnMSeP_s2_",
-      "s4eGP2Z_AEHgXQPGfxR+Ity93NqOs+OPjD49174ieN9d1CdiWlutX1y5mi0+yhTEVro2h2ml6RAfOuvsT6jeX97d_Q3Sv6Y4dy_N",
-      "cHhFVznMcVjMdXhB1MPWxFPEYfBW972VKdPD0o1aqelTERfJNWjSpwUXOp_hv4zcY8AcTcQSwXhpwNw1wrwrlOIr08FmuWZLjspz",
-      "niXV0lmGYUMdn2b1cBgatNRqYLJ6tKOMwknOrjsdiqteOHwRRRRX0J+NhRRRQAUUUUAFFFFABRRRQAUUUUAFGR6013VFLMcAAk_Q",
-      "d_pX8bv_AAUI_wCCwf7bFh+1J4_8I_si6x4j8KfB34f3k3gqyvrf4U6P4mTxf4g0O8urbxF4mg1LxL4U1iaTTLnUlmstHexmj0+7",
-      "06xt9Qt1lW8FzN8lxjxnlPBOXUMxzaGNrxxOKWEw+Gy_DfWsVVqezlVqSVNzpwjSo00pVJznFe_CMeacuVf0J9HD6NHiJ9KHjHM+",
-      "DfD7E8MZXWyTJKmfZxnvGWcf2Fw9l2FeKpYLBYetjY0MVWqY_M8XUqUMDhMNha9Saw2Kr1vYYajKs_7InJUZHOCM_TPOOnOOlf59",
-      "3_Bdj42t8Y_+CiXxM023uhc6B8FtC8K_BzRTFdPNALjQrWXX_FRMIZora6g8aeKPEGm3PljfJHplt55DRhI9c_8ABYL_AIK7kY_4",
-      "WZ4rH_dB_AR_Mf8ACvRn6Hivy98fWHxq+JfjDxb8QvHHhnxtrvi_xrrmr+J_E2sSeEdUtpNS1rWbqa_1G8a3s9NhtYDPczSSeVbQ",
-      "wwxghYo0UBR_M_iv4qZdxrw_hckyPL89w98zo4zHyx+B9hCpQwtGs8PTp+xqYlzf1qt7SakoJKnBpyei_wBxf2ff0BOMfoweMWf+",
-      "KXitxl4TZw6fAmZcO8I0uEeMIZrXwma55mOXf2vjMZHM8Nk8cPTeRZZ9Sw9TDzr1JTxeJhKNOFpS_q1_4N7_AAv4d+BX7GP7S37W",
-      "XjdF0_SPEniS+ubvVYYmubw+Afgl4b1K8uI4InMam6fXte8UwxWkEmbyaCyVpDJtWD8Av2qf2tP2jv8AgqX+1B4f0si5Nv4v8aWH",
-      "g34GfBqz1N_+EZ8Kx67fw6To8HmSpbQXWuX7TxXHiTxTe2qXFzNLMIY7DSbez0y0_tM_Yq_ZQ0ew_wCCYPww_Zv8Tw3mjL8RvgFN",
-      "F4wYWaW+q6bq3xX0K51nUbmWymSEJq2kS69FvtbxAyXtgILsHbID_GJ8f_8Agnr+3P8AsD_F+w8RL8PfGt5beB_FNp4l+G3xw+Gm",
-      "jah4m8MXM+hanHf+H9eW_wBLtb1vDWsRS29vdS6D4ltNP1C3uYX8uG+sVivbjs4_yXiDKOA_DnJsNhMzq8LYfL6GK4phlVOpPESx",
-      "2Lr4bH1Y4qNOE5QgsPjMX9VlXpSwixsU6_LOnTUflPoh+Jvg74lfS1+mb4nZzxFwRgvHvNuL83yPwDxPH+NwVDKKXDOS5dnvB+Ar",
-      "8PVMdjMNRrYqpmvDHD0M8pZRjYZ_LhXE1aWSxlhMfjnW+o_21P8Agj5+0T_wT5+Gfwz_AGlfh18RdW8b33hNLbU_in4j8A2d74ev",
-      "_g74pWaF9L17QdQtNQbV7zwmkk50248QPHp91Y3cUd1eWsFhqapY5P7QX_BbT45_tGfsceGPgF4ks9U8MfGXSvGvhfVPEHxr8Ha3",
-      "P4dfxR4a8KWtzc2twbLR30650Txbfa6umy6s+nSPod7ZwXLQWdhJKtvXo+vf8Fxv+CmHjX4eaj8MJfhd8MLnUdV0a68Oax4ptvgT",
-      "4s1nxTqdhqFgdMu1v_D+teI9a8CXF1fRSTLeQTeCG0u4E7wDSY4zsP5ReLv2Mv2t_Cvw9tPjF4y_Z0+Knhj4d63rh0q08Q6j4J1D",
-      "SLaXUrqKW7hRNC+zQarYaXOqyLY6jJpNtok8qCysrt51ENfE59mmEwE8wXhTPivC5DmuTqhxHl1fK8y+q4R044eEsRTxNR4mdOtO",
-      "MU62KUsPVw9SdeNDETwuJVKh_UvhP4fcRcX0uDq37QbD_R+z_wAV+AfEZ5p4J8b5T4gcEzzviRY6pmuMhkOPybBQyPC4rLMJUrNZ",
-      "fkNTD5xg81wOFy6rmeUYbOsmea51_YT_AMEAvEv7T_xI_Zy8efE_9oL4o+P_AIieGtd8aw6J8JB481m7165tNH8N2c1t4gvNP1DV",
-      "I5NUksLrWbn7BErX93ZK2kulstvJFOrfnP8A8HM3xrh1D4lfs8_s_afepK3hnwtrfxS8R2UcpYw3Pim_bw34a85EYosgtPD2vzlJ",
-      "V81YpbeRMRzKW_RT_gh1+29p_wAVPgl4Y_ZR8deB5fhd8Tvgj4TsdF8Lxf2BdeHdC+JXgzSYZk_t7TYZ7a3tv+EvsQBdeNbeMtca",
-      "vdXM3ieFCtzqaWP8wn_BUDxZ8R_2hv27P2jviJD4Q8Z32iQeOrvwP4QaPQtXvLQeE_h5bQeCtGm06aGzMAs9UXRp9fKwu0Ru9Xu5",
-      "A7NIzH9J41z6hh_BLh3LctzHGZxWzt4HL8VisR9bqYxywfNmecUsTDEOviqLoYn6vgo0605WoxoOEpUqsGfxL9GDwpzTOf2pXjLx",
-      "pxrwfwx4cZZ4Ww4p4yyPIconw7geGfYcQ+z4G8N8bkFfK3lmR5jHM8klmnEuIxuWUKalmlfNI4nD4XG4TEUj9Of+Dan4Hf8ACTfH",
-      "j45fH3UbJnsPhb4G0XwN4euZbYmJvE_xGvr661CeyuiwX7RpXhzwrc219AgLpD4lspHKLKiyf0V_tn_8FCNE_ZE+IHwT+FWn_Bb4",
-      "lfHn4j_HQeLH8K+DfhdJob65FH4Vj02SR5bPVru2luRqC3t49sbVXWOHSNQlmddkav8AOP8AwQj+AE3wR_YC8G6nrGmvpnin4w+K",
-      "PEvxS1+O4t5re8EGoNaeH_DkFwl1FFdQfZ_Dfh7THNq6rHFc3F3IiEzu7_mx_wAFFvGPw28Tf8FaNCl+NXxT_aE+Avw8+BPwBjsv",
-      "C3xV_Z58M67rHjiH4heI7g3B8PaTqGjeBvHq6RbXei+Jtan1a+uNIUNa2T6ebu1n1C1E31WSTxfAPhLwvDB1KODzbOcdllWriMQs",
-      "NThh5Z7jamOxdSq8wpywdOWHyfDQpQqYyCoUpzpurFaRf4B4r_6ufS2_aFeO+L4lwmYcScBeHPCfHWCy3KMkqZ7i8Vm9Lwp4cwPC",
-      "fDmDy+jwjiqfEmPpZr4i51jMxxeC4Yr_ANqY7A4fGrBzShUr0v1d8d_8FR9Y+E37POsftGfGD9jL9oX4X+GNB+Jfhf4ean4f8Wt4",
-      "VsfE0Fr4pj2WvjT7O2orZ_8ACMW+qva6DJcy3cLvrF9aWqLmQGvVNO_4KN_Dbxb+0nrf7PXww8G+J_iVp_gH4a23xR+MPxj0C90W",
-      "H4afCzRr3TNQ1iy0fWb+e7e91DxPdadaWk8ek2duiFtQ8pLt5dK1xNN_M_4__E+z+LP7KHwV_wCCeX7Muv8Axb_ah8e_tj2uozTf",
-      "Fr9p3RtTvfEngL4PXHj3Wdd1n4ofEaW88O+Dk0zUPDcWg3o+G1lNo2lahFpXh_S9a0+y1bVU0uPWfmr9nzxRcfstf8Exv+Cl37NV",
-      "z4J1Cy+P_wAHfF_jX4c+IPE2neH9Xt9U+LOjfFW5bwJ4R8YWuqCOS41GbR9Ij8QaZDp1jeXceg6Xp+jT70l1iSW49WvxlneFzSjh",
-      "45lTxGU0cjlmWPzKWX4GrzZvlWUZhnmL4cwmLwEIZdXxGZ5fWyrEVMVhqM6eBpUKlHCqWMxnssP8Dlf0bvDPPuBMdnD4JxWTeImZ",
-      "+KNLgrhTgmnxnxJgIUfDnj3xF4R8KuHfGjiHh_izGYjjXJ8n4G4xyzjzJ8Jkeb4+ljOKcfnGEzPP5YbhjhWWOzX9C_Af_Bcn4feI",
-      "9K+HfxD8afsp_tI_DP4AfFLxrZ+APCXx81zS_DereCj4j1K6urWxh1iDRdXnvLKBpbK5W4k09tYkia3uhDDcpbSSD2b43_8ABVbT",
-      "fhh8fvin+z98PP2YPjf+0Nr_AMEfCPhbxr8Vda+Ff_CNXGn+FtF8V6Dpvia0f7JqWowXt7LBourWN3MqrAu55olYi2uJI_kT9kP_",
-      "AIJK+LvEfwH_AGVLX9qH9pjxx40+Dnw_0fwb8ZPDn7LmieEtC8EeDvDnjjWNOfxTHp_jPxPZX+pa342j8M6h4gv7Z57iLSp53Nyk",
-      "UlnbSvE35f8AibwJ+0x45+Cf_BUb9v34V_Fz4q+Aptf_AGjLvwd_wrDw7oB0i4+KXwVXxpo_hW20251OO3tvFWkL4W8DeMNGazu_",
-      "Dt3GZ9K0XUrV83c8V3bediuJvETLspwFTHxrRxWPw1XNeWnl+QSzalgcn4ar5tnslh4VquV08JLMMRlVHAU8V7TN5YWGOhKksTOj",
-      "Th9pkPgd9DrjbxF4rwHB9fLamR8J5ng+AoTzHjHxew3AWacZeInjdlvh_wCFFKtnmLy_Acc4jP6fB+Q+IOY8YV8hoYfw8w+eYrhT",
-      "F4fMHklHMcZif388ef8ABXn4HeH_ANmr4BftKeAfAPxH+LGmftH_ABAg+F3w6+Hnhy00qw+INx46a61DS7zw5c6ZfX8llLqdhrmn",
-      "vozRadfX1vf3dxaPpt1dQXMUrbMX_BUDT_Bvwi+L_wAbf2kf2XP2g_2YvA_wptfCn2OT4laVoEmq_EjW_F17qun6d4X8B6fYasov",
-      "tZiudOh+2Nez2enWcOoW1xe3trbiSZPw9_bKuPgXo_i__glZ8F7Wb4pfs0_s9_Dr4JS_tDeKNd+AvhXxTrvijwV4v+Ihefw1N4cv",
-      "F8M+PL+PxnB4z8J67f3eqavpur6nDDr02p6kY7i8tr5fuPxT8U_+Cd19+xLa_C39oL46ftjfH_4JfH_x94vt7H4o_F_wb8R9f+Jn",
-      "hXxJ8OofDlw1zAuj_DTR9X8O6XoWpXekP4amPgvUrDU9XvNQW6i1GwGqCHqocZZ_XxmdUqufZFgp5Pk2FjTWI_s3C5ZiM4lw_l1f",
-      "EYrE08XTqZ5Ty6ecZxhadGtQmsJSdF0cR7sqnL83nH0cfB_KuG_C7HYHwo8WOI8N4k+IufVsXLJ48bZ7x1lPhxh_F3i_KsqyHIcd",
-      "kWNw_hPjuN6Hht4d8QYvH5dmuErZ3mUsfSzXJ+SrTwKxX6D_AAU_4KDeIfiDZfEjxX8Yf2Sfjv8Asu_C34efDfUvipN8Ufi7DoUf",
-      "h3UfC+lol3PD9l0+7_tKDWn0gz6sun2kGqRQ21pOlzdwyyWSXnKfs2f8FK_FP7UHj3wRZeB_2Kv2jtG+B3xCm1U+Gf2ifFVp4f07",
-      "wXLpem2Oo3UGu32mRXtxc2mlarNp4stOeHULy7muL21H2PJmWL8t_wBiX9oe68C_Ab9sXQv2ofEXxw+Ov_BN7Sdc0H4M_A3xt8Tv",
-      "hh4tuPib4v8ACvjSfUfDusaOmjx20XibUvCmheGDbXd_d_Z4bjTbexmuLLT9K1C4t_DFtt_8EtPFHiPwz+294g+Dv7GfxH+Nvxe_",
-      "4JxWfw61HxHdyfGPwh4r0LSPhb431K4vZbPwj4J1Dxto+ha3JDFex2zwfZ9K0xNTj1DVZL3T7y40+XxDqm2X8ZZpisRwZS_tavOn",
-      "nFetSzDCrA5HPPZYmWY1qGHrvCUqEcNV4Tnh8vxsY51lXs8QoVaGNqv2Dpqfn8X_AEcOA8jyj6SuPh4fZdhcd4e5RluZcH51U4q8",
-      "UqXhTh8ko8IZTmOdZbQ4izDMqmd4L6QVDNOMeFK1fwv8RFismeNwWfcJ5c5ZtRxNTDf0+IWKgsACfQEfoST+tOpBnHzAA+1LX7Qf",
-      "5p_1_X9a79QooooAKZJLHCrPLIkSKMs8jqiqB1LMxAAHqTivizxF+1Z8WdD8Q+INDsf2Ef2rvFVlo2uatpNj4o0G5_ZxTQvElnpu",
-      "oXFla6_oq6z+0BpOsLpGswQJqWmjVtK0vU1srmAahp1jdia0h+IP+Cn37QPifxF+wtD4Z1Twj4j_AGafGH7RPx7+EP7P+mWPxu1v",
-      "wTosujaPrPxA8O614m8VeJ9b8C+LPHnh3RfAVz4Z0XWNN17W31d7nSdHur28ntLeQ2nnfO5jxLgMBgMyxsVXrzy7CYjEujLCY_Cx",
-      "rSoyp0YUY4nF4DDYWMq2Jr0KEJOu0_aOpFThFyP2HgrwU4t4u4t4H4aqf2bluH414hyfJaeaYfPeFeIa2XYXMqWLx+KzSvkXDnFm",
-      "eZ_UpZZkuWZtmmJof2NTqRWBeEr_AFXFVY0JftOt1YXmVivLWcKAWWG4hlIBPU7XbAJwOR9OcU0adpp4FpZnA7QQHp1_gPSvwpj8",
-      "e+Ff2bP2btX+LnwA_wCGKLL46ar8WPDfgHwh4P8A2Sb28+Lmh_tBppieG9bufgXLqUWjw+JbL4h61p2p6nqD6hp2my23g7TbrQ_E",
-      "2rSLpU2oSpzl_wDt+_G7WvDX7I+oj9oj4K_CLV_2wPG_xO8a6zfeIfDGj3vg79nH4L_B_wAIS3Hin4c6ld+Kr_wre638VrfxNrei",
-      "aXquoeJLnT45_E+lX2kaHoSaXFcNfeXU41yzDxjDH0prErB4fGyhhZUKuGjRxuNp4DCw+t4rG4ejHEVMTVpQqUKleMqUJLFzksAv",
-      "rZ9nh_ozcaZxUr4vhjF0HkcM+zzhqGKz+jmuXZxUzHhfhzHcV5_iJZHkfDuZ4+rk2EyTLcdicLmuFy6rRxmLovh6jQnxZU_sCP78",
-      "HT9NBINtZDqcG3gyADgk_KOnQn1oOnaawwbWyIYdPs8HI9vl_Wvwn_Z8_ar_AGz_ANpS5_Zq+Hfh_wCIXhfwZqvjn4eftA_F7xz8",
-      "VtS+D1pfXPi74OeG_iJB4D+B3jLQfBNxq2n6b4Z8S+P7G9tfE+nrLJN4dv8ATUm1WLSLvT3trKTkP2df2_v2pfjX8dFvtR8YfC3w",
-      "N8FfB3jD4zaX8UdC+JWqfBLwpb6H8OPhDputaYPEwurP4l3_AMaT46ute0m18R+MZNY+Hvg74eeF_C97PcRRXun_ANn6jeqHHOSV",
-      "HgbYTM1HMa8MPhpywdCMZ1Pq+DxOI3xkGoYGnj8M8VUbjF805YZ1qdOdVaY36LXiRgP9a44jPuCPa8F5VWzjPaFPiLNKtahhp5zx",
-      "PkWSUacKWQYiVfHcU5hwfnlLI8BSpYjEc9HD0M2hlWMxuHwb_oTjWONQEZdpwFAIx8oxgc84A6dqjuDbjBuJIUQgIVmZAjh2ACkS",
-      "EKdzlVAIOSQvOcV_O74A_bu_at174KftJ3eo_Gf4QD9ov4Wa98MvDVz4V16f4DeHvgxpM3j7VdZ16a8+Bvxnh+JTeDvifqdx8MfC",
-      "nivU9C8I_EjWNI8Qabqul27eJ4IbG5WW7+vvC_iKw_bT_wCCYvjbxj4q+K3iPxBaeM_BnjnxDo_xJ1_wH4a+GXivwZr_AMN9Yub3",
-      "RNRuNF8F6x4h8Jy6j4I8b+Dxd2+u+G9RvtF1uCzjdFubeSRZejB8ZYDMozjl+HxM8Q8oxua0aOLlhsNGdPB18RhqmHq1IYjFSo14",
-      "1sM6eIUqTWEdSl7aVTmcl5fEX0ceKuC6mDxHF2b5Phsjl4h8MeH2Y5nkVDPc7rYTE8TZdlOdYTOcJhKuT5PTzHK62U5xTzDKakMZ",
-      "Tq8RUcLjv7Lw+GqUVhJfqwllpENwBHDp8V04ZwEito7hlBwWG0CRgpGC2CMjB5q5LDb3ESxTLFMhxhZQkiMVxyUbKsQSO3ykjGOK",
-      "_nF8A_En42+HPDv7MP7RfxV+L_grwh8fv2_INL8LWHxX8d2ELfDP9lr4CeB_hzqfjvT_AA34N8P+KdU0bRr7x58RXsk1rXNT8S3F",
-      "ta6h4t8TbH0p9P0eO1u_Wvhf_wAFE_iJD4g_Zc8P_FL4tfDq08DfET4r_tayar8ddf0bw_4H8N_FP4Gfs86Xplp4d8RaUt5fjQtG",
-      "1Dxh4i8TWZs7zw1dSw6tbaMLnTYYrXU1ifkw_HOVNRhi8JicA6ywtWEKrwi5KGYvASwEsYni6U8LUrYbMsLi68qsFg8PCo8I8fWx",
-      "9Kvh6XuZz9Fjjqh9cq5DnWScVU8qWd4XF1cD_b3+25lwnLjPCcV0uGpLJMbSz7CZXn3AnEPD+Xww2KXEOc18D_beG4WwPC+NynNc",
-      "d+7Udlp6MrxQWqSLkI8cUCspKlW2sqgjKkggHkZB4zUEljpMMbNNDp8UYyWeWK2jUBiSSzOABznkkcg1+GfwL_aj_bP_AGo9e_Zv",
-      "8KeDfiJ4Y+F7fGX4Z_Hz9pTxlrurfCvR_E+o+F_gcfiTpvgn9n_StC0ue+07Thr+oWOoWeu2Wsaq+owa1pt3Nqt_aanb26Wj+qft",
-      "Va38NfEv7avwa+B_7V_xE8P+Gv2d_C37PmsfFyHR_iD4qsPAfw8+N_xZ_wCElm8M31n4sNzqeiaL4gtvAHh6xj8RnwbfSXejSSeK",
-      "Yb280q4gs4wOpcV4Gvl7x+CwlX6vLG5fgMPXzGVDLsFPE5hClUUqmIlWrSoUcLh61KpiKtSlT9+rQwtGU8RVtT8Gr9H_AIjyni7_",
-      "AFT4iz_LXmeE4Z4w4uznK+D4ZrxhxLhcl4OxGPwFehgspw+CwNDM82zvNcuxuEyTAYTMcYvquDzHPszjhMmwMqmJ_YK1azaAG0lt",
-      "5Ld8hGgeOSEgfKQhRmQgHjaDgdMDpWRrl34X8PWF3rviXUNC0TS7YxG+1nXrrT9OsLbzpo7aD7VqGoSQ20Pm3EsNvF5sqeZNJHEm",
-      "ZHVT_Ox8K_iN42+Fuq_HPVP2LdV8N+Efgf8AtKftj_s9_BT9kXRtd0S91X4a282geHdbvP2mPiD8OvDsk0C33gjxBpOnFdIt9CvN",
-      "N0S4vPB+oS6LNprl7xrvxT+O3xc+KYH7LHxu+Ifhbxvofin_AIKa_Dj4BaR4+_sHR_hg2seAvhHpGn_F_wCJsGp2FhfXmjSz6N8R",
-      "PD+j+B9Osoplu9XtruKG6mvrqYxTcD46w31RyngKrxbdajRUJwrZbWxKqunglDF+0o4h4bH0nQxdDEPAxhHDYrDOpJTr0Z1fsaf0",
-      "VM8nxBChR4qy5cP04YLMcx+sUcTgeOMtyNZfRxvE0sXw0sPjcqp51wlj1mXD2bZSuJZzq55kecQwtJ4fLMxo4P8AoS07U_B+oavq",
-      "ej6VrPh2+13QobIaxpWn3+l3WraJBqtsLzTP7RsbeWS806LUbKRbmx+1xRJeWrrNb+ZEyvW2dOsXDEwwuZCPNYpGxlIzgS5U7tvJ",
-      "Geh56DFfgh8Mf2mPjr8T_iXpKfBe4+EngPWP2pf2s_2mNMs_iOvwz0bX5YP2XP2V_DWoeAtD8UeKRZah4e1Hxf4jvPFGgt4e0HUd",
-      "R1aaHTGbRtOfdokV1bzec+Kv+CkX7Unhz4X_AAJ8OvrmkXniT4weP_2oraD47QeH_g94Se4+HvwJ8ZQ+GfCklhonxY+IPgX4PWXi",
-      "Dxa08upaveXOvXyad4Wsk1LTPDWp3l6z2F_6+5RTw8q9ehjVSTqOnWpYeLo1n7XDU6NKm54l1VWqUMbl9SdSpThg4vFUorESvCD4",
-      "o_RN8RcbmuHyjK8x4Y_tGpTwTxWV5hn06OZ5fD6hnGIzbHYunhspWD+pYDG8NcUYalgcNisVxBVp5LiJPK3KFSqv6PmWGKDa7JHC",
-      "gOWZlRFUEnBYnaqgcdRgd6oRRaRPHJHA1hNEzAypCbaSNpMqcyKmVLHYo55O0HkjNfkH+0x8avjBoX_BIrWfGfxr8YfDOx+OHxN+",
-      "GPhXwbeeM_h9rlpc_DUeI_jF4l03wr4e1zSPEWkz3ekXGnR6N4hsdW1XWNCu7rw6ph1PUNFvrnQora8k_Pf4SfEQ_s8+MP2ofit8",
-      "Nrn4ESJ+z1+wrey2Mv7KXjTxL8Qf2f8AxN8StW1O2h8N6r8bdW1bT9O0yX4o2mp6RaXNvJplpfKPC2p6_fazqcamNLe8x43wuXY7",
-      "A4aWDquliMsw2a4qdWcKWKwWGxdHMcUoTwqnXlKtSwmV4ivWpNuLbp0o4mm5KrLHg_6MOd8XcK8U55h+I8D9fyXjXPOBcjw2X4TF",
-      "4_I+JM5yHNOC+H5VsNxBVwmWUqWX5nxDx1lOV5bieTD4uFOni8xxWS4nDwlg6H9RI07T8c29owVQBuhhIRF6KoK4VF5woAAJJ6km",
-      "snW73wloFhFceItS0DRdLub+y06CbXLzTdP0+bVNRnFrp9jDJqEkNvJqGoXUiW9naozT3c7JDBHJI20_iT4r_bp_aB8Qr8TNP+A3",
-      "xU_Z38U3fwl_ZE+Ddxq_ijxH4o8D6N4A8S_tifFfxLeu_gyx8b3Wp6b4QgvrLwLpN9eaF4cm8QWNndeJrqw07WYYLVLpk47wt+3D",
-      "qvxM8P8A7Kml694qt_i9aeKfiF+0V8V_ilqXxF+Enwz0+bwl4C_ZE8Dzahrljpf_AAgeteLPAE73Xj_UdFPgn4qeGNSu49UhjKaX",
-      "dRTNMhqrxxkzm6UIV1Uq026FWvTpfVMRJY7A5fOFOph8VVqVlTrYuTqSpR9lCnhMRVdWpSotrmwn0XPEiOHp5hjp5csJhq8P7RwO",
-      "AxeZ_wBu5bQq8LcT8W4bE4rC5nkWBwuVzxuV5Bh_qFHMascZi8Vn+S4CGBweOzClQf7_AP2Kz8kW+2EQYwIAsawsD8xUxgBCpxna",
-      "AB3wRTrazsrJClrFb28QJcJDHFEikgBmwgUcgjJPsOmBX4DfDP8AbK_bR0A_szeOfif468C_EPT_AIwfsufHr9qPxr8G_DnwrtvD",
-      "OreHfhv4P8Gt4m+F9_pviCLX73Wr_wAR67rGueD9A1SOSwstHW0u7iGHSn1JDqB4z4Mft0ft0fEv4W_Fn4s6f4__AGbbff8AAux8",
-      "S_D_AMNfFXxj8A_Bem6Z8ZvFesxWXhjw74abwd8XvEd_F4Lewi1Cw0vUfjh4i8M6l4j8WJY6c8WiW8eqRWajx7kspUYfVM2VarSr",
-      "VoUHg8O68cNRwWFx7quMccocsqWKwsI0Y1vb0qtanGrQo316sR9EzxHw9HMsS+I_DqWXZfj8vy2tmf8ArRmVPLq+c47ijPOElgKc",
-      "qnC08XKphsbw7n2MqZjVyp5Ticqy3F4_AZjjKcWo_wBHG5f7w9eo6etLX85_if8A4KE_HTTP2V_B3xU0D456LeX1n8WviDpPxsvf",
-      "Efhb9nHw38Z_DHgb4c6XbaX4kX4QeCbv4pQfCT4z6fo3jp1iuPE3hrxDdXt9pWpabp1ppS6m13cWn6yTfH_4k+Cvh98JL7S_gZ8b",
-      "v2nrnxd8PdA8R6r44+F+gfCjwTbyXl9pdlc+drfhH4j_ABW8EX3hjUdXS4GpDQrGPVIdKEj6fcXUdxAYx6WA4syvMXW9jHFRhQwW",
-      "Ax1SborEfusxlUhQjCnl8swr1JQnTlTryjh1CjVUqc3GUZSfxfFvgDx7wessWPeSYitmvEvFfC2FoU8yWVOGY8H0cFiczli8ZxWu",
-      "FMpwVOvhsfh8XltKvnM8TmGBqU8bhvbUa0KFP7Mor5Y+Ff7QvxF+I3i1PDfiP9kj9ob4N6Y2mXt+fGXxJn+CUvhpbi0aERaWw8B_",
-      "GHxtr32+_Erm0K6G1mBby_abu2Ji8wr38JiaONpOth5TlTU5U26lHEYaSlG3MvZ4vD4Srb3laSpOEr+7OVpcv5NnuTZjw1j3lucU",
-      "8PSxio0sRyYLMsozuj7Ktz+zf13h3N+IMu537OXNR_tD6xStH22Ho89P2n1PXIeL_h_4F+IFtaWXjvwZ4U8aWVhObqxs_Fnh3R_E",
-      "lpZ3TLsa6tbbWbK9ht7kx5jM8KJKUO0sV4oorWcIVIyhUhGpCStKE4xnCSunaUJxnGSuk7SjJXSdrpW4cPiMRhK1PE4TEYjC4mjL",
-      "no4jC16+FxFKdpR5qWIw1fDV6UuWUo81KvTlyylHm5ZSUsfQvg78J_C8unTeGPhl8P8Aw5No9xqd3o82g+DPDmjy6Td61b2VprN1",
-      "pkmm6bavYXOr2mmaba6nPaNDLf22nWEF280VnbpH8663+xD8G_GH7Rkfx48ZeHfCvinT7H4Ua38NtL+Fes+BfDF_4GtdT8U+PNK8",
-      "feKPiJdWF7aXNtqXjTXNS0XS7W41S5sPtSW9osn2qSZ3YlFctbLcBiYU6dfB4apToVqOKpQlQpckK+Hv7GfIqShLk5n7k4Tpu0Oa",
-      "nJ06fs_oMq404uyPE5hjsp4lz3A47NMox+RY7HUc1zB42vlWaTw7x+EWNq46tjKCxLw9Pmr4XFYXF0+av9XxmGeKxksX9YW_hTw3",
-      "aasuvWug6Na62mlw6GmsW+l2MOrLotu7S2+jjUY4BdjS7eVjLBp_m_ZIZSXjhVjkcUfgT8FD4i8R+MD8IfhcfFvjHT7jSPF_ig_D",
-      "_wAJHxF4r0m8hNveaX4l1o6QdT13T7u3Zre6s9Turq2uIGaGWJoyVooredChUUVUoUJqEnOCnRozUJuLg5xU6MlGbg3BziozcG4O",
-      "Ti3F+NQzPM8K6zwuZ5nhXiKEMLiJYXM8ywssRhadaniKeFryw2Y4eVfC08RSpV6eFryrYWnXpUq8MNCtTp1oYy_s0fs7p4KX4ap8",
-      "Cfg2vw5XVY9dHgFfhd4GHgoa3Ehjj1keFToR0JdWRGZF1IWAvFRiqzBWYH0+Pwp4ai0D_hFI9B0ZPC40xdEHhtNLsU0BdGW3+yDS",
-      "V0ZYBpy6b9lxbfYFtxaeQBD5Pl_LRRShhsPTv7PD0KV6caL9lQo0r0YuTjRbp0abdGLnNxpX9lHnny0o88+bTF5znOYJRzDOM4zB",
-      "LG18ySx+b5tj0syxSpLFZiljs1xqWYYpUKCxOYJLH4lUKCxOOxCoUVRwfE_wr+Gfjbwva+CPGXw98D+LfBdk1i1p4Q8UeE9A8QeF",
-      "7VtL2nS2t9A1bT7vSoG00pGdPMdov2Mon2fy9q4reK_g78JvHeiaP4a8b_DL4feMvDnh25s7zQNA8WeC_DfiPRNDutPVUsLnSNK1",
-      "nTLyx02eyRFS0msoIJbZVUQPGFABRSlhsNNTU8PQmqkYQqc9GjP2lOm1KnTnz0pc9Om0nTpz56dNpOEINJooZxnGF+rfVc4zjC_U",
-      "sViMdg_q2b5thvqeOxcPZ4vHYP6tmmH+qY3F0_3eLxuE+q4zFU_3eJxmJp+4+ntfCvhyy1lvEVpoWjW2vPpkGiya1BpVjFq8mjWs",
-      "hltdIfU0gF62l20x863sDP8AZYZcyRxKxJrD8d_C34a_FKxttL+Jnw98D_ETS7G8h1Cx03x14S0DxbYWWoW7K8N9aWmv2GoW9veR",
-      "OiPFdQxpPGyKVcFVwUVc6NGrTnSq0aVSlU_iUqlKlOnU1T9+nOlOnPWMW+eE78sbt8sbY4bH5hg8VQx+DzDMMJjsK4vC47C4_HYX",
-      "HYVwjUhTeFxuGxuHxmF9nGrVjD6ti8NyRq1VDkVWqqmtL4N8LTjQRL4d0KQeFZluPC4fSNPf_hG7hLGbTUuPD++3b+xpo9PuLixj",
-      "l077O6Wc81qG8iRkOPdfCz4bXwgW88AeCbtbXxXP47tluvCmg3C23je6mkuLnxlAJrBxF4ruZ5ZZ7jxEgXV5ppZZHvC8jElFHsqT",
-      "XK6VJqyVnSpSVkopK0qT0ShBJbJQgkkoQUFSx+PoyUqOYZhRknNqVHMMwoyi6k69So4ujj6Li6lTFYqpUaa56mKxVSfPUxWJniLO",
-      "lfDf4f6HLpc2i+CfCOkSaJaavYaK+l+GtF09tJsfEF42o67Z6Y1pYwtYWus6i76hq1vamGHUb5jd3iTXBMhwte+B_wAGfFXhnTPB",
-      "Xij4TfDTxL4M0W7j1DR_CPiDwH4W1nwxpV_FI80d7pug6jpVzpdjdRyyPIk9raxSpI7OjqzMSUUnQoSg6cqNGVOUeWVOVGjKEo+6",
-      "uWUHScJRtCCcZQlFqELr3IcmtPNc2o4iljKObZrQxdCrHEUMXQzXNKGLo14Ou4V6OLo5nSxVGvB4rFOFaliaVaDxWJcKsfrOI+sd",
-      "DrPw98CeI_D1v4S8R+DfCviDwraJaR2vhnW_D2kar4eto9PQR6fHb6JfWdxpkKWEYWOyWO1UWsahIBGoxS6V8PvA2haDc+FdD8G+",
-      "FdG8LXsFzbXnhnS_D2k6f4fu7e9g+zXlvdaLZ2kGm3EF3bf6Pcwy2zxzwEwyq0ZKkooVCipc_saXPyKnzulTcvZpcqp8zp83s1Fu",
-      "Ps+f2fK3H2bi+UzWPx6orDLH45YZYn66sOsdjVh1jXKMvriw6xqoLGc0IS+tqgsXzQjL61zRjKPIL+z78B08DXHwvj+C3wmi+Gl1",
-      "enUbn4dx_DnwcngW41AlGN9P4RXRR4fmuy0cbG4l055iyKS5KjGzb_CH4W2dpYWFn8OfAlpZaVoF54T0uztvB_h2G107wtqLrJqH",
-      "hqxt49NWK08P38qJLeaNbpHp11IqvcW0rAGiiphhcLBpww2Gi4wVKLjhsOrU03JU1bDq1NSlKSpq0FKUpKClKUpdVXPc9rqpGvnu",
-      "e141sXXx9aNbPM7rRq4_FQpUsVj6sa2c1Y1MfiqVChSxOOqRqY3E0qNGliMZiKVGjTpblv4H8IWl9Zana+GfD9tqemaGPDGmajb6",
-      "JpcF_pvhndAx8OWF5Harc2eglrW2Y6Pbyx6fvt4H+z7oYyvnsX7Nf7PEGj+KPD0PwJ+DUXh_xvqC6r400JPhd4GXRvF+pozOmo+K",
-      "NMXQRZeIL9HZnS81aG7uFZmYSAsxJRTqYbDVlarh8PVSjOKVShQqJRqQVOpFKdCdo1KcVCcVaM4LknGcPdJwud53gnJ4LO86wTnP",
-      "CVJvB51nODc6mAxNTG4CrN4TN8K51cDjatXGYGpP2lTBYypUxeCqYPFTnip2L_8AZ2+Aeq23g6z1P4J_CPUbP4dhR8PbW++Gvgu7",
-      "tvAYRo2UeDILnRZYvC6q8UTgaGljtaNCpBVcewoixqEXOBnr15JJ_U_gOBxRRTp0KFFydKjRpOagpulRpUnJU4KnTUnTpU3JU4JQ",
-      "pqTkqcEoQUIpRWOLzPM8wjRhmGZZlmEMPLFTw8MfmWY4+GHnjcRPF42eHhjswxsKE8bi6lTF4ydCFCeMxVSeKxcsViZzxM30UUVq",
-      "cR__2Q=="
-    ].join('').split('_').join(String.fromCharCode(47));
+    const BB_LOGO = BBS.LOGO;
     const BB_LS = 'tienich_bb_v1';
     const BB_URLS = {
       qr:   'https:\/\/cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js',
@@ -3776,61 +4247,16 @@
       return Math.max(0, lines - 3) * 18;
     }
 
-    /* ---------- Bản xem trước (đúng tỉ lệ cột/hàng file mẫu) ---------- */
-    const BB_COLS = [80, 202, 80, 137, 80, 130, 91, 135];
-    const pxOf = pt => Math.round(pt * 4 / 3 * 100) / 100;
-
-    function bbSheetHTML(pageCodes, info, clean){
-      const T = bbTexts(info), E = s => esc(s);
-      const ph = (txt, cls) => txt ? E(txt) : (clean ? '' : '<span class="ph">' + cls + '</span>');
-      const tr = (h, inner) => '<tr style="height:' + pxOf(h) + 'px">' + inner + '</tr>';
-      const td = (c, st, txt, cls) => '<td colspan="' + c + '" class="' + (cls || '') + '" style="' + st + '">' + txt + '</td>';
-      let h = '<table><colgroup>' + BB_COLS.map(w => '<col style="width:' + w + 'px">').join('') + '</colgroup>';
-
-      h += tr(30.9, '<td colspan="8" style="padding:0;position:relative"><img src="' + BB_LOGO + '" alt="" style="position:absolute;left:1px;top:1px;width:138px;height:37px"></td>');
-      h += tr(45.9, td(3, 'text-align:center;font-weight:700;font-size:16px;white-space:pre-line;line-height:1.25', 'CÔNG TY TNHH MTV CPN THUẬN PHONG\nCHI NHÁNH HÀ NỘI') + '<td></td>' +
-                    td(4, 'text-align:center;font-weight:700;font-size:16px;white-space:pre-line;line-height:1.25', 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc Lập – Tự Do – Hạnh Phúc\n* * * *'));
-      h += tr(38.1, '<td colspan="8"></td>');
-      h += tr(21.9, '<td colspan="5"></td>' + td(3, 'text-align:right;font-style:italic;font-size:17.3px', E(T.date)));
-      h += tr(24.6, td(8, 'text-align:center;font-weight:700;font-size:26.7px', 'BIÊN BẢN BÀN GIAO - ĐỒNG KIỂM'));
-      h += tr(19.2, td(8, 'font-weight:700;font-size:20px;white-space:pre', E(T.a)));
-      h += tr(30, td(1, 'font-size:19px', '&nbsp;&nbsp;Ông/Bà:', 'ov') + td(1, 'text-align:center;font-size:14.7px', ph(info.sender, '(nhập tên người bàn giao)'), 'ov') +
-                  '<td colspan="4"></td>' + td(2, 'font-size:20px', E(T.aRole)));
-      h += tr(19.2, td(8, 'font-weight:700;font-size:20px', 'Bên Nhận Bàn Giao (B): '));
-      h += tr(24, td(1, 'font-size:19px', '&nbsp;&nbsp;Ông/Bà:', 'ov') + td(1, 'text-align:center;font-size:14.7px', ph(info.bName, '(tên bên nhận)'), 'ov') +
-                  '<td colspan="4"></td>' + td(2, 'font-size:20px', info.bRole ? E(T.bRole) : (clean ? '' : '<span class="ph">Chức vụ:</span>')));
-      h += tr(19.5, td(8, 'font-weight:700;font-style:italic;font-size:17.3px', 'Hai bên cùng xác nhận việc bàn giao chi tiết như sau:'));
-      let hd = '';
-      for (let k = 0; k < 4; k++) hd += td(1, 'text-align:center;font-weight:700;font-style:italic;font-size:18.7px', 'Stt', 'b') + td(1, 'text-align:center;font-weight:700;font-size:18.7px', 'Mã vận đơn', 'b');
-      h += tr(20.1, hd);
-      for (let r = 0; r < BB_ROWS; r++){
-        let row = '';
-        for (let c = 0; c < 4; c++){
-          const idx = c * BB_ROWS + r, code = pageCodes[idx] || '';
-          const fs = code.length > 16 ? 15.5 : 18.7;
-          row += td(1, 'text-align:center;font-size:18.7px', idx + 1, 'b') + td(1, 'text-align:left;padding-left:6px;font-size:' + fs + 'px', E(code), 'b');
-        }
-        h += tr(18, row);
-      }
-      h += tr(18 + 33 + bbNoteExtraPt(T.note), td(8, 'font-style:italic;font-size:18.7px;white-space:pre-line;line-height:1.3;vertical-align:middle', E(T.note)));
-      h += tr(18, '<td colspan="8"></td>');
-      h += tr(18, '<td></td>' + td(1, 'text-align:center;font-weight:700;font-size:16px', 'NGƯỜI BÀN GIAO', 'ov') + '<td colspan="3"></td>' + td(1, 'text-align:center;font-weight:700;font-size:16px', 'NGƯỜI NHẬN BÀN GIAO', 'ov') + '<td colspan="2"></td>');
-      h += tr(20.1, '<td></td>' + td(1, 'text-align:center;font-style:italic;font-size:16px', 'KÍ VÀ GHI RÕ HỌ TÊN') + '<td colspan="3"></td>' + td(1, 'text-align:center;font-style:italic;font-size:16px', 'KÍ VÀ GHI RÕ HỌ TÊN') + '<td colspan="2"></td>');
-      h += tr(18, '<td colspan="8"></td>');
-      return h + '</table>';
-    }
-    function bbPages(){
-      const out = [];
-      for (let i = 0; i < BB.codes.length; i += BB_MAX) out.push(BB.codes.slice(i, i + BB_MAX));
-      return out.length ? out : [[]];
-    }
+    /* ---------- Bản xem trước: dùng module BBS (trang 1 đúng form mẫu, trang sau nối tiếp, ký ở trang cuối) ---------- */
+    function bbSheetHTML(page, info, clean){ return BBS.html(page, info, clean); }
+    function bbPages(){ return BBS.pages(BB.codes); }
     function bbRenderPreview(){
       const pages = bbPages();
       BB.page = Math.min(Math.max(0, BB.page), pages.length - 1);
       const sheet = $('bb-sheet');
       sheet.innerHTML = bbSheetHTML(pages[BB.page], bbInfo(), false);
       $('bb-pager').hidden = pages.length < 2;
-      $('bb-pager-txt').innerText = 'Biên bản ' + (BB.page + 1) + ' / ' + pages.length;
+      $('bb-pager-txt').innerText = 'Trang ' + (BB.page + 1) + ' / ' + pages.length + (BB.page === pages.length - 1 ? ' · có phần ký' : '');
       bbFit();
     }
     function bbFit(){
@@ -3896,7 +4322,7 @@
 
     // Danh sách mã chia theo từng biên bản (mở/đóng) — nhẹ máy dù có hàng nghìn mã
     function bbChipHTML(c, i){
-      return '<span class="bb-chip' + (BB.newFrom >= 0 && i >= BB.newFrom ? ' new' : '') + '"><span class="n">' + (i % BB_MAX + 1) + '</span><span class="c">' + esc(c) + '</span>' +
+      return '<span class="bb-chip' + (BB.newFrom >= 0 && i >= BB.newFrom ? ' new' : '') + '"><span class="n">' + (i + 1) + '</span><span class="c">' + esc(c) + '</span>' +
              '<button type="button" data-rm="' + i + '" aria-label="Xóa mã ' + esc(c) + '"><i class="fa-solid fa-xmark"></i></button></span>';
     }
     function bbGroupInner(p){
@@ -3909,13 +4335,13 @@
       const n = BB.codes.length, pages = Math.ceil(n / BB_MAX), chips = $('bb-chips');
       if (!n){ chips.innerHTML = ''; BB.open = new Set(); return; }
       if (!(BB.open instanceof Set)) BB.open = new Set();
-      // Mặc định mở biên bản đang xem; các biên bản khác thu gọn
+      // Mặc định mở trang đang xem; các trang khác thu gọn
       BB.open.add(Math.min(BB.page, pages - 1));
       [...BB.open].forEach(p => { if (p >= pages) BB.open.delete(p); });
       let h = '';
       for (let p = 0; p < pages; p++){
         const cnt = Math.min(BB_MAX, n - p * BB_MAX), open = BB.open.has(p);
-        h += '<details class="bb-grp" data-p="' + p + '"' + (open ? ' open' : '') + '><summary><i class="fa-solid fa-chevron-right chev"></i><i class="fa-solid fa-file-lines" style="color:var(--blue)"></i> Biên bản ' + (p + 1) +
+        h += '<details class="bb-grp" data-p="' + p + '"' + (open ? ' open' : '') + '><summary><i class="fa-solid fa-chevron-right chev"></i><i class="fa-solid fa-file-lines" style="color:var(--blue)"></i> Trang ' + (p + 1) + (p === pages - 1 && pages > 1 ? ' (ký ở trang này)' : '') +
              '<span class="badge b-info">' + cnt + ' / ' + BB_MAX + ' mã</span></summary><div class="bb-chips">' + (open ? bbGroupInner(p) : '') + '</div></details>';
       }
       chips.className = '';
@@ -3975,7 +4401,7 @@
       const dk = $('bb-dock');
       dk.hidden = !(curTab === 'tab-bienban' && n > 0);
       $('bb-dock-n').innerText = fmt(n) + ' mã';
-      $('bb-dock-p').innerText = Math.ceil(n / BB_MAX) + ' biên bản';
+      $('bb-dock-p').innerText = Math.max(1, Math.ceil(n / BB_MAX)) + ' trang';
       const sh = $('bb-btn-share');
       sh.hidden = !(n && navigator.canShare && navigator.share);
     }
@@ -4022,14 +4448,14 @@
       if (!BB_CODE_RE.test(code)) return { k:'bad', code, msg:'Không phải mã vận đơn (cần 6–40 ký tự chữ/số, không dấu)' };
       if ($('bb-dedupe').checked){
         const i = BB.codes.indexOf(code);
-        if (i >= 0) return { k:'dup', code, msg:'đã có ở vị trí số ' + (i % BB_MAX + 1) + ' của biên bản ' + (Math.floor(i / BB_MAX) + 1) + ' — bỏ qua' };
+        if (i >= 0) return { k:'dup', code, msg:'đã có ở số thứ tự ' + (i + 1) + ' (trang ' + (Math.floor(i / BB_MAX) + 1) + ') — bỏ qua' };
       }
       return { k:'ok', code };
     }
-    // Thông báo theo số mã: đủ 124 thì báo sang biên bản mới
+    // Thông báo theo số mã: đủ 124 thì báo sang trang mới (cùng 1 biên bản, ký ở trang cuối)
     function bbPageMsg(n){
-      if (n > 0 && n % BB_MAX === 0) return { k:'full', msg:'Biên bản ' + (n / BB_MAX) + ' đã đủ ' + BB_MAX + ' mã — mã tiếp theo sang biên bản ' + (n / BB_MAX + 1) };
-      return { k:'ok', msg:'Đã thêm · mã thứ ' + fmt(n) + ' (biên bản ' + (Math.floor((n - 1) / BB_MAX) + 1) + ': ' + ((n - 1) % BB_MAX + 1) + '/' + BB_MAX + ')' };
+      if (n > 0 && n % BB_MAX === 0) return { k:'full', msg:'Trang ' + (n / BB_MAX) + ' đã đủ ' + BB_MAX + ' mã — mã tiếp theo sang trang ' + (n / BB_MAX + 1) };
+      return { k:'ok', msg:'Đã thêm · mã thứ ' + fmt(n) + ' (trang ' + (Math.floor((n - 1) / BB_MAX) + 1) + ': ' + ((n - 1) % BB_MAX + 1) + '/' + BB_MAX + ')' };
     }
     // Nhận 1 mã từ súng quét / gõ tay
     function bbScanned(raw){
@@ -4088,7 +4514,7 @@
         },
         stat:() => {
           const n = BB.codes.length, pg = n ? Math.floor((n - 1) / BB_MAX) + 1 : 1, inP = n ? (n - 1) % BB_MAX + 1 : 0;
-          return { n, sub:'Biên bản ' + pg + ' · ' + inP + '/' + BB_MAX + ' mã', pct:inP / BB_MAX,
+          return { n, sub:'Trang ' + pg + ' · ' + inP + '/' + BB_MAX + ' mã', pct:inP / BB_MAX,
                    l:BB.scanStack.length ? 'Lần quét này: ' + fmt(BB.scanStack.length) + ' mã' : 'Tổng ' + fmt(n) + ' mã',
                    r:'Còn trống ' + (BB_MAX - inP) + ' ô' };
         },
@@ -4233,7 +4659,7 @@
         ['Hướng dẫn'],
         ['1. Dán mã vận đơn vào cột A của sheet "Mã vận đơn", mỗi ô một mã (xóa các dòng ví dụ).'],
         ['2. Mã dài nên để định dạng Text để Excel không đổi thành dạng 8.54E+11.'],
-        ['3. Một biên bản chứa tối đa 124 mã; nhiều hơn sẽ tự tách sang biên bản kế tiếp.'],
+        ['3. Mỗi trang 124 mã; nhiều hơn tự sang trang tiếp theo, số thứ tự nối tiếp, chỉ ký ở cuối trang cuối.'],
         ['4. Tải file lên ở mục "File Excel" — hệ thống tự nhận cột có mã vận đơn.']
       ]);
       guide['!cols'] = [{ wch:90 }];
@@ -4255,70 +4681,8 @@
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
     }
 
-    // Tạo workbook Excel đúng định dạng form mẫu (ExcelJS)
-    function bbBuildWorkbook(XL, info, pages, logoB64){
-      const T = bbTexts(info);
-      const wb = new XL.Workbook();
-      wb.creator = 'Tiện ích công việc';
-      const logoId = wb.addImage({ base64: logoB64, extension:'jpeg' });
-      const FN = 'Times New Roman';
-      const thin = { style:'thin', color:{ argb:'FF000000' } };
-      const box = { top:thin, left:thin, bottom:thin, right:thin };
-      const widths = [10.7, 28.1, 10.7, 18.9, 10.7, 17.9, 12.3, 18.6];
-
-      pages.forEach((codes, pi) => {
-        const ws = wb.addWorksheet(pages.length > 1 ? 'Biên bản ' + (pi + 1) : 'Biên bản', {
-          views:[{ showGridLines:false }],
-          pageSetup:{ paperSize:9, orientation:'portrait', scale:70, fitToPage:false, horizontalCentered:true, verticalCentered:true,
-                      margins:{ left:0, right:0, top:0, bottom:0, header:0, footer:0 }, printArea:'A1:H50' }
-        });
-        widths.forEach((w, i) => { ws.getColumn(i + 1).width = w; });
-        const rh = { 1:15, 2:15, 3:0.9, 4:45.9, 5:38.1, 6:21.9, 7:24.6, 8:19.2, 9:30, 10:19.2, 11:24, 12:19.5, 13:20.1, 45:18, 46:33 + bbNoteExtraPt(T.note), 47:18, 48:18, 49:20.1, 50:18 };
-        for (let r = 14; r <= 44; r++) rh[r] = 18;
-        Object.keys(rh).forEach(r => { ws.getRow(Number(r)).height = rh[r]; });
-
-        const put = (addr, v, o) => {
-          const c = ws.getCell(addr);
-          c.value = v;
-          c.font = { name:FN, size:o.sz, bold:!!o.b, italic:!!o.i };
-          c.alignment = { horizontal:o.h, vertical:'middle', wrapText:!!o.w, shrinkToFit:!!o.s, indent:o.ind || 0 };
-          if (o.box) c.border = box;
-          return c;
-        };
-        ws.addImage(logoId, { tl:{ col:0.02, row:0.02 }, ext:{ width:138, height:37 } });
-
-        ws.mergeCells('A4:C4'); put('A4', 'CÔNG TY TNHH MTV CPN THUẬN PHONG\nCHI NHÁNH HÀ NỘI', { sz:12, b:1, h:'center', w:1 });
-        ws.mergeCells('E4:H4'); put('E4', 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc Lập – Tự Do – Hạnh Phúc\n* * * *', { sz:12, b:1, h:'center', w:1 });
-        ws.mergeCells('F6:H6'); put('F6', T.date, { sz:13, i:1, h:'right' });
-        ws.mergeCells('A7:H7'); put('A7', 'BIÊN BẢN BÀN GIAO - ĐỒNG KIỂM', { sz:20, b:1, h:'center' });
-        put('A8', T.a, { sz:15, b:1, h:'left' });
-        put('A9', '   Ông/Bà:', { sz:15 });
-        put('B9', info.sender, { sz:11, h:'center' });
-        put('G9', T.aRole, { sz:15 });
-        put('A10', 'Bên Nhận Bàn Giao (B): ', { sz:15, b:1, h:'left' });
-        put('A11', '   Ông/Bà: ', { sz:15 });
-        put('B11', info.bName, { sz:11, h:'center' });
-        put('G11', info.bRole ? T.bRole : 'Chức vụ:', { sz:15 });
-        put('A12', 'Hai bên cùng xác nhận việc bàn giao chi tiết như sau:', { sz:13, b:1, i:1, h:'left' });
-
-        ['A','C','E','G'].forEach((col, k) => {
-          const codeCol = String.fromCharCode(col.charCodeAt(0) + 1);
-          put(col + '13', 'Stt', { sz:14, b:1, i:1, h:'center', box:1 });
-          put(codeCol + '13', 'Mã vận đơn', { sz:14, b:1, h:'center', box:1 });
-          for (let r = 0; r < BB_ROWS; r++){
-            const idx = k * BB_ROWS + r;
-            put(col + (14 + r), idx + 1, { sz:14, h:'center', box:1 });
-            put(codeCol + (14 + r), codes[idx] || null, { sz:14, h:'left', ind:1, s:1, box:1 });
-          }
-        });
-        ws.mergeCells('A45:H46'); put('A45', T.note, { sz:14, i:1, h:'left', w:1 });
-        put('B48', 'NGƯỜI BÀN GIAO', { sz:12, b:1, h:'center' });
-        put('F48', 'NGƯỜI NHẬN BÀN GIAO', { sz:12, b:1, h:'center' });
-        put('B49', 'KÍ VÀ GHI RÕ HỌ TÊN', { sz:12, i:1, h:'center' });
-        put('F49', 'KÍ VÀ GHI RÕ HỌ TÊN', { sz:12, i:1, h:'center' });
-      });
-      return wb;
-    }
+    // Excel đúng form mẫu: 1 trang tính, nhiều trang in, ký ở trang cuối (module BBS)
+    function bbBuildWorkbook(XL, info, pages, logoB64){ return BBS.workbook(XL, info, pages, logoB64); }
 
     function bbBusy(ids, on){
       ids.forEach(id => { const b = $(id); if (b){ b.setAttribute('aria-busy', on ? 'true' : 'false'); b.disabled = !!on || !BB.codes.length; } });
@@ -4366,7 +4730,7 @@
       rows.push({ k:'Bên nhận (B)', ic:'fa-user-check', v:(i.bName || 'Chưa nhập') + (i.bRole ? ' · ' + i.bRole : ''), w:!i.bName, f:'bb-b-name' });
       if (!i.addr) warn.push({ f:'bb-addr', m:'Chưa nhập địa chỉ nhận hàng.' });
       rows.push({ k:'Địa chỉ nhận hàng', ic:'fa-location-dot', v:i.addr || 'Chưa nhập', w:!i.addr, f:'bb-addr' });
-      rows.push({ k:'Mã vận đơn', ic:'fa-barcode', v:fmt(n) + ' mã → ' + pages + ' biên bản' + (pages > 1 ? ' (tối đa ' + BB_MAX + ' mã/biên bản)' : '') });
+      rows.push({ k:'Mã vận đơn', ic:'fa-barcode', v:fmt(n) + ' mã → ' + pages + ' trang' + (pages > 1 ? ' (' + BB_MAX + ' mã/trang, số thứ tự nối tiếp, ký ở trang cuối)' : '') });
       const hd = bbHistDup();
       if (hd.list.length) warn.push({ m:fmt(hd.list.length) + ' mã đã có trong biên bản tạo lúc ' + bbDT(hd.at) + ' (VD: ' + hd.list.slice(0, 3).join(', ') + (hd.list.length > 3 ? '…' : '') + ').' });
       if (last && last.csig === bbCSig()) rows.push({ k:'Lần tạo trước', ic:'fa-clock-rotate-left', v:'Đã ' + bbLow(last.kind) + ' danh sách mã này lúc ' + bbDT(last.at) + (last.sig === bbSig() ? ' (thông tin giống hệt)' : '') });
@@ -4459,41 +4823,19 @@
       finally{ bbBusy(['bb-btn-xlsx','tb-bb-xlsx','bb-dk-xlsx'], false); }
     }
 
-    // PDF: dựng từng trang biên bản thành ảnh rồi ghép vào khổ A4
+    // PDF: dựng từng trang biên bản thành ảnh rồi ghép vào khổ A4 (module BBS)
     async function bbMakePdf(onProgress){
       await Promise.all([bbLoad('h2c'), bbLoad('pdf')]);
-      const { jsPDF } = window.jspdf;
-      const info = bbInfo(), pages = bbPages();
-      const pdf = new jsPDF({ unit:'mm', format:'a4', orientation:'portrait' });
-      const host = document.createElement('div');
-      host.style.cssText = 'position:fixed;left:-12000px;top:0;width:935px;background:#fff;pointer-events:none';
-      host.innerHTML = '<div class="bb-sheet clean" id="bb-offsheet"></div>';
-      document.body.appendChild(host);
-      const el = host.firstChild;
-      try{
-        if (document.fonts && document.fonts.ready) await document.fonts.ready;
-        for (let i = 0; i < pages.length; i++){
-          if (onProgress) onProgress(i + 1, pages.length);
-          el.innerHTML = bbSheetHTML(pages[i], info, true);
-          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-          const canvas = await html2canvas(el, { scale:2, backgroundColor:'#ffffff', useCORS:true, logging:false });
-          const w = 210 - 2 * 7, h = w * canvas.height / canvas.width;
-          const y = Math.max(5, (297 - h) / 2);
-          if (i > 0) pdf.addPage('a4', 'portrait');
-          pdf.addImage(canvas.toDataURL('image/jpeg', 0.93), 'JPEG', 7, y, w, h, undefined, 'FAST');
-          canvas.width = canvas.height = 0;
-        }
-      } finally { host.remove(); }
-      return pdf.output('blob');
+      return BBS.pdf(bbPages(), bbInfo(), onProgress);
     }
-    // In biên bản: in đủ mọi trang (mỗi biên bản 1 trang A4)
+    // In biên bản: in đủ mọi trang (mỗi trang 1 tờ A4, ký ở trang cuối)
     async function bbPrint(){
       if (!BB.codes.length){ toast('Chưa có mã nào để in biên bản.'); return; }
       if (!(await bbGuard('print'))) return;
       let root = $('bb-print-root');
       if (!root){ root = document.createElement('div'); root.id = 'bb-print-root'; document.body.appendChild(root); }
       const info = bbInfo();
-      root.innerHTML = bbPages().map(p => '<div class="bb-pp"><div class="bb-sheet clean">' + bbSheetHTML(p, info, true) + '</div></div>').join('');
+      root.innerHTML = BBS.printHTML(bbPages(), info);
       document.body.classList.add('print-bb');
       const done = () => { document.body.classList.remove('print-bb'); root.innerHTML = ''; window.removeEventListener('afterprint', done); };
       window.addEventListener('afterprint', done);
@@ -5164,11 +5506,12 @@
         const r = await dpCall('dpAdminInfo', DP.pin);
         if (!r.ok && r.needPin){ DP.ok = false; DP.needPin = true; dpGate('pin', DP.pin ? (r.msg || 'Mã PIN không đúng.') : '', r.khoa); return; }
         DP.ok = true; DP.needPin = !!r.needPin;
-        DP.link = r.link || ''; DP.gh = r.gh || {}; DP.sheetUrl = r.sheetUrl || ''; DP.keepDays = r.keepDays || 7; DP.lastClean = r.lastClean || 0;
+        DP.link = r.link || ''; DP.exec = r.exec || ''; DP.gh = r.gh || {}; DP.sheetUrl = r.sheetUrl || ''; DP.keepDays = r.keepDays || 7; DP.lastClean = r.lastClean || 0;
         DP.lists = r.lists || DP.lists;
         if (r.now) DP.skew = r.now - Date.now();
         dpGate('');
         dpRenderLink(); dpRenderLists(); dpRenderInfo();
+        if (DP.sub !== 'dp') apOnSub(DP.sub);
         await dpSync(true);
       }catch(err){
         dpGate('err', err.message);
@@ -5184,7 +5527,7 @@
         const full = force === true || DP.polls % 6 === 0;
         const r = await dpCall('dpDongBo', DP.pin, full ? '' : DP.ver);
         if (r.now) DP.skew = r.now - Date.now();
-        if (r.changed){ DP.ver = r.ver; dpMerge(r.rows || []); }
+        if (r.changed){ DP.ver = r.ver; dpMerge(r.rows || []); apSyncCounts(r.lichCho, r.bbMoi); }
         DP.lastSync = Date.now();
         dpSyncUI('ok');
       }catch(err){
@@ -5432,9 +5775,10 @@
       dpRenderBulk();
     }
     function dpBadge(n){
+      const c0 = $('bt-cnt'); if (c0){ c0.hidden = !n; c0.textContent = n; }
+      n += AP.lichCho || 0;   // + đăng ký lịch chờ duyệt
       const b = $('nav-bt-badge');
       if (b){ b.hidden = !n; b.textContent = n > 99 ? '99+' : n; }
-      const c = $('bt-cnt'); if (c){ c.hidden = !n; c.textContent = n; }
       const base = document.title.replace(/^\(\d+\+?\)\s*/, '');
       document.title = n ? '(' + n + ') ' + base : base;
     }
@@ -5800,13 +6144,14 @@
 
     /* ---------- tab con ---------- */
     function btSub(k){
-      DP.sub = k === 'lich' ? 'lich' : 'dp';
-      document.querySelectorAll('[data-bt]').forEach(b => b.classList.toggle('active', b.dataset.bt === DP.sub));
-      $('bt-dp').hidden = DP.sub !== 'dp';
-      $('bt-lich').hidden = DP.sub !== 'lich';
+      DP.sub = ['dp', 'lich', 'bbt', 'app'].indexOf(k) >= 0 ? k : 'dp';
+      document.querySelectorAll('[data-bt]').forEach(b => { const on = b.dataset.bt === DP.sub; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      ['dp', 'lich', 'bbt', 'app'].forEach(x => { $('bt-' + x).hidden = x !== DP.sub; });
+      if (DP.sub !== 'dp') apOnSub(DP.sub);
     }
     function dpOnShow(){
       dpStart();
+      if (DP.sub !== 'dp') apOnSub(DP.sub);
       if (DP.ok && Date.now() - DP.lastSync > 8000) dpSync(false); else dpSchedule();
       dpRender();
     }
@@ -5816,6 +6161,463 @@
         document.querySelectorAll('.dp-gh .dp-dl, .dp-tile .dp-dl').forEach(el => { const d = dpDeadline(); el.className = 'dp-dl ' + d.c; el.innerHTML = '<i class="fa-regular fa-clock"></i> ' + d.t; });
       }
     }, 30000);
+
+    /* ============================================================
+       QUẢN LÍ BƯU TÁ — LỊCH LÀM VIỆC, BIÊN BẢN BƯU TÁ, QUYỀN & THÔNG BÁO (phía admin)
+       Dữ liệu ở các sheet "Lịch làm việc", "Đăng ký lịch", "Thông báo", "Biên bản bưu tá"
+       ============================================================ */
+    const AP_CA = { cn:'Cả ngày', s:'Sáng', c:'Chiều', n:'Nghỉ' };
+    const AP_CYCLE = ['', 'cn', 's', 'c', 'n'];
+    const AP_DK = { nghi:'Xin nghỉ cả ngày', nghi_s:'Xin nghỉ buổi sáng', nghi_c:'Xin nghỉ buổi chiều', ca_cn:'Đổi sang làm cả ngày', ca_s:'Đổi sang ca sáng', ca_c:'Đổi sang ca chiều' };
+    const AP_TT = { cho:{ n:'Chờ duyệt', c:'b-warn' }, duyet:{ n:'Đã duyệt', c:'b-ok' }, tuchoi:{ n:'Từ chối', c:'b-err' } };
+    const AP_QUYEN = [
+      { k:'dp',       n:'Điều phối',              d:'Bưu tá gửi mã đơn / ảnh để admin duyệt và điều phối.', ic:'fa-paper-plane' },
+      { k:'bb',       n:'Tạo biên bản',           d:'Bưu tá quét mã, xuất PDF biên bản trên điện thoại; bản sao gửi về admin.', ic:'fa-file-signature' },
+      { k:'lich_dk',  n:'Đăng ký lịch làm',       d:'Bưu tá xin nghỉ / đổi ca — admin duyệt mới vào lịch.', ic:'fa-calendar-plus' },
+      { k:'lich_xem', n:'Xem lịch & thông báo lịch', d:'Bưu tá xem lịch tuần đã công bố và nhận thông báo khi công bố lịch.', ic:'fa-calendar-days' }
+    ];
+    const AP = { tuan:'', d:null, rows:[], dirty:false, brush:'cycle', dkF:'cho', sel:new Set(), bbt:[], bbtAt:0, busy:false, lichCho:0, bbMoi:0, mau:[] };
+    const apPad = n => String(n).padStart(2, '0');
+    function apAdd(s, n){ const m = s.split('-').map(Number); const d = new Date(Date.UTC(m[0], m[1] - 1, m[2] + n)); return d.getUTCFullYear() + '-' + apPad(d.getUTCMonth() + 1) + '-' + apPad(d.getUTCDate()); }
+    const apDM = s => { const m = String(s || '').split('-'); return m.length === 3 ? m[2] + '/' + m[1] : String(s || ''); };
+    const apThu = s => { const m = s.split('-').map(Number); return ['CN','T2','T3','T4','T5','T6','T7'][new Date(Date.UTC(m[0], m[1] - 1, m[2])).getUTCDay()]; };
+    const apNorm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+    // Hộp xác nhận dùng chung trong tiện ích admin
+    function askConfirm(title, text, okLabel, danger){
+      return new Promise(res => {
+        const box = $('ap-cfm');
+        $('ap-cfm-t').textContent = title; $('ap-cfm-p').textContent = text || '';
+        const ok = $('ap-cfm-ok');
+        ok.textContent = okLabel || 'Đồng ý';
+        ok.className = 'btn ' + (danger === false ? 'btn-primary' : 'btn-danger');
+        box.hidden = false;
+        const done = v => { box.hidden = true; ok.onclick = $('ap-cfm-no').onclick = null; document.removeEventListener('keydown', esc1, true); res(v); };
+        const esc1 = e => { if (e.key === 'Escape'){ e.stopPropagation(); done(false); } };
+        document.addEventListener('keydown', esc1, true);
+        ok.onclick = () => done(true); $('ap-cfm-no').onclick = () => done(false);
+        setTimeout(() => ok.focus(), 30);
+      });
+    }
+    // Hỏi ghi chú / lý do (dùng hộp lý do của điều phối)
+    function apAsk(title, p, quick, okLabel, okCls){
+      return new Promise(res => {
+        $('dp-ask-title').innerHTML = title;
+        $('dp-ask-p').textContent = p;
+        $('dp-ask-in').value = '';
+        $('dp-ask-quick').innerHTML = (quick || []).map(t => '<button type="button" onclick="$(\'dp-ask-in\').value=this.textContent">' + esc(t) + '</button>').join('');
+        const ok = $('dp-ask-ok'), old = ok.innerHTML, oldCls = ok.className;
+        ok.innerHTML = okLabel || old; ok.className = 'btn ' + (okCls || 'btn-danger');
+        $('dp-ask').hidden = false;
+        setTimeout(() => $('dp-ask-in').focus(), 50);
+        DP.askRes = v => { ok.innerHTML = '<i class="fa-solid fa-ban"></i> Từ chối'; ok.className = oldCls; res(v); };
+      });
+    }
+
+    /* ---------- cổng: cần PIN / chưa nối ---------- */
+    function apReady(pane){
+      const g = $('ap-gate-' + pane), main = $('ap-' + pane + '-main');
+      if (!HAS_GAS){
+        g.innerHTML = '<div class="card dp-gate"><div class="eico"><i class="fa-solid fa-plug-circle-xmark"></i></div><h3>Cần mở bằng link web app</h3><p>Phần này lưu dữ liệu trên Google Sheet nên chỉ chạy khi mở trang bằng link triển khai Apps Script (hoặc bản GitHub đã nối máy chủ).</p></div>';
+        main.hidden = true; return false;
+      }
+      if (!DP.ok){
+        g.innerHTML = DP.needPin ? '<div class="card dp-gate"><div class="eico"><i class="fa-solid fa-lock"></i></div><h3>Cần mở khóa bằng mã PIN</h3><p>Nhập mã PIN quản trị ở mục Điều phối trước.</p><button class="btn btn-primary" onclick="btSub(\'dp\')"><i class="fa-solid fa-unlock"></i> Nhập PIN</button></div>'
+          : '<div class="dp-skel"><i></i><i></i><i></i></div>';
+        main.hidden = true; return false;
+      }
+      g.innerHTML = ''; main.hidden = false; return true;
+    }
+
+    /* ---------- tải dữ liệu lịch (kèm đăng ký, thông báo, quyền, biên bản mặc định) ---------- */
+    async function apLoad(tuan, quiet){
+      if (!DP.ok || AP.busy) return;
+      AP.busy = true;
+      try{
+        const r = await dpCall('apLichAdmin', DP.pin, tuan || '');
+        AP.d = r; AP.tuan = r.tuan; AP.dirty = false; AP.sel.clear();
+        AP.rows = (r.rows || []).map(x => ({ ten:x.ten, d:x.d.slice(0, 7), gc:x.gc || '' }));
+        // tuần chưa xếp: hiện sẵn danh sách bưu tá để điền
+        if (!AP.rows.length) (r.roster || []).forEach(n => AP.rows.push({ ten:n, d:['','','','','','',''], gc:'' }));
+        AP.lichCho = (r.dk || []).filter(x => x.tt === 'cho').length;
+        apBadges();
+        apRenderAll();
+      }catch(err){
+        if (!quiet) toast('Không tải được lịch: ' + err.message);
+        if (/DP_PIN|DP_KHOA/.test(err.message)) dpSync(true);
+      }finally{ AP.busy = false; }
+    }
+    function apRenderAll(){
+      if ($('bt-lich') && !$('bt-lich').hidden && apReady('lich')) apRenderLich();
+      if ($('bt-app') && !$('bt-app').hidden && apReady('app')) apRenderApp();
+    }
+
+    /* ---------- lịch tuần ---------- */
+    function apRenderLich(){
+      const r = AP.d; if (!r) return;
+      const ng = r.ngay;
+      $('ap-week-t').textContent = 'Tuần ' + apDM(ng[0]) + ' – ' + apDM(ng[6]) + '/' + ng[6].slice(0, 4);
+      $('ap-week-st').innerHTML = r.pub ? '<span class="badge b-ok"><i class="fa-solid fa-eye"></i> Đã công bố ' + esc(dpWhen(r.pub)) + '</span>' : '<span class="badge b-warn"><i class="fa-solid fa-eye-slash"></i> Chưa công bố — bưu tá chưa thấy</span>';
+      $('ap-week-now').hidden = ng.indexOf(r.homNay) >= 0;
+      $('ap-pub').innerHTML = r.pub ? '<i class="fa-solid fa-bullhorn"></i> Công bố lại (báo bưu tá)' : '<i class="fa-solid fa-bullhorn"></i> Công bố cho bưu tá';
+      $('ap-unpub').hidden = !r.pub;
+      $('ap-maxoff').value = r.meta.maxOff; $('ap-ahead').value = r.meta.ahead;
+      $('ap-roster').innerHTML = (r.roster || []).map(n => '<option value="' + esc(n) + '">').join('');
+      apRenderBrush(); apRenderGrid(); apRenderDk();
+    }
+    function apRenderBrush(){
+      const opts = [['cycle', 'Đổi lần lượt'], ['cn', 'Cả ngày'], ['s', 'Sáng'], ['c', 'Chiều'], ['n', 'Nghỉ'], ['', 'Xóa ô']];
+      $('ap-brush').innerHTML = opts.map(o => '<button type="button" role="radio" class="ap-b' + (o[0] && o[0] !== 'cycle' ? ' ap-v-' + o[0] : '') + (AP.brush === o[0] ? ' on' : '') + '" aria-checked="' + (AP.brush === o[0]) + '" data-b="' + o[0] + '">' + o[1] + '</button>').join('');
+    }
+    $('ap-brush').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (!b) return; AP.brush = b.dataset.b; apRenderBrush(); });
+    // đăng ký đang chờ theo (tên, ngày) để đánh dấu trên lưới
+    function apPendMap(){
+      const m = {};
+      ((AP.d && AP.d.dk) || []).forEach(x => { if (x.tt === 'cho') (m[apNorm(x.ten) + '|' + x.ngay] = m[apNorm(x.ten) + '|' + x.ngay] || []).push(AP_DK[x.loai] || x.loai); });
+      return m;
+    }
+    function apRenderGrid(){
+      const r = AP.d, ng = r.ngay, max = r.meta.maxOff || 0, pend = apPendMap();
+      let h = '<thead><tr><th class="nm">Bưu tá</th>' + ng.map(s => '<th class="' + (s === r.homNay ? 'td' : '') + '">' + apThu(s) + '<small>' + apDM(s) + '</small></th>').join('') + '<th class="gc">Ghi chú</th><th class="ac"></th></tr></thead><tbody>';
+      if (!AP.rows.length) h += '<tr><td colspan="10" class="ap-empty">Chưa có bưu tá trong lịch tuần này — thêm tên ở ô bên dưới (hoặc lưu Danh sách bưu tá ở mục Điều phối → Gợi ý).</td></tr>';
+      AP.rows.forEach((row, i) => {
+        h += '<tr><td class="nm" title="' + esc(row.ten) + '">' + esc(row.ten) + '</td>';
+        for (let j = 0; j < 7; j++){
+          const v = row.d[j] || '', p = pend[apNorm(row.ten) + '|' + ng[j]];
+          h += '<td class="' + (ng[j] === r.homNay ? 'td' : '') + '"><button type="button" class="ap-c ap-v-' + (v || 'x') + (p ? ' req' : '') + '" data-r="' + i + '" data-j="' + j + '"' +
+               (p ? ' title="Đang chờ duyệt: ' + esc(p.join(', ')) + '"' : '') + ' aria-label="' + esc(row.ten) + ' ' + apThu(ng[j]) + ' ' + apDM(ng[j]) + ': ' + (AP_CA[v] || 'trống') + '">' + (AP_CA[v] || '—') + '</button></td>';
+        }
+        h += '<td class="gc"><input class="ap-gc" data-r="' + i + '" maxlength="120" value="' + esc(row.gc) + '" placeholder="—"></td>' +
+             '<td class="ac"><button type="button" class="ap-ib" data-fill="' + i + '" title="Điền cả tuần theo lựa chọn đang chọn" aria-label="Điền cả tuần"><i class="fa-solid fa-fill-drip"></i></button>' +
+             '<button type="button" class="ap-ib" data-del="' + i + '" title="Bỏ khỏi lịch tuần này" aria-label="Bỏ ' + esc(row.ten) + '"><i class="fa-solid fa-xmark"></i></button></td></tr>';
+      });
+      // tổng theo ngày
+      const lam = j => AP.rows.filter(x => x.d[j] && x.d[j] !== 'n').length, nghi = j => AP.rows.filter(x => x.d[j] === 'n').length;
+      h += '</tbody><tfoot><tr><td class="nm">Đi làm</td>' + ng.map((s, j) => '<td>' + lam(j) + '</td>').join('') + '<td colspan="2"></td></tr>' +
+           '<tr><td class="nm">Nghỉ' + (max ? ' <small>(tối đa ' + max + ')</small>' : '') + '</td>' + ng.map((s, j) => { const n = nghi(j); return '<td class="' + (max && n > max ? 'over' : '') + '">' + n + '</td>'; }).join('') + '<td colspan="2"></td></tr></tfoot>';
+      $('ap-grid').innerHTML = h;
+      $('ap-dirty').hidden = !AP.dirty;
+      $('ap-save').classList.toggle('pulse', AP.dirty);
+    }
+    $('ap-grid').addEventListener('click', e => {
+      const c = e.target.closest('button.ap-c');
+      if (c){
+        const row = AP.rows[Number(c.dataset.r)], j = Number(c.dataset.j);
+        if (!row) return;
+        row.d[j] = AP.brush === 'cycle' ? AP_CYCLE[(AP_CYCLE.indexOf(row.d[j] || '') + 1) % AP_CYCLE.length] : AP.brush;
+        apDirty(); return;
+      }
+      const f = e.target.closest('button[data-fill]');
+      if (f){ const row = AP.rows[Number(f.dataset.fill)]; const v = AP.brush === 'cycle' ? 'cn' : AP.brush; row.d = row.d.map(() => v); apDirty(); return; }
+      const d = e.target.closest('button[data-del]');
+      if (d){
+        const i = Number(d.dataset.del), row = AP.rows[i];
+        if (row.d.some(Boolean)){ askConfirm('Bỏ ' + row.ten + ' khỏi lịch tuần này?', 'Ca đã xếp của người này trong tuần sẽ bị xóa khi bấm Lưu lịch.', 'Bỏ khỏi lịch').then(ok => { if (ok){ AP.rows.splice(i, 1); apDirty(); } }); }
+        else{ AP.rows.splice(i, 1); apDirty(); }
+      }
+    });
+    $('ap-grid').addEventListener('input', e => { const g = e.target.closest('input.ap-gc'); if (g){ AP.rows[Number(g.dataset.r)].gc = g.value; AP.dirty = true; $('ap-dirty').hidden = false; $('ap-save').classList.add('pulse'); } });
+    function apDirty(){ AP.dirty = true; apRenderGrid(); }
+    function apAddRow(e){
+      e.preventDefault();
+      const v = $('ap-add-in').value.trim().replace(/\s+/g, ' ');
+      if (!v) return;
+      if (AP.rows.some(x => apNorm(x.ten) === apNorm(v))){ toast(v + ' đã có trong lịch tuần này'); return; }
+      AP.rows.push({ ten:v.slice(0, 60), d:['','','','','','',''], gc:'' });
+      $('ap-add-in').value = ''; apDirty();
+    }
+    async function apWeek(delta){
+      if (!AP.d) return;
+      if (AP.dirty && !(await askConfirm('Bỏ thay đổi chưa lưu?', 'Lịch tuần này có thay đổi chưa lưu.', 'Bỏ thay đổi'))) return;
+      apLoad(delta ? apAdd(AP.tuan, delta) : AP.d.homNay);
+    }
+    async function apSave(quiet){
+      if (!AP.d) return false;
+      const rows = AP.rows.filter(x => x.d.some(Boolean) || x.gc.trim());
+      try{
+        await dpCall('apLichLuu', DP.pin, AP.tuan, rows);
+        AP.dirty = false;
+        if (!quiet){ sfx('done'); toast('Đã lưu lịch tuần ' + apDM(AP.d.ngay[0]) + ' – ' + apDM(AP.d.ngay[6]) + (AP.d.pub ? ' · bưu tá thấy ngay' : ' · chưa công bố')); }
+        await apLoad(AP.tuan, true);
+        return true;
+      }catch(err){ sfx('err'); toast('Không lưu được: ' + err.message); return false; }
+    }
+    async function apPublish(an){
+      if (!AP.d) return;
+      if (!an && AP.dirty && !(await apSave(true))) return;
+      if (an && !(await askConfirm('Thôi công bố lịch tuần này?', 'Bưu tá sẽ không thấy lịch tuần này nữa cho tới khi công bố lại.', 'Thôi công bố'))) return;
+      let ghiChu = '';
+      if (!an){
+        const v = await apAsk('<i class="fa-solid fa-bullhorn" style="color:var(--blue)"></i> Công bố lịch tuần ' + apDM(AP.d.ngay[0]) + ' – ' + apDM(AP.d.ngay[6]),
+          'Bưu tá nhận thông báo kèm lời nhắn dưới đây (để trống = câu mặc định).', ['Lịch tuần mới đã có, mọi người xem ca của mình.', 'Có thay đổi ca, mọi người xem lại lịch.'], '<i class="fa-solid fa-bullhorn"></i> Công bố', 'btn-success');
+        if (v === null) return;
+        ghiChu = String(v).trim();
+      }
+      try{
+        await dpCall('apLichCongBo', DP.pin, AP.tuan, ghiChu, !!an);
+        sfx('done'); toast(an ? 'Đã thôi công bố lịch tuần này' : 'Đã công bố — bưu tá nhận thông báo lịch mới');
+        apLoad(AP.tuan, true);
+      }catch(err){ sfx('err'); toast('Không công bố được: ' + err.message); }
+    }
+    async function apCopyPrev(){
+      if (!AP.d) return;
+      if (AP.rows.some(x => x.d.some(Boolean)) && !(await askConfirm('Chép lịch tuần trước?', 'Ca của những người có trong lịch tuần trước sẽ ghi đè lên tuần này (chưa lưu cho tới khi bấm Lưu lịch).', 'Chép', false))) return;
+      try{
+        const prev = await dpCall('apLichAdmin', DP.pin, apAdd(AP.tuan, -7));
+        if (!prev.rows || !prev.rows.length){ toast('Tuần trước chưa có lịch.'); return; }
+        prev.rows.forEach(p => {
+          const cur = AP.rows.find(x => apNorm(x.ten) === apNorm(p.ten));
+          if (cur){ cur.d = p.d.slice(0, 7); cur.gc = p.gc || cur.gc; }
+          else AP.rows.push({ ten:p.ten, d:p.d.slice(0, 7), gc:p.gc || '' });
+        });
+        apDirty(); toast('Đã chép ' + prev.rows.length + ' người từ tuần trước — kiểm tra rồi bấm Lưu lịch');
+      }catch(err){ toast('Không chép được: ' + err.message); }
+    }
+    async function apSaveRule(){
+      try{
+        const r = await dpCall('apLichCaiDat', DP.pin, { maxOff:Number($('ap-maxoff').value) || 0, ahead:Number($('ap-ahead').value) || 14 });
+        AP.d.meta = { maxOff:r.maxOff, ahead:r.ahead };
+        $('ap-maxoff').value = r.maxOff; $('ap-ahead').value = r.ahead;
+        apRenderGrid(); sfx('done'); toast('Đã lưu: ' + (r.maxOff ? 'tối đa ' + r.maxOff + ' người nghỉ/ngày' : 'không giới hạn số người nghỉ') + ' · đăng ký trước ' + r.ahead + ' ngày');
+      }catch(err){ toast('Không lưu được: ' + err.message); }
+    }
+
+    /* ---------- đăng ký nghỉ / đổi ca ---------- */
+    function apDkF(f){ AP.dkF = f; AP.sel.clear(); document.querySelectorAll('[data-dkf]').forEach(b => b.classList.toggle('active', b.dataset.dkf === f)); apRenderDk(); }
+    function apRenderDk(){
+      const all = (AP.d && AP.d.dk) || [], cho = all.filter(x => x.tt === 'cho');
+      $('ap-dk-cnt').textContent = cho.length;
+      const list = AP.dkF === 'cho' ? cho : all.filter(x => x.tt !== 'cho');
+      const box = $('ap-dk-list');
+      if (!list.length){
+        box.innerHTML = '<div class="empty"><div class="eico"><i class="fa-regular fa-calendar-check"></i></div><b>' + (AP.dkF === 'cho' ? 'Không có đăng ký nào chờ duyệt' : 'Chưa có đăng ký đã xử lý') + '</b>Bưu tá xin nghỉ / đổi ca trong app; đăng ký mới hiện ở đây kèm âm báo.</div>';
+      }else{
+        box.innerHTML = list.map(x => {
+          const T = AP_TT[x.tt] || AP_TT.cho, sel = AP.sel.has(x.id);
+          return '<div class="ap-dk' + (sel ? ' sel' : '') + '">' +
+            (x.tt === 'cho' ? '<label class="ap-ck"><input type="checkbox" data-dksel="' + esc(x.id) + '"' + (sel ? ' checked' : '') + ' aria-label="Chọn"></label>' : '') +
+            '<div class="ap-dk-day"><b>' + apThu(x.ngay) + '</b><span>' + apDM(x.ngay) + '</span></div>' +
+            '<div class="ap-dk-b"><div><b>' + esc(x.ten) + '</b> · ' + esc(AP_DK[x.loai] || x.loai) + ' <span class="badge ' + T.c + '">' + T.n + '</span></div>' +
+            '<div class="hint">Gửi ' + esc(dpWhen(x.t)) + (x.sdt ? ' · ' + esc(x.sdt) : '') + (x.lydo ? ' · Lý do: ' + esc(x.lydo) : '') + (x.gcxl ? ' · Ghi chú: ' + esc(x.gcxl) : '') + '</div></div>' +
+            '<div class="ap-dk-a">' + (x.tt === 'cho' ? '<button type="button" class="btn btn-primary btn-sm" data-dk="' + esc(x.id) + '" data-act="duyet"><i class="fa-solid fa-check"></i> Duyệt</button><button type="button" class="btn btn-secondary btn-sm" data-dk="' + esc(x.id) + '" data-act="tuchoi"><i class="fa-solid fa-ban"></i> Từ chối</button>'
+              : '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-dk="' + esc(x.id) + '" data-act="cho" title="Đưa về chờ duyệt" aria-label="Đưa về chờ duyệt"><i class="fa-solid fa-rotate-left"></i></button>') + '</div></div>';
+        }).join('');
+      }
+      $('ap-dk-bulk').hidden = !AP.sel.size;
+      $('ap-dk-bulk-t').textContent = AP.sel.size + ' đăng ký đã chọn';
+    }
+    $('ap-dk-list').addEventListener('click', e => {
+      const b = e.target.closest('button[data-dk]');
+      if (b) apDkAct(b.dataset.dk, b.dataset.act);
+    });
+    $('ap-dk-list').addEventListener('change', e => {
+      const c = e.target.closest('input[data-dksel]'); if (!c) return;
+      if (c.checked) AP.sel.add(c.dataset.dksel); else AP.sel.delete(c.dataset.dksel);
+      apRenderDk();
+    });
+    async function apDkAct(id, act){
+      const ids = id ? [id] : [...AP.sel];
+      if (!ids.length) return;
+      let note;
+      if (act === 'tuchoi'){
+        const v = await apAsk('<i class="fa-solid fa-ban" style="color:var(--err)"></i> Từ chối ' + ids.length + ' đăng ký', 'Bưu tá sẽ thấy “Từ chối” và lý do bạn nhập.',
+          ['Thiếu người ngày này', 'Đã đủ người nghỉ', 'Liên hệ admin để trao đổi'], '<i class="fa-solid fa-ban"></i> Từ chối');
+        if (v === null) return;
+        note = String(v).trim();
+      }
+      if (AP.dirty && act === 'duyet' && !(await askConfirm('Lưu lịch trước khi duyệt?', 'Duyệt sẽ ghi vào lịch trên máy chủ và tải lại lưới — thay đổi chưa lưu sẽ mất. Bấm Lưu lịch trước nếu cần giữ.', 'Vẫn duyệt'))) return;
+      try{
+        const r = await dpCall('apLichDuyet', DP.pin, ids, act, note);
+        AP.sel.clear();
+        sfx(act === 'tuchoi' ? 'warn' : 'done');
+        toast(act === 'duyet' ? 'Đã duyệt ' + r.n + ' đăng ký' + (r.apDung ? ' · đã ghi vào lịch' : '') : (act === 'tuchoi' ? 'Đã từ chối ' + r.n + ' đăng ký' : 'Đã đưa về chờ duyệt'));
+        await apLoad(AP.tuan, true);
+      }catch(err){ sfx('err'); toast('Không thực hiện được: ' + err.message); }
+    }
+
+    /* ---------- biên bản bưu tá gửi về ---------- */
+    async function apBbtLoad(force){
+      if (!apReady('bbt')) return;
+      if (!force && Date.now() - AP.bbtAt < 20000 && AP.bbtAt) { apBbtRender(); return; }
+      if (!AP.bbtAt) $('ap-bbt-list').innerHTML = '<div class="dp-skel"><i></i><i></i></div>';
+      try{
+        const r = await dpCall('apBbDs', DP.pin);
+        AP.bbt = r.rows || []; AP.bbtAt = Date.now();
+        apBbtRender();
+      }catch(err){ $('ap-bbt-list').innerHTML = '<div class="empty"><b>Không tải được</b>' + esc(err.message) + '</div>'; }
+    }
+    function apBbtRender(){
+      const q = apNorm($('ap-bbt-q').value), all = AP.bbt;
+      const list = q ? all.filter(r => apNorm([r.id, r.ten, r.sdt, r.bName, r.kho, r.addr].join(' ')).indexOf(q) >= 0 || r.ma.some(c => c.toLowerCase().indexOf(q) >= 0)) : all;
+      $('ap-bbt-sum').textContent = all.length ? '· ' + fmt(all.length) + ' biên bản, ' + fmt(all.reduce((s, r) => s + r.so, 0)) + ' mã' : '';
+      if (!list.length){
+        $('ap-bbt-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-regular fa-file-lines"></i></div><b>' + (all.length ? 'Không có biên bản khớp tìm kiếm' : 'Chưa có biên bản nào') + '</b>' + (all.length ? '' : 'Khi bưu tá xuất PDF biên bản trên app, bản sao sẽ hiện ở đây.') + '</div>';
+        return;
+      }
+      $('ap-bbt-list').innerHTML = list.map(r => {
+        const pg = Math.max(1, Math.ceil(r.so / 124));
+        return '<div class="ap-bbt"><div class="ap-bbt-n"><b>' + fmt(r.so) + '</b><span>mã</span><span>' + pg + ' trang</span></div>' +
+          '<div class="ap-bbt-b"><div><b>' + esc(r.ten) + '</b> → ' + esc(r.bName || '(chưa ghi bên nhận)') + (r.kho ? ' <span class="hint">· ' + esc(r.kho) + '</span>' : '') + '</div>' +
+          '<div class="hint">#' + esc(r.id) + ' · gửi ' + esc(dpWhen(r.t)) + ' · biên bản ngày ' + esc(apDM(r.ngay)) + (r.sdt ? ' · ' + esc(r.sdt) : '') + '</div>' +
+          '<div class="ap-bbt-codes mono">' + esc(r.ma.slice(0, 6).join(', ')) + (r.ma.length > 6 ? ' …' : '') + '</div></div>' +
+          '<div class="ap-dk-a"><button type="button" class="btn btn-primary btn-sm" data-bbo="' + esc(r.id) + '"><i class="fa-solid fa-file-export"></i> Mở để in / xuất</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-bbc="' + esc(r.id) + '" title="Sao chép mã" aria-label="Sao chép mã"><i class="fa-solid fa-copy"></i></button>' +
+          '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-bbx="' + esc(r.id) + '" title="Xóa" aria-label="Xóa biên bản"><i class="fa-solid fa-trash-can"></i></button></div></div>';
+      }).join('');
+    }
+    $('ap-bbt-list').addEventListener('click', async e => {
+      const b = e.target.closest('button[data-bbo],button[data-bbc],button[data-bbx]'); if (!b) return;
+      const r = AP.bbt.find(x => x.id === (b.dataset.bbo || b.dataset.bbc || b.dataset.bbx)); if (!r) return;
+      if (b.dataset.bbc){ copyWithToast(r.ma.join('\n'), 'Đã sao chép ' + fmt(r.ma.length) + ' mã'); return; }
+      if (b.dataset.bbx){
+        if (!(await askConfirm('Xóa bản sao biên bản #' + r.id + '?', 'Chỉ xóa bản lưu ở đây; PDF bưu tá đã tải về máy không ảnh hưởng.', 'Xóa'))) return;
+        try{ await dpCall('apBbXoa', DP.pin, [r.id]); toast('Đã xóa #' + r.id); apBbtLoad(true); }catch(err){ toast('Không xóa được: ' + err.message); }
+        return;
+      }
+      apBbtOpen(r);
+    });
+    // Đưa biên bản bưu tá vào mục Tạo Biên Bản Bàn Giao (in / PDF / Excel đúng mẫu)
+    async function apBbtOpen(r){
+      if (typeof bbRefresh !== 'function'){ toast('Không mở được mục biên bản.'); return; }
+      if (BB.codes.length && !(await askConfirm('Thay biên bản đang làm?', 'Mục Tạo Biên Bản đang có ' + fmt(BB.codes.length) + ' mã — sẽ thay bằng biên bản #' + r.id + ' (bấm Hoàn tác ở đó để lấy lại).', 'Thay', false))) return;
+      bbSnap();
+      BB.codes = r.ma.slice(); BB.page = 0; BB.newFrom = -1;
+      const set = (id, v) => { const el = $(id); if (el) el.value = v || ''; };
+      set('bb-date', r.ngay); set('bb-sender', r.ten); set('bb-b-name', r.bName); set('bb-b-role', r.bRole); set('bb-kho', r.kho); set('bb-addr', r.addr);
+      const t = BB_TPL.btm;
+      BB.tpl = t && t.bName === r.bName && t.kho === r.kho && t.addr === r.addr ? 'btm' : 'blank';
+      if (typeof bbSyncTplUI === 'function') bbSyncTplUI();
+      bbRefresh(); bbInfoChanged();
+      switchTab('tab-bienban');
+      toast('Đã mở biên bản #' + r.id + ' (' + fmt(r.so) + ' mã) — in hoặc xuất PDF / Excel');
+    }
+
+    /* ---------- quyền, thông báo, biên bản mặc định ---------- */
+    function apRenderApp(){
+      const d = AP.d; if (!d) return;
+      const q = d.quyen || {};
+      $('ap-perm').innerHTML = AP_QUYEN.map(x => '<label class="ap-sw"><span class="ic"><i class="fa-solid ' + x.ic + '"></i></span><span class="tx"><b>' + x.n + '</b><span class="hint">' + x.d + '</span></span>' +
+        '<input type="checkbox" role="switch" data-q="' + x.k + '"' + (q[x.k] !== false ? ' checked' : '') + '><i class="tg" aria-hidden="true"></i></label>').join('');
+      const tb = d.tb || [];
+      $('ap-tb-list').innerHTML = tb.length ? '<div class="ap-tb-h">Đã gửi (30 ngày)</div>' + tb.map(x => '<div class="ap-tb"><span class="ic' + (x.loai === 'lich' ? ' l' : '') + '"><i class="fa-solid ' + (x.loai === 'lich' ? 'fa-calendar-check' : 'fa-bullhorn') + '"></i></span>' +
+        '<div class="tx"><b>' + esc(x.tieuDe) + '</b><span class="hint">' + esc(dpWhen(x.t)) + (x.noiDung ? ' · ' + esc(x.noiDung.slice(0, 140)) : '') + '</span></div>' +
+        '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-tbx="' + esc(x.id) + '" title="Xóa thông báo" aria-label="Xóa thông báo"><i class="fa-solid fa-trash-can"></i></button></div>').join('') : '';
+      const b = d.bbMacDinh || {}, chua = !b.bcCode && !b.bcName && !(b.mau || []).length;
+      $('ap-bc-code').value = b.bcCode || (chua ? '024K05' : '');
+      $('ap-bc-name').value = b.bcName || (chua ? 'HNI YÊN NGHĨA' : '');
+      $('ap-place').value = b.place || 'Hà Nội';
+      AP.mau = (b.mau && b.mau.length ? b.mau : (chua && BB_TPL.btm ? [{ bName:BB_TPL.btm.bName, bRole:BB_TPL.btm.bRole, kho:BB_TPL.btm.kho, addr:BB_TPL.btm.addr }] : [])).map(m => Object.assign({ bName:'', bRole:'', kho:'', addr:'' }, m));
+      apRenderMau();
+    }
+    $('ap-perm').addEventListener('change', async e => {
+      const c = e.target.closest('input[data-q]'); if (!c) return;
+      const q = {}; document.querySelectorAll('#ap-perm input[data-q]').forEach(x => { q[x.dataset.q] = x.checked; });
+      const x = AP_QUYEN.find(y => y.k === c.dataset.q);
+      try{
+        const r = await dpCall('apLuuQuyen', DP.pin, q);
+        AP.d.quyen = r; sfx('tap');
+        toast((c.checked ? 'Đã bật ' : 'Đã tắt ') + x.n + ' cho tất cả bưu tá');
+      }catch(err){ c.checked = !c.checked; toast('Không lưu được: ' + err.message); }
+    });
+    async function apTbSend(){
+      const t = $('ap-tb-t').value.trim(), n = $('ap-tb-n').value.trim();
+      if (!t && !n){ toast('Nhập tiêu đề hoặc nội dung'); $('ap-tb-t').focus(); return; }
+      try{
+        await dpCall('apTbGui', DP.pin, { tieuDe:t, noiDung:n, loai:'chung' });
+        $('ap-tb-t').value = ''; $('ap-tb-n').value = '';
+        sfx('done'); toast('Đã gửi thông báo cho bưu tá');
+        apLoad(AP.tuan, true);
+      }catch(err){ toast('Không gửi được: ' + err.message); }
+    }
+    $('ap-tb-list').addEventListener('click', async e => {
+      const b = e.target.closest('button[data-tbx]'); if (!b) return;
+      if (!(await askConfirm('Xóa thông báo này?', 'Bưu tá sẽ không thấy thông báo này nữa.', 'Xóa'))) return;
+      try{ await dpCall('apTbXoa', DP.pin, b.dataset.tbx); toast('Đã xóa thông báo'); apLoad(AP.tuan, true); }catch(err){ toast('Không xóa được: ' + err.message); }
+    });
+    function apRenderMau(){
+      $('ap-mau').innerHTML = AP.mau.length ? AP.mau.map((m, i) => '<div class="ap-mau">' +
+        '<input class="field" data-m="' + i + '" data-k="bName" maxlength="80" placeholder="Tên bên nhận" value="' + esc(m.bName) + '">' +
+        '<input class="field" data-m="' + i + '" data-k="bRole" maxlength="40" placeholder="Chức vụ" value="' + esc(m.bRole) + '">' +
+        '<input class="field" data-m="' + i + '" data-k="kho" maxlength="80" placeholder="Kho / nơi nhận" value="' + esc(m.kho) + '">' +
+        '<input class="field" data-m="' + i + '" data-k="addr" maxlength="160" placeholder="Địa chỉ" value="' + esc(m.addr) + '">' +
+        '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-mx="' + i + '" aria-label="Bỏ bên nhận này"><i class="fa-solid fa-xmark"></i></button></div>').join('')
+        : '<p class="hint">Chưa có — bưu tá tự nhập bên nhận khi lập biên bản.</p>';
+    }
+    $('ap-mau').addEventListener('input', e => { const f = e.target.closest('input[data-m]'); if (f) AP.mau[Number(f.dataset.m)][f.dataset.k] = f.value; });
+    $('ap-mau').addEventListener('click', e => { const b = e.target.closest('button[data-mx]'); if (b){ AP.mau.splice(Number(b.dataset.mx), 1); apRenderMau(); } });
+    function apMauAdd(){ if (AP.mau.length >= 12){ toast('Tối đa 12 bên nhận'); return; } AP.mau.push({ bName:'', bRole:'', kho:'', addr:'' }); apRenderMau(); const l = $('ap-mau').querySelectorAll('input[data-k="bName"]'); if (l.length) l[l.length - 1].focus(); }
+    async function apBbSave(){
+      try{
+        const r = await dpCall('apLuuBbMacDinh', DP.pin, { bcCode:$('ap-bc-code').value.trim(), bcName:$('ap-bc-name').value.trim(), place:$('ap-place').value.trim(), mau:AP.mau });
+        AP.d.bbMacDinh = r; AP.mau = r.mau.map(m => Object.assign({}, m)); apRenderMau();
+        sfx('done'); toast('Đã lưu — bưu tá thấy ' + r.mau.length + ' bên nhận chọn nhanh');
+      }catch(err){ toast('Không lưu được: ' + err.message); }
+    }
+
+    /* ---------- tệp cauhinh.js cho bản GitHub (link bưu tá không cần đoạn #s=) ---------- */
+    function apExecUrl(){ const X = window.TIENICH_EXT; return (X && X.exec) || DP.exec || ''; }
+    function apGhBase(){
+      const X = window.TIENICH_EXT;
+      if (X && X.id && X.base) return X.base;
+      const v = ($('dp-l-gh').value || (DP.lists && DP.lists.gh) || '').trim().split('#')[0].split('?')[0].replace(/[^\/]*\.html?$/i, '');
+      return v ? (/\/$/.test(v) ? v : v + '/') : '';
+    }
+    function apGhCfgText(exec){
+      const c0 = String.fromCharCode(47, 42), c1 = String.fromCharCode(42, 47);   // mở / đóng chú thích (không viết thẳng trong mã của trang Apps Script)
+      return c0 + ' Tiện ích công việc — cấu hình bản GitHub Pages (tải từ tiện ích admin ngày ' + new Date().toLocaleDateString('vi-VN') + ')\n' +
+             '   Link web app Apps Script (đuôi /exec) của bưu cục. Có tệp này cạnh index.html thì link cho bưu tá\n' +
+             '   không cần đoạn #s=… nữa. Khi đổi sang bản triển khai mới (link /exec khác): tải lại tệp này và thay trên GitHub. ' + c1 + '\n' +
+             'window.TIENICH_CFG = {\n  exec: "' + exec + '"\n};\n';
+    }
+    function apGhCfgDownload(){
+      const exec = apExecUrl();
+      if (!/\/exec$/.test(exec)){ toast('Chưa biết link web app (/exec): mở trang admin bằng link triển khai rồi thử lại.'); return; }
+      const blob = new Blob([apGhCfgText(exec)], { type:'text/javascript' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'cauhinh.js';
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      $('ap-gh-st').className = 'st';
+      $('ap-gh-st').innerHTML = '<b>Đã tải cauhinh.js</b> — vào kho GitHub → Add file → Upload files → chọn tệp này → Commit. Khoảng 1–2 phút sau bấm “Kiểm tra trên GitHub”.';
+      sfx('done');
+    }
+    async function apGhCfgCheck(){
+      const base = apGhBase(), exec = apExecUrl(), st = $('ap-gh-st');
+      if (!base){ toast('Nhập địa chỉ trang GitHub Pages ở ô trên trước'); $('dp-l-gh').focus(); return; }
+      st.className = 'st'; st.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang kiểm tra ' + esc(base) + 'cauhinh.js ...';
+      try{
+        const r = await fetch(base + 'cauhinh.js?t=' + Date.now(), { cache:'no-store', credentials:'omit' });
+        if (r.status === 404){ st.className = 'st err'; st.innerHTML = '<b>Chưa có cauhinh.js trên GitHub.</b> Bấm “Tải cauhinh.js” rồi đưa tệp lên kho GitHub (cạnh index.html).'; return; }
+        if (!r.ok){ st.className = 'st err'; st.textContent = 'GitHub trả lỗi ' + r.status + '.'; return; }
+        const t = await r.text(), m = t.match(/exec\s*:\s*["']([^"']+)["']/);
+        const got = m ? m[1].trim() : '';
+        if (!got){ st.className = 'st err'; st.innerHTML = '<b>Tệp cauhinh.js chưa đúng định dạng.</b> Tải lại tệp từ đây rồi thay trên GitHub.'; return; }
+        const id = u => { const x = String(u).match(/\/s\/([\w-]{6,200})\/exec/); return x ? x[1] : u; };
+        if (exec && id(got) !== id(exec)){ st.className = 'st err'; st.innerHTML = '<b>cauhinh.js trên GitHub đang trỏ tới bản triển khai khác.</b> Tải tệp mới ở đây rồi thay trên GitHub.'; return; }
+        st.className = 'st ok'; st.innerHTML = '<i class="fa-solid fa-circle-check"></i> <b>cauhinh.js đã có trên GitHub</b>' + (exec ? ' và đúng link máy chủ' : '') + ' — bưu tá mở link trơn ' + esc(base) + 'dieuphoi.html là dùng được.';
+        sfx('done');
+      }catch(err){ st.className = 'st err'; st.textContent = 'Không kiểm tra được (mạng hoặc địa chỉ GitHub sai): ' + err.message; }
+    }
+
+    /* ---------- số việc chờ (từ đồng bộ điều phối) ---------- */
+    function apSyncCounts(lichCho, bbMoi){
+      if (typeof lichCho !== 'number') return;
+      const more = lichCho > AP.lichCho && AP.counted;
+      AP.lichCho = lichCho; AP.bbMoi = bbMoi || 0; AP.counted = true;
+      apBadges();
+      if (more){ if (DP.notify) sfx('ping'); toast('Có đăng ký lịch mới chờ duyệt (' + lichCho + ')'); if (DP.sub === 'lich') apLoad(AP.tuan, true); }
+    }
+    function apBadges(){
+      const a = $('bt-lich-cnt'); if (a){ a.hidden = !AP.lichCho; a.textContent = AP.lichCho; }
+      const b = $('bt-bbt-cnt'); if (b){ b.hidden = !AP.bbMoi; b.textContent = AP.bbMoi; b.title = AP.bbMoi + ' biên bản bưu tá gửi hôm nay'; }
+      dpBadge(DP.rows.filter(r => r.tt === 'cho').length);
+    }
+    function apOnSub(k){
+      if (k === 'lich'){ if (apReady('lich')){ if (!AP.d) apLoad(''); else { apRenderLich(); if (!AP.dirty) apLoad(AP.tuan, true); } } }
+      else if (k === 'app'){ if (apReady('app')){ if (!AP.d) apLoad(''); else apRenderApp(); } }
+      else if (k === 'bbt') apBbtLoad(false);
+    }
+    window.addEventListener('beforeunload', e => { if (AP.dirty){ e.preventDefault(); e.returnValue = ''; } });
 
     // Khởi tạo tab biên bản (bọc try/catch: nếu lỗi ở đây thì các tab khác vẫn chạy bình thường)
     try{ bbRestore(); bbRefresh(); }
