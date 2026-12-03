@@ -15,7 +15,7 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 ## Cài lần đầu
 
-1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 3.14.0 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
+1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 3.15.0 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
    Giữ nguyên: Thực thi bằng **Tôi**, Ai có quyền truy cập **Bất kỳ ai**.
 2. **GitHub:** repository **Public** (ví dụ `tienich`) → Add file → Upload files → kéo **tất cả tệp trong gói** vào → Commit changes.
 3. **Bật Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, thư mục `/ (root)` → Save.
@@ -36,13 +36,13 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 | Trang | Dùng để |
 |---|---|
 | **Điều phối** | Hàng chờ yêu cầu của bưu tá. Chỉ 2 thao tác: **Đã xử lý** và **Từ chối** (bắt buộc ghi lý do, bưu tá thấy lý do). Mỗi người nhận 1 hàng (tên + mã đoạn 3 → điều đi đâu → số mã → các mã). Lọc, xem ảnh, xuất Excel; Tổng hợp có bảng **Theo khu vực** |
-| **Bản đồ** | Vẽ ranh giới khu vực: **vẽ tay** (giữ chuột / ngón tay rê theo ranh giới, thả ra là khép vùng), chạm từng góc, hoặc **Lấy ranh giới có sẵn** (phường / xã từ OpenStreetMap). Đường vẽ tự hút vào góc / cạnh vùng bên cạnh; **Cắt phần chồng** làm 2 vùng khít tuyệt đối (vẽ lấn sang rồi cắt). Nền **Rõ nét / Nền nhạt / OpenStreetMap / Vệ tinh có tên đường**. Lớp **Yêu cầu hôm nay** (yêu cầu có vị trí giao, bấm *Đã xử lý* ngay trên bản đồ). **Sổ địa chỉ** (địa chỉ đã ghim đúng chỗ). Tô màu theo khối lượng hôm nay, điểm hay giao nhận, vị trí bưu cục, **xuất / nhập GeoJSON** |
+| **Bản đồ** | Vẽ ranh giới khu vực: **vẽ tay** (giữ chuột / ngón tay rê theo ranh giới, thả ra là khép vùng), chạm từng góc, hoặc **Lấy ranh giới có sẵn** (phường / xã từ OpenStreetMap). Đường vẽ tự hút vào góc / cạnh vùng bên cạnh; **Cắt phần chồng** làm 2 vùng khít tuyệt đối (vẽ lấn sang rồi cắt). Danh sách báo từng cặp vùng chồng, bấm **Giữ cho …** để vùng kia tự cắt bớt. Nền **Rõ nét / Nền nhạt / OpenStreetMap / Vệ tinh có tên đường**. Lớp **Yêu cầu hôm nay** (yêu cầu có vị trí giao, bấm *Đã xử lý* ngay trên bản đồ). **Sổ địa chỉ** (địa chỉ đã ghim đúng chỗ). Tô màu theo khối lượng hôm nay, điểm hay giao nhận, vị trí bưu cục, **xuất / nhập GeoJSON** |
 | **Lịch làm** | **Xếp lịch tuần**: chọn ca rồi bấm / **kéo chuột** tô nhiều ô, bấm tên thứ tô cả cột, bấm tên người tô cả tuần, **Hoàn tác** (Ctrl+Z), **Tự xếp** (xoay vòng ngày nghỉ, theo quy định), cảnh báo ngày thiếu người ca sáng / chiều. **Thống kê công** theo tháng (bảng chấm công, xuất Excel). **Ca làm & quy định**: giờ / công / màu từng ca, thêm ca riêng (VD Ca tối), số người tối thiểu, ngày hạn chế nghỉ. Duyệt đơn xin nghỉ của bưu tá |
 | **Biên bản** | Bản sao biên bản bưu tá gửi về |
 | **Người dùng** | Chỉ admin thêm người. Họ tên, vị trí, mã đoạn 3, mã NV, khu vực, tuyến; **vai trò & quyền từng người**, **PIN riêng** cho tài khoản quản lý; ai đang dùng app; **Đăng xuất máy**; xuất Excel |
 | **Khu vực** | Tên, mã đoạn 3, các bưu tá phụ trách (1 khu vực nhiều người, 1 người nhiều khu vực); đã vẽ vùng chưa; nhắc bưu tá chưa thuộc khu vực nào |
 | **Thông báo** | Soạn thông báo gửi tới app bưu tá |
-| **Cài đặt** | Link + QR cho bưu tá, gợi ý trên app, bật/tắt chức năng cho mọi người (kể cả Bản đồ), mẫu biên bản, GitHub, dữ liệu |
+| **Cài đặt** | Link + QR cho bưu tá, gợi ý trên app, bật/tắt chức năng cho mọi người (kể cả Bản đồ), mẫu biên bản, GitHub, dữ liệu, **Giao diện & âm báo** (màu chủ đề: Navy & Vàng mặc định, Đỏ J&T, … hoặc màu riêng; phiên bản đang chạy ghi ở đây) |
 
 ### Phân quyền
 

@@ -908,6 +908,18 @@
     .vt-row.on .vt-btn > i{ background:#1D4ED8; color:#fff; }
     .vt-x{ flex:none; width:46px; border-radius:14px; border:1.5px solid var(--line); background:#fff; color:var(--muted); font-size:16px; }
 
+    /* ---- 3.15: bản đồ gọn — thẻ mở thì ẩn hàng chip; màn rộng: chip + thẻ ở cột trái, không che giữa bản đồ ---- */
+    .bd-top{ z-index:650; }
+    .bd-wrap.the-mo .bd-zones{ display:none; }
+    .bd-zones{ padding:0 10px 10px; scroll-padding:0 10px; }
+    .bd-card{ border-top:4px solid var(--sig); }
+    @media (min-width:900px){
+      .bd-bot{ left:12px; right:auto; top:76px; bottom:12px; width:410px; justify-content:flex-end; }
+      .bd-zones{ flex-wrap:wrap; overflow:visible; padding:0 0 10px; }
+      .bd-card{ border-radius:18px; max-height:100%; margin:0; box-shadow:0 18px 40px -18px rgba(15,35,64,.6), 0 0 0 1px rgba(15,35,64,.08); }
+      .bd-fab{ top:12px; }
+    }
+
     /* ================= BẢN ĐỒ — kiểu dùng chung (ghim, nhãn vùng, nút Leaflet) ================= */
     .leaflet-container{ font-family:inherit; background:#E9EEF3; }
     .leaflet-container a{ color:#1D4ED8; }
@@ -949,6 +961,8 @@
     .mdon.cum{ min-width:38px; height:38px; font-size:14px; }
     .mdon i{ font-size:12px; }
     .mpin.so{ background:#0E7490; }
+    /* nhìn xa: chỉ tên vùng (bỏ dòng phụ) cho đỡ rối */
+    .mz-xa .mlab small{ display:none; }
 
     /* =====================================================================
        QUÉT MÃ BẰNG CAMERA — toàn màn hình (điện thoại) / khung giữa (máy tính)
@@ -1415,7 +1429,7 @@
       <div style="margin-top:14px">
         <label class="set"><i class="fa-solid fa-volume-high"></i><span>Âm báo khi quét<small>Bíp khi thêm mã, báo mã trùng</small></span><input type="checkbox" id="me-snd" onchange="setSound(this.checked)"></label>
         <div class="set" id="me-install"><i class="fa-solid fa-mobile-screen"></i><span>Thêm vào màn hình chính<small id="me-install-t"></small></span></div>
-        <div class="set"><i class="fa-solid fa-circle-info"></i><span>Phiên bản 3.14.0<small id="me-mode"></small></span></div>
+        <div class="set"><i class="fa-solid fa-circle-info"></i><span>Phiên bản 3.15.0<small id="me-mode"></small></span></div>
       </div>
       <button type="button" class="btn btn-line btn-block me-out" id="me-out" onclick="meDangXuat()" hidden><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</button>
     </div>
@@ -2204,9 +2218,33 @@
       function ghim(L, ic, mau, cls){
         return L.divIcon({ className:'mpin-w', html:'<span class="mpin ' + (cls || '') + '" style="--c:' + (mau || '#123B68') + '"><i class="fa-solid ' + ic + '"></i></span>', iconSize:[34, 42], iconAnchor:[17, 40], popupAnchor:[0, -36] });
       }
-      // nhãn tên vùng ở giữa vùng
-      function nhan(L, ten, phu, mau){
-        return L.divIcon({ className:'mlab-w', html:'<span class="mlab" style="--c:' + mau + '"><b>' + String(ten).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])) + '</b>' + (phu ? '<small>' + phu + '</small>' : '') + '</span>', iconSize:null });
+      // nhãn tên vùng ở giữa vùng (pr: độ ưu tiên khi nhãn chồng nhau — vùng của mình / vùng lớn giữ lại)
+      function nhan(L, ten, phu, mau, pr){
+        return L.divIcon({ className:'mlab-w', html:'<span class="mlab" data-pr="' + (Number(pr) || 0) + '" style="--c:' + mau + '"><b>' + String(ten).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])) + '</b>' + (phu ? '<small>' + phu + '</small>' : '') + '</span>', iconSize:null });
+      }
+      // Gọn nhãn: nhãn đè lên ghim hoặc nhãn khác → thử dời lên / xuống, không được thì ẩn (nhãn ưu tiên cao đặt trước);
+      // nhìn xa (zoom < 14) chỉ hiện tên vùng. Trả về hàm chạy lại (gọi sau khi vẽ lại các lớp).
+      function gonNhan(map){
+        const el = map.getContainer();
+        const chay = () => {
+          el.classList.toggle('mz-xa', map.getZoom() < 14);
+          const ghimR = Array.from(el.querySelectorAll('.mpin, .mdon')).map(x => x.getBoundingClientRect()).filter(r => r.width);
+          const ls = Array.from(el.querySelectorAll('.mlab')).sort((a, b) => (Number(b.dataset.pr) || 0) - (Number(a.dataset.pr) || 0));
+          const da = [];
+          const de = (r, ds) => ds.some(q => !(r.right < q.left - 3 || r.left > q.right + 3 || r.bottom < q.top - 2 || r.top > q.bottom + 2));
+          ls.forEach(l => {
+            l.style.visibility = ''; l.style.marginTop = '';
+            const r0 = l.getBoundingClientRect(); if (!r0.width) return;
+            const h = r0.height + 14, thu = [0, -h, h, -2 * h, 2 * h], o = d => ({ left:r0.left, right:r0.right, top:r0.top + d, bottom:r0.bottom + d });
+            let lech = thu.find(d => !de(o(d), ghimR.concat(da)));           // tránh cả ghim lẫn nhãn khác
+            if (lech === undefined) lech = thu.find(d => !de(o(d), da));       // không được thì chỉ tránh nhãn khác
+            if (lech === undefined){ l.style.visibility = 'hidden'; return; }
+            if (lech) l.style.marginTop = lech + 'px';
+            da.push({ left:r0.left, right:r0.right, top:r0.top + lech, bottom:r0.bottom + lech });
+          });
+        };
+        map.on('zoomend moveend resize', chay);
+        return chay;
       }
       // vị trí hiện tại của máy (chỉ khi người dùng bấm nút) — trình duyệt sẽ hỏi quyền vị trí
       function viTri(){
@@ -2236,7 +2274,7 @@
         return out;
       }
       return { load, nen, nenCtl, nenMenu, nenTen, NEN, parse, enc, inPoly, areaKm2, center, dist, distPoly, zoneAt, fmtDist, fmtArea, dirUrl, viewUrl, routeUrl, thuTu, fold, ghim, nhan, viTri,
-               simplify, nearSeg, truVung, loadClip, js, MAU, ICON_DIEM, MAC_DINH };
+               simplify, nearSeg, truVung, loadClip, js, gonNhan, MAU, ICON_DIEM, MAC_DINH };
     })();
     /* ================= APP BƯU TÁ — phần chung: máy chủ, hồ sơ, điều hướng, thông báo ================= */
     /* Báo lỗi ngay trên màn hình (nếu có) */
@@ -3921,7 +3959,7 @@
         const toi = bdCuaToi(z);
         z.poly = L.polygon(z.pts, { color:z.mau, weight:toi ? 4 : 2.5, opacity:.95, fillColor:z.mau, fillOpacity:toi ? .22 : .14, interactive:false }).addTo(g);
         const c = MAPC.center(z.pts);
-        if (c) L.marker(c, { icon:MAPC.nhan(L, z.ten, (toi ? 'Vùng của bạn · ' : '') + z.ds.length + ' người', z.mau), interactive:false, keyboard:false, zIndexOffset:-1000 }).addTo(g);
+        if (c) L.marker(c, { icon:MAPC.nhan(L, z.ten, (toi ? 'Vùng của bạn · ' : '') + z.ds.length + ' người', z.mau, (toi ? 1e6 : 0) + MAPC.areaKm2(z.pts) * 1000), interactive:false, keyboard:false, zIndexOffset:-1000 }).addTo(g);
         z.pts.forEach(p => b.push(p));
       });
       (d.diem || []).forEach(p => {
@@ -3936,6 +3974,8 @@
         b.push([bc.lat, bc.lng]);
       }
       if (BD.sel) BD.sel.addTo(g);
+      if (!BD.gon) BD.gon = MAPC.gonNhan(BD.map);
+      setTimeout(BD.gon, 0);
       if (!BD.fit){
         BD.fit = true;
         if (b.length > 1) BD.map.fitBounds(L.latLngBounds(b).pad(0.08), { maxZoom:16 });
@@ -3954,8 +3994,8 @@
     $('bd-zones').addEventListener('click', e => { const b = e.target.closest('[data-bdz]'); if (b) bdVung(b.dataset.bdz); });
     function bdVung(ten){
       const z = BD.zones.find(x => norm(x.ten) === norm(ten)); if (!z) return;
-      BD.map.fitBounds(z.poly.getBounds().pad(0.15), { maxZoom:17 });
       bdTheVung(z);
+      bdVaoKhung(z.poly.getBounds().pad(0.05), 17);
       sfx('tap');
     }
     // ghim đỏ tại điểm đang xem; kết quả tìm địa chỉ → kéo được (sai chỗ thì kéo tới đúng chỗ)
@@ -3978,7 +4018,25 @@
           (APP.cfg.quyen.dp && !toi ? '<button type="button" class="btn ' + (on ? 'btn-line' : 'btn-go') + ' btn-sm" data-bddc="' + esc(n) + '"' + (dc ? ' data-dc="' + esc(dc) + '"' : '') + '>' + (on ? '<i class="fa-solid fa-check"></i> Đã chọn' : '<i class="fa-solid fa-paper-plane"></i> Điều cho') + '</button>' : '') + '</div>';
       }).join('');
     }
-    function bdThe(html){ const c = $('bd-card'); c.innerHTML = '<button type="button" class="bd-x" data-bdx aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>' + html; c.hidden = false; c.scrollTop = 0; }
+    function bdThe(html){ const c = $('bd-card'); c.innerHTML = '<button type="button" class="bd-x" data-bdx aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>' + html; c.hidden = false; c.scrollTop = 0; $('bd-wrap').classList.add('the-mo'); }
+    function bdDongThe(){ $('bd-card').hidden = true; $('bd-wrap').classList.remove('the-mo'); }
+    // phần bản đồ bị thẻ / thanh tìm che → chừa ra khi đưa vùng / điểm vào khung nhìn
+    const bdRong = () => window.innerWidth >= 900;
+    function bdChua(){
+      const c = $('bd-card'), h = c && !c.hidden ? c.getBoundingClientRect().height : 0;
+      return bdRong() ? { tl:[430, 76], br:[70, 20] } : { tl:[16, 76], br:[64, Math.max(70, h + 16)] };
+    }
+    function bdVaoKhung(bounds, maxZoom){
+      const p = bdChua();
+      BD.map.fitBounds(bounds, { paddingTopLeft:p.tl, paddingBottomRight:p.br, maxZoom:maxZoom || 17 });
+    }
+    // đặt điểm vào giữa phần bản đồ còn nhìn thấy (không bị thẻ che)
+    function bdDenDiem(lat, lng, z){
+      const p = bdChua(), m = BD.map, zz = z || m.getZoom(), sz = m.getSize();
+      const cx = (p.tl[0] + (sz.x - p.br[0])) / 2, cy = (p.tl[1] + (sz.y - p.br[1])) / 2;
+      const pt = m.project([lat, lng], zz).subtract([cx - sz.x / 2, cy - sz.y / 2]);
+      m.setView(m.unproject(pt, zz), zz);
+    }
     function bdTheVung(z){
       BD.last = { z };
       const km = MAPC.areaKm2(z.pts), c = MAPC.center(z.pts), bc = BD.data && BD.data.cfg;
@@ -4010,7 +4068,7 @@
       bdThe(h);
     }
     $('bd-card').addEventListener('click', e => {
-      if (e.target.closest('[data-bdx]')){ $('bd-card').hidden = true; if (BD.sel){ BD.sel.remove(); BD.sel = null; } if (BD.chonVt) bdChonVtXong(); return; }
+      if (e.target.closest('[data-bdx]')){ bdDongThe(); if (BD.sel){ BD.sel.remove(); BD.sel = null; } if (BD.chonVt) bdChonVtXong(); return; }
       if (e.target.closest('[data-bdvt]')){ bdDungVt(); return; }
       if (e.target.closest('[data-bdghim]')){ bdGhimSo(e.target.closest('[data-bdghim]')); return; }
       if (e.target.closest('[data-bdroute]')){ bdLoTrinh(); return; }
@@ -4088,10 +4146,10 @@
       const a = e.target.closest('[data-bdr]'), g = e.target.closest('[data-bdg]');
       if (!a && !g) return;
       $('bd-res').hidden = true; $('bd-q').blur();
-      if (g){ const x = BD.geo[Number(g.dataset.bdg)]; if (!x) return; BD.map.setView([x.lat, x.lng], Math.max(BD.map.getZoom(), 17)); bdCham(x.lat, x.lng, { dc:x.dc, do:x.do, keo:true, q:BD.geoQ || '' }); return; }
+      if (g){ const x = BD.geo[Number(g.dataset.bdg)]; if (!x) return; bdCham(x.lat, x.lng, { dc:x.dc, do:x.do, keo:true, q:BD.geoQ || '' }); bdDenDiem(x.lat, x.lng, Math.max(BD.map.getZoom(), 17)); return; }
       const r = BD.res[Number(a.dataset.bdr)]; if (!r) return;
       if (r.k === 'z') bdVung(r.z.ten);
-      else if (r.k === 'p'){ BD.map.setView([r.p.lat, r.p.lng], Math.max(BD.map.getZoom(), 17)); bdCham(r.p.lat, r.p.lng, { diem:r.p }); }
+      else if (r.k === 'p'){ bdCham(r.p.lat, r.p.lng, { diem:r.p }); bdDenDiem(r.p.lat, r.p.lng, Math.max(BD.map.getZoom(), 17)); }
       else bdVung(r.zs[0].ten);
     });
     // nút nổi: vị trí của tôi · về bưu cục · đổi nền
@@ -4104,8 +4162,8 @@
         BD.me = L.layerGroup([L.circle([p[0], p[1]], { radius:Math.min(p[2] || 30, 300), color:'#2563EB', weight:1, fillOpacity:.12, interactive:false }),
                              L.circleMarker([p[0], p[1]], { radius:8, color:'#fff', weight:3, fillColor:'#2563EB', fillOpacity:1, interactive:false })]).addTo(BD.map);
         BD.meLL = [p[0], p[1]];
-        BD.map.setView([p[0], p[1]], Math.max(BD.map.getZoom(), 16));
         bdCham(p[0], p[1], { toi:true });
+        bdDenDiem(p[0], p[1], Math.max(BD.map.getZoom(), 16));
       }catch(e){ toast(e.message, 6000); }
       finally{ b.classList.remove('wait'); }
     });
@@ -4146,7 +4204,7 @@
         const m = L.marker([d.vt.lat, d.vt.lng], { icon:L.divIcon({ className:'mpin-w', html:'<span class="mdon" style="--c:' + mau + '"><i class="fa-solid ' + (d.nhan ? 'fa-box' : 'fa-paper-plane') + '"></i>&nbsp;' + (d.so || d.ma.length || '') + '</span>', iconSize:null }), zIndexOffset:650, title:d.vt.dc || '' }).addTo(g);
         m.on('click', e => { L.DomEvent.stopPropagation(e); bdTheDon(d.id); });
       });
-      if (fit && ds.length) BD.map.fitBounds(L.latLngBounds(ds.map(d => [d.vt.lat, d.vt.lng])).pad(0.3), { maxZoom:17 });
+      if (fit && ds.length) setTimeout(() => bdVaoKhung(L.latLngBounds(ds.map(d => [d.vt.lat, d.vt.lng])).pad(0.2), 17), 60);
     }
     function bdTheDon(id){
       const ds = bdDonDs(), mot = id ? ds.filter(d => d.id === id) : ds;
@@ -4189,7 +4247,7 @@
       BD.chonVt = true;
       go('bd');
       setTimeout(() => {
-        if (S.vt && BD.map){ BD.map.setView([S.vt.lat, S.vt.lng], 17); bdCham(S.vt.lat, S.vt.lng, { dc:S.vt.dc }); }
+        if (S.vt && BD.map){ bdCham(S.vt.lat, S.vt.lng, { dc:S.vt.dc }); bdDenDiem(S.vt.lat, S.vt.lng, 17); }
         toast('Tìm địa chỉ hoặc chạm lên bản đồ, rồi bấm “Dùng làm vị trí giao”', 4500);
       }, 400);
     }

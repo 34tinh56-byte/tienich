@@ -150,7 +150,7 @@
       if (!cur && !noBar) bar('setup');
     })();
   </script>
-  <title>Tiện ích công việc - Phiên bản 3.14.0</title>
+  <title>Tiện ích công việc - Phiên bản 3.15.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#EEF5FC">
   <link rel="preconnect" href="https://script.google.com">
@@ -1646,6 +1646,8 @@
     .mdon.cum{ min-width:38px; height:38px; font-size:14px; }
     .mdon i{ font-size:12px; }
     .mpin.so{ background:#0E7490; }
+    /* nhìn xa: chỉ tên vùng (bỏ dòng phụ) cho đỡ rối */
+    .mz-xa .mlab small{ display:none; }
 
     /* ================= BẢN ĐỒ & PHÂN VÙNG (trang admin) ================= */
     .bda{ display:grid; grid-template-columns:minmax(0, 1fr) 372px; gap:14px; align-items:stretch; }
@@ -1861,6 +1863,11 @@
     .bda-donp .dot{ width:9px; height:9px; border-radius:50%; background:var(--c); flex:none; }
     .bda-soq{ width:100%; margin:0 0 10px; }
     .bda-res .ic.so{ background:#E6F6F8; color:#0E7490; }
+    .bda-ov > div{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .bda-ovr{ display:flex; flex-direction:column; gap:5px; padding:7px 0 2px; border-top:1px dashed rgba(154,98,0,.25); }
+    .bda-ovr > span:first-child{ font-weight:700; color:var(--ink, #0F2340); }
+    .bda-ovb{ display:flex; flex-wrap:wrap; gap:6px; }
+    .bda-ovb .btn{ min-height:30px; font-size:12px; padding:0 9px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
     /* =====================================================================
        Giao diện admin đậm hơn (bản 3.12.2): thanh bên mực đậm, chữ đậm hơn,
@@ -1931,6 +1938,107 @@
     .badge{ font-weight:800; }
     .bt-tab{ padding:10px 9px 13px; gap:6px; }
     .dp-tbl td.who{ min-width:130px; }
+    /* =====================================================================
+       Khung trang admin 3.15
+       - Thanh trên: 1 hàng, dính sát mép trên (không còn khung nổi che bản đồ / ô bật lên), bỏ mô tả,
+         chip nguồn, chip phiên bản. Vạch sọc vàng – navy ở đáy giống đầu app bưu tá (cùng bộ nhận diện).
+       - Nền phẳng, viền thẻ rõ hơn, biểu tượng tiêu đề thẻ nền đậm + chữ vàng.
+       - Màu nhấn theo Cài đặt → Giao diện (--accent-*, --hi). Navy & Vàng: mục đang chọn ở menu nền vàng.
+       ===================================================================== */
+    :root{ --bg:#E3E9F0; --line:#D2DBE6; --hi:#FFC52E; --ink:#0F2340; --tb-h:62px; }
+    body{ background:var(--bg); background-attachment:scroll; }
+    .app{ padding:12px 16px 16px; gap:16px; }
+    .main{ gap:14px; }
+
+    /* ---- Thanh trên ---- */
+    .topbar{
+      position:sticky; top:0; z-index:70; margin-top:-12px;
+      display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px;
+      min-height:var(--tb-h); padding:10px 14px 14px 18px;
+      background:#fff; border:1px solid var(--line); border-top:0; border-radius:0 0 16px 16px;
+      box-shadow:0 10px 24px -20px rgba(15,35,64,.6);
+      -webkit-backdrop-filter:none; backdrop-filter:none;
+    }
+    .topbar::after{
+      content:""; position:absolute; left:0; right:0; bottom:0; height:4px; border-radius:0 0 16px 16px;
+      background:repeating-linear-gradient(-45deg, var(--hi) 0 9px, var(--ink) 9px 18px); opacity:.95;
+    }
+    .tb-row{ display:contents; }
+    .menu-btn{ order:1; }
+    .tb-title{ order:2; flex:0 1 auto; min-width:0; }
+    .tb-title h2{ font-size:19px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .tb-title p{ display:none; }
+    .tb-tools{ order:3; flex:1 1 auto; min-width:max-content; margin:0; padding:0; border:0; flex-wrap:nowrap; gap:10px; }
+    .tb-chips{ order:4; flex:none; }
+    .tb-chips .chip{ padding:5px 10px; font-size:12px; }
+    .searchbox{ flex:1 1 240px; min-width:220px; max-width:360px; }
+    .searchbox .field{ min-height:38px; }
+    .tool-group{ flex-wrap:nowrap; margin-left:auto; }
+    .tool-group .btn{ white-space:nowrap; }
+    @media (max-width:1500px){ .tb-chips{ display:none; } }
+    body.tab-bb .topbar, body.rp-focus .topbar{ position:sticky; }
+
+    /* ---- Menu trái: gọn (đã bỏ thẻ phiên bản + nút giao diện) ---- */
+    .sidebar .nav{ flex:1; }
+    html[data-nav-hi] .sidebar .nav-item.active{ background:var(--hi); color:var(--ink); box-shadow:0 10px 22px -12px rgba(255,197,46,.9); }
+    html[data-nav-hi] .sidebar .nav-item.active .ico{ background:rgba(15,35,64,.12); color:var(--ink); }
+    html[data-nav-hi] .sidebar .nav-item.active .nav-badge{ background:var(--ink); color:#fff; }
+
+    /* ---- Thẻ, tiêu đề, tab con: đậm, rõ ---- */
+    .card, .glass:not(.sidebar):not(.topbar){ background:#fff; border:1px solid var(--line); box-shadow:0 1px 2px rgba(15,35,64,.05), 0 8px 22px -18px rgba(15,35,64,.35); }
+    .card-title{ color:var(--ink); }
+    .card-title .ti{ background:var(--accent-deep); color:var(--hi); box-shadow:none; }
+    html:not([data-nav-hi]) .card-title .ti{ color:var(--on-accent); }
+    .stat{ border:1px solid var(--line); box-shadow:0 1px 2px rgba(15,35,64,.05); }
+    .stat-num{ color:var(--ink); }
+    html[data-nav-hi] .btn-primary i{ color:var(--hi); }
+    .bt-head{ background:#fff; box-shadow:0 1px 2px rgba(15,35,64,.05); }
+    .bt-tab.active{ color:var(--ink); }
+    html[data-nav-hi] .bt-tab.active::after{ background:var(--hi); height:4px; box-shadow:inset 0 -1px 0 rgba(15,35,64,.18); }
+    html[data-nav-hi] .bt-tab.active i{ color:var(--ink); }
+
+    /* ---- Giao diện trong Cài đặt ---- */
+    .theme-grid{ grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); margin-top:10px; }
+    .theme-custom{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:12px 0 4px; padding:10px 12px; border-radius:12px; background:#F4F7FB; border:1px dashed var(--line); }
+    .theme-custom label{ font-weight:700; color:var(--ink); font-size:13.5px; }
+    .theme-custom input[type=color]{ width:44px; height:34px; padding:2px; border:1px solid var(--line); border-radius:9px; background:#fff; cursor:pointer; }
+    #cd-gd .snd-box{ margin-top:14px; }
+
+    /* ---- Bản đồ: vừa khít màn hình (không phải cuộn trang), toàn màn hình phủ hết ---- */
+    .bda-mapw{ height:calc(100vh - 214px); height:calc(100dvh - 214px); min-height:460px; }
+    .bda-side{ max-height:calc(100dvh - 214px); }
+    .bda.full{ position:fixed; inset:0; z-index:5000; padding:10px; border-radius:0; }
+    .bda.full .bda-mapw{ height:auto; }
+    .bda.full .bda-side{ max-height:none; }
+    html.bda-full-on .topbar, html.bda-full-on .sidebar, html.bda-full-on #btn-top{ visibility:hidden; }
+
+    /* ---- Điện thoại / máy tính bảng ---- */
+    @media (max-width:1023px){
+      .app{ padding:8px 10px 14px; }
+      .topbar{ position:sticky; top:0; margin:-8px -10px 0; padding:8px 12px 12px; border-radius:0; border-left:0; border-right:0; gap:8px; min-height:0; }
+      .topbar::after{ border-radius:0; height:3px; }
+      .tb-title{ flex:1 1 auto; }
+      .tb-title h2{ font-size:17px; }
+      .tb-tools{ flex-basis:100%; min-width:0; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:2px; }
+      .tb-tools::-webkit-scrollbar{ display:none; }
+      .searchbox{ flex:1 0 180px; max-width:none; }
+      .searchbox .field{ min-height:38px; font-size:14px; }
+      .searchbox kbd{ display:none; }
+      .tool-group{ width:auto; margin-left:0; flex:none; }
+      .tool-group .btn{ min-height:38px; }
+      .bt-head{ margin:0 -2px 10px; padding:4px 6px 0; }
+      .bt-tab{ padding:9px 9px 12px; font-size:13.5px; }
+      .bda-mapw{ height:62vh; height:62dvh; min-height:380px; }
+      .bda-side{ max-height:none; }
+      .theme-grid{ grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:560px){
+      .tool-group .btn{ padding-left:11px; padding-right:11px; font-size:13px; }
+      .stats{ gap:8px; }
+      .stat{ padding:12px; }
+      .card{ border-radius:14px; }
+      .theme-grid{ grid-template-columns:1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1979,14 +2087,6 @@
         </button>
       </nav>
 
-      <div class="side-foot">
-        <button type="button" class="btn btn-secondary side-theme" onclick="openTheme()" title="Tùy chỉnh giao diện"><i class="fa-solid fa-palette"></i><span>Tùy chỉnh giao diện</span></button>
-        <div class="support">
-          <div><b>Phiên bản 3.14.0</b></div>
-          <div class="row"><span id="side-mode" class="badge b-ok"><i class="fa-solid fa-circle-check"></i> Apps Script</span></div>
-          <div class="row" style="justify-content:flex-start">Tìm nhanh: <kbd>Ctrl</kbd><kbd>K</kbd></div>
-        </div>
-      </div>
     </aside>
 
     <!-- ===================== NỘI DUNG ===================== -->
@@ -1998,12 +2098,11 @@
           <button class="btn btn-secondary btn-icon menu-btn" onclick="toggleDrawer(true)" aria-label="Mở menu chức năng"><i class="fa-solid fa-bars"></i></button>
           <div class="tb-title">
             <h2 id="tool-title">So Sánh &amp; Tạo Mã Sót</h2>
-            <p id="tool-desc"></p>
+            <p id="tool-desc" hidden></p>
           </div>
           <div class="tb-chips">
             <span class="chip"><i class="fa-regular fa-clock" style="color:var(--blue)"></i><span id="clock-text" class="mono">--:--:--</span></span>
-            <span class="chip"><span class="dot" id="mode-dot"></span><span id="mode-text">Apps Script</span></span>
-            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 3.14.0</span>
+            <span class="chip" id="mode-chip" hidden><span class="dot" id="mode-dot"></span><span id="mode-text">Apps Script</span></span>
           </div>
         </div>
 
@@ -2787,6 +2886,7 @@
                 <a href="#cd-bb" onclick="return cdGo('cd-bb')"><i class="fa-solid fa-file-lines"></i> Mẫu biên bản</a>
                 <a href="#cd-gh" onclick="return cdGo('cd-gh')"><i class="fa-brands fa-github"></i> GitHub</a>
                 <a href="#cd-data" onclick="return cdGo('cd-data')"><i class="fa-solid fa-database"></i> Dữ liệu</a>
+                <a href="#cd-gd" onclick="return cdGo('cd-gd')"><i class="fa-solid fa-palette"></i> Giao diện</a>
               </nav>
               <div class="cd-body">
                 <!-- Link cho bưu tá -->
@@ -2895,6 +2995,25 @@
                     <button type="button" class="btn btn-secondary btn-sm" id="dp-sheet-btn" onclick="dpOpenSheet()"><i class="fa-solid fa-table"></i> Mở Google Sheet</button>
                   </div>
                 </section>
+
+                <!-- Giao diện & âm báo (3.15: chuyển từ nút ở menu trái vào đây) -->
+                <section class="card cd-sec" id="cd-gd">
+                  <div class="cd-sec-h"><h3>Giao diện &amp; âm báo</h3><span class="hint" id="cd-ver"></span></div>
+                  <p class="hint">Màu lưu trên trình duyệt này, không ảnh hưởng dữ liệu. Mặc định <b>Navy &amp; Vàng</b> giống app bưu tá.</p>
+                  <div class="theme-grid" id="theme-grid" role="radiogroup" aria-label="Màu chủ đề"></div>
+                  <div class="theme-custom">
+                    <label for="theme-custom-in"><i class="fa-solid fa-eye-dropper"></i> Màu riêng</label>
+                    <input type="color" id="theme-custom-in" value="#14365F" aria-label="Chọn màu riêng">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="applyTheme('custom:' + $('theme-custom-in').value, true)"><i class="fa-solid fa-check"></i> Dùng màu này</button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="resetTheme()"><i class="fa-solid fa-rotate-left"></i> Về mặc định</button>
+                  </div>
+                  <div class="snd-box">
+                    <div class="snd-head"><b><i class="fa-solid fa-volume-high" style="color:var(--blue)"></i> Âm báo</b><label class="check" style="font-size:13px"><input type="checkbox" id="snd-on" onchange="setSound(this.checked)"> Bật âm báo</label></div>
+                    <div class="snd-grid" id="snd-grid"></div>
+                    <p class="hint" style="margin-top:8px">Bấm từng nút để nghe thử. Âm báo dùng khi quét / dán mã, xuất biên bản, so sánh xong và khi có yêu cầu điều phối mới.</p>
+                  </div>
+                  <p class="note" id="theme-note">Màu được lưu trên trình duyệt này.</p>
+                </section>
               </div>
             </div>
           </div>
@@ -2912,28 +3031,6 @@
   </div>
 
   <button id="btn-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="glass no-print" hidden aria-label="Lên đầu trang"><i class="fa-solid fa-arrow-up"></i></button>
-
-  <div id="theme-modal" class="modal-back no-print" hidden role="dialog" aria-modal="true" aria-labelledby="theme-title">
-    <div class="modal fade-in">
-      <div class="modal-head">
-        <h3 id="theme-title"><i class="fa-solid fa-palette" style="color:var(--blue)"></i> Tùy chỉnh giao diện &amp; âm báo</h3>
-        <button onclick="closeTheme()" class="btn btn-secondary btn-sm btn-icon" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="modal-body">
-        <div class="theme-grid" id="theme-grid" role="radiogroup" aria-label="Màu chủ đạo"></div>
-        <div class="snd-box">
-          <div class="snd-head"><b><i class="fa-solid fa-volume-high" style="color:var(--blue)"></i> Âm báo</b><label class="check" style="font-size:13px"><input type="checkbox" id="snd-on" onchange="setSound(this.checked)"> Bật âm báo</label></div>
-          <div class="snd-grid" id="snd-grid"></div>
-          <p class="hint" style="margin-top:8px">Bấm từng nút để nghe thử. Âm báo dùng khi quét / dán mã, xuất biên bản, so sánh xong và khi có yêu cầu điều phối mới.</p>
-        </div>
-        <p class="note" id="theme-note">Màu được lưu trên trình duyệt này (localStorage). Đổi màu không ảnh hưởng dữ liệu nghiệp vụ.</p>
-      </div>
-      <div class="modal-foot">
-        <button onclick="resetTheme()" class="btn btn-secondary"><i class="fa-solid fa-rotate-left"></i> Khôi phục mặc định</button>
-        <button onclick="closeTheme()" class="btn btn-primary">Xong</button>
-      </div>
-    </div>
-  </div>
 
   <!-- ===================== HỘP THOẠI CẤU HÌNH TRÌNH CHIẾU ===================== -->
   <div id="ss-setup" class="modal-back no-print" hidden role="dialog" aria-modal="true" aria-labelledby="ss-setup-title">
@@ -3781,7 +3878,7 @@
     /* ============================================================
        TIỆN ÍCH CHUNG
        ============================================================ */
-    const APP_VERSION = "3.14.0";
+    const APP_VERSION = "3.15.0";
     const HAS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
 
     // Thoát ký tự HTML để mã/tên không phá vỡ giao diện
@@ -3931,9 +4028,8 @@
       const txt = HAS_GAS ? (EXT ? "GitHub · Apps Script" : "Apps Script") : "Xem trước (không ghi Sheet)";
       $('mode-text').innerText = txt;
       $('mode-dot').classList.toggle('warn', !HAS_GAS);
-      const sm = $('side-mode');
-      sm.className = 'badge ' + (HAS_GAS ? 'b-ok' : 'b-warn');
-      sm.innerHTML = '<i class="fa-solid ' + (HAS_GAS ? 'fa-circle-check' : 'fa-eye') + '"></i> ' + (HAS_GAS ? (EXT ? 'GitHub · Apps Script' : 'Apps Script') : 'Chế độ xem trước');
+      $('mode-chip').hidden = !!HAS_GAS;   // chỉ báo khi đang xem trước (chưa nối Sheet)
+      const cv = $('cd-ver'); if (cv) cv.textContent = 'Phiên bản ' + APP_VERSION + ' · ' + txt;
     })();
 
     window.addEventListener('scroll', () => { $('btn-top').hidden = window.scrollY < 400; }, { passive: true });
@@ -3947,14 +4043,35 @@
       green: { name:'Xanh lá',        hex:'#186049', dark:'#0F4A38', light:'#2E8466', deep:'#0B3628', on:'#FFFFFF' },
       amber: { name:'Vàng hổ phách',  hex:'#F5B52E', dark:'#D99A12', light:'#FFCB5C', deep:'#E0A020', on:'#2B1E00', ink:'#8A5A00' }
     };
-    const THEME_KEY = 'tienich_theme_v1', THEME_DEFAULT = 'ocean';
+    // 3.15: mặc định Navy & Vàng (giống app bưu tá), thêm Đỏ J&T (lên đầu danh sách) và màu riêng ("custom:#RRGGBB")
+    (function(){
+      const cu = Object.assign({}, THEMES);
+      Object.keys(THEMES).forEach(k => { delete THEMES[k]; });
+      Object.assign(THEMES, {
+        navy: { name:'Navy & Vàng', hex:'#14365F', dark:'#0F2340', light:'#24538A', deep:'#0A1A33', on:'#FFFFFF', hi:'#FFC52E', navHi:true },
+        jt:   { name:'Đỏ J&T',      hex:'#D7192B', dark:'#B01020', light:'#EE3B4B', deep:'#860B17', on:'#FFFFFF', hi:'#D7192B' }
+      }, cu);
+    })();
+    const THEME_KEY = 'tienich_theme_v1', THEME_DEFAULT = 'navy';
+    // màu riêng → đủ bộ sáng / đậm / chữ trên nền
+    function themeTuMau(hex){
+      if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return null;
+      const c = hexRgb(hex), lum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+      return { name:'Màu riêng', hex:hex.toUpperCase(), dark:mixHex(hex, '#000000', .22), light:mixHex(hex, '#FFFFFF', .22), deep:mixHex(hex, '#000000', .42),
+               on:lum > .62 ? '#1A1A1A' : '#FFFFFF', ink:lum > .62 ? mixHex(hex, '#000000', .55) : null, hi:'#FFC52E' };
+    }
     let curTheme = THEME_DEFAULT;
     function hexRgb(h){ h = h.replace('#',''); return [0,2,4].map(i => parseInt(h.substr(i,2),16)); }
     function mixHex(h, w, ratio){ const a = hexRgb(h), b = hexRgb(w); return '#' + a.map((v,i) => Math.round(v*(1-ratio)+b[i]*ratio).toString(16).padStart(2,'0')).join(''); }
     function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
     function storeSet(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } }
     function applyTheme(key, save){
-      const t = THEMES[key] || THEMES[THEME_DEFAULT]; if (!THEMES[key]) key = THEME_DEFAULT;
+      key = String(key || '');
+      const tc = /^custom:/.test(key) ? themeTuMau(key.slice(7)) : null;
+      const t = tc || THEMES[key] || THEMES[THEME_DEFAULT]; if (!tc && !THEMES[key]) key = THEME_DEFAULT;
+      document.documentElement.style.setProperty('--hi', t.hi || '#FFC52E');
+      document.documentElement.toggleAttribute('data-nav-hi', !!t.navHi);
+      if (tc){ const ci = $('theme-custom-in'); if (ci) ci.value = tc.hex.toLowerCase(); }
       curTheme = key;
       const r = document.documentElement.style, rgb = hexRgb(t.hex);
       r.setProperty('--blue', t.hex);
@@ -3968,6 +4085,7 @@
       r.setProperty('--blue-soft', mixHex(t.hex, '#FFFFFF', 0.86));
       r.setProperty('--pastel', mixHex(t.hex, '#FFFFFF', 0.92));
       const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', mixHex(t.hex, '#FFFFFF', 0.94));
+      if (tc) document.querySelectorAll('.theme-opt').forEach(b => b.setAttribute('aria-checked', 'false'));
       document.querySelectorAll('.theme-opt').forEach(b => b.setAttribute('aria-checked', b.dataset.k === key ? 'true' : 'false'));
       if (save){
         const ok = storeSet(THEME_KEY, key);
@@ -3979,10 +4097,11 @@
       $('theme-grid').innerHTML = Object.keys(THEMES).map(k => { const t = THEMES[k];
         return '<button type="button" class="theme-opt" role="radio" aria-checked="false" data-k="' + k + '" onclick="applyTheme(\'' + k + '\', true)">' +
           '<span class="theme-sw" style="background:' + t.hex + ';color:' + t.on + '"><i class="fa-solid fa-check"></i></span>' +
-          '<span><b>' + t.name + '</b><small>' + t.hex + '</small></span></button>'; }).join('');
+          '<span><b>' + t.name + '</b><small>' + t.hex + (k === THEME_DEFAULT ? ' · mặc định' : '') + '</small></span></button>'; }).join('');
     }
-    function openTheme(){ $('theme-modal').hidden = false; applyTheme(curTheme, false); }
-    function closeTheme(){ $('theme-modal').hidden = true; }
+    // 3.15: màu chủ đề + âm báo nằm ở Quản Lí Bưu Tá → Cài đặt → Giao diện
+    function openTheme(){ switchTab('tab-buuta'); setTimeout(() => { try{ btSub('cd'); setTimeout(() => cdGo('cd-gd'), 400); }catch(e){} }, 120); }
+    function closeTheme(){}
     function resetTheme(){ applyTheme(THEME_DEFAULT, false); try{ localStorage.removeItem(THEME_KEY); }catch(e){} $('theme-note').innerText = 'Đã khôi phục màu mặc định (' + THEMES[THEME_DEFAULT].name + ').'; }
     function toggleCollapse(force){
       const app = document.querySelector('.app');
@@ -4720,7 +4839,7 @@
         if (!sb.hidden){ e.preventDefault(); $('global-search').focus(); $('global-search').select(); }
         return;
       }
-      if (!ssOpen && !setupOpen && e.key === 'Escape'){ if (!$('theme-modal').hidden){ closeTheme(); return; } toggleDrawer(false); return; }
+      if (!ssOpen && !setupOpen && e.key === 'Escape'){ toggleDrawer(false); return; }
 
       if (setupOpen && e.key === 'Escape'){ closeSlideshowSetup(); return; }
       if (setupOpen && e.key === 'Enter' && e.target.tagName !== 'BUTTON'){ startSlideshow(); return; }
@@ -6602,9 +6721,33 @@
       function ghim(L, ic, mau, cls){
         return L.divIcon({ className:'mpin-w', html:'<span class="mpin ' + (cls || '') + '" style="--c:' + (mau || '#123B68') + '"><i class="fa-solid ' + ic + '"></i></span>', iconSize:[34, 42], iconAnchor:[17, 40], popupAnchor:[0, -36] });
       }
-      // nhãn tên vùng ở giữa vùng
-      function nhan(L, ten, phu, mau){
-        return L.divIcon({ className:'mlab-w', html:'<span class="mlab" style="--c:' + mau + '"><b>' + String(ten).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])) + '</b>' + (phu ? '<small>' + phu + '</small>' : '') + '</span>', iconSize:null });
+      // nhãn tên vùng ở giữa vùng (pr: độ ưu tiên khi nhãn chồng nhau — vùng của mình / vùng lớn giữ lại)
+      function nhan(L, ten, phu, mau, pr){
+        return L.divIcon({ className:'mlab-w', html:'<span class="mlab" data-pr="' + (Number(pr) || 0) + '" style="--c:' + mau + '"><b>' + String(ten).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])) + '</b>' + (phu ? '<small>' + phu + '</small>' : '') + '</span>', iconSize:null });
+      }
+      // Gọn nhãn: nhãn đè lên ghim hoặc nhãn khác → thử dời lên / xuống, không được thì ẩn (nhãn ưu tiên cao đặt trước);
+      // nhìn xa (zoom < 14) chỉ hiện tên vùng. Trả về hàm chạy lại (gọi sau khi vẽ lại các lớp).
+      function gonNhan(map){
+        const el = map.getContainer();
+        const chay = () => {
+          el.classList.toggle('mz-xa', map.getZoom() < 14);
+          const ghimR = Array.from(el.querySelectorAll('.mpin, .mdon')).map(x => x.getBoundingClientRect()).filter(r => r.width);
+          const ls = Array.from(el.querySelectorAll('.mlab')).sort((a, b) => (Number(b.dataset.pr) || 0) - (Number(a.dataset.pr) || 0));
+          const da = [];
+          const de = (r, ds) => ds.some(q => !(r.right < q.left - 3 || r.left > q.right + 3 || r.bottom < q.top - 2 || r.top > q.bottom + 2));
+          ls.forEach(l => {
+            l.style.visibility = ''; l.style.marginTop = '';
+            const r0 = l.getBoundingClientRect(); if (!r0.width) return;
+            const h = r0.height + 14, thu = [0, -h, h, -2 * h, 2 * h], o = d => ({ left:r0.left, right:r0.right, top:r0.top + d, bottom:r0.bottom + d });
+            let lech = thu.find(d => !de(o(d), ghimR.concat(da)));           // tránh cả ghim lẫn nhãn khác
+            if (lech === undefined) lech = thu.find(d => !de(o(d), da));       // không được thì chỉ tránh nhãn khác
+            if (lech === undefined){ l.style.visibility = 'hidden'; return; }
+            if (lech) l.style.marginTop = lech + 'px';
+            da.push({ left:r0.left, right:r0.right, top:r0.top + lech, bottom:r0.bottom + lech });
+          });
+        };
+        map.on('zoomend moveend resize', chay);
+        return chay;
       }
       // vị trí hiện tại của máy (chỉ khi người dùng bấm nút) — trình duyệt sẽ hỏi quyền vị trí
       function viTri(){
@@ -6634,7 +6777,7 @@
         return out;
       }
       return { load, nen, nenCtl, nenMenu, nenTen, NEN, parse, enc, inPoly, areaKm2, center, dist, distPoly, zoneAt, fmtDist, fmtArea, dirUrl, viewUrl, routeUrl, thuTu, fold, ghim, nhan, viTri,
-               simplify, nearSeg, truVung, loadClip, js, MAU, ICON_DIEM, MAC_DINH };
+               simplify, nearSeg, truVung, loadClip, js, gonNhan, MAU, ICON_DIEM, MAC_DINH };
     })();
     /* ============================================================
        QUẢN LÍ BƯU TÁ — ĐIỀU PHỐI (phía admin)
@@ -7498,6 +7641,7 @@
     function btSub(k){
       if (k === 'app') k = 'cd';   // tên cũ "Quyền & thông báo"
       DP.sub = BT_SUBS.indexOf(k) >= 0 ? k : 'dp';
+      if (DP.sub !== 'bd' && typeof BDA !== 'undefined' && BDA.full) bdaToanMan(false);
       document.querySelectorAll('[data-bt]').forEach(b => { const on = b.dataset.bt === DP.sub; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
       BT_SUBS.forEach(x => { const el = $('bt-' + x); if (el) el.hidden = x !== DP.sub; });
       const a = document.querySelector('.bt-tab.active'); if (a && a.scrollIntoView) try{ a.scrollIntoView({ block:'nearest', inline:'nearest' }); }catch(e){}
@@ -8829,7 +8973,7 @@
         z.poly.on('click', e => { if (BDA.ed || BDA.cho){ bdaMapClick(e); return; } bdaChon(z.id, true, e.latlng); });
         z.poly.bindTooltip('<b>' + esc(z.ten) + '</b><br>' + z.ds.length + ' người · hôm nay ' + fmt(t.ma) + ' mã', { sticky:true, direction:'top', opacity:.95 });
         const c = MAPC.center(z.pts);
-        if (c) L.marker(c, { icon:MAPC.nhan(L, z.ten, BDA.to === 'tai' ? fmt(t.ma) + ' mã · ' + t.yc + ' yêu cầu' : z.ds.length + ' người' + (z.ma ? ' · ' + esc(z.ma) : ''), z.mau), interactive:false, keyboard:false, zIndexOffset:-1000 }).addTo(g);
+        if (c) L.marker(c, { icon:MAPC.nhan(L, z.ten, BDA.to === 'tai' ? fmt(t.ma) + ' mã · ' + t.yc + ' yêu cầu' : z.ds.length + ' người' + (z.ma ? ' · ' + esc(z.ma) : ''), z.mau, (on ? 1e6 : 0) + MAPC.areaKm2(z.pts) * 1000), interactive:false, keyboard:false, zIndexOffset:-1000 }).addTo(g);
         z.pts.forEach(p => b.push(p));
       });
       (BDA.d.diem || []).forEach(p => {
@@ -8855,6 +8999,8 @@
       }
       bdaLegend(max);
       bdaDonVe();
+      if (!BDA.gon) BDA.gon = MAPC.gonNhan(BDA.map);
+      setTimeout(BDA.gon, 0);
     }
     const bdaMauDiem = l => l === 'kho' ? '#0F2340' : l === 'khach' ? '#C2410C' : l === 'hen' ? '#7C3AED' : '#475569';
     function bdaLegend(max){
@@ -8904,7 +9050,8 @@
         '<button type="button" class="btn btn-secondary btn-sm" data-bda="xuat" title="Tải tệp GeoJSON (sao lưu / dùng ở công cụ khác)"><i class="fa-solid fa-file-export"></i> Xuất</button>' +
         '<button type="button" class="btn btn-secondary btn-sm" data-bda="nhap" title="Nhập vùng / điểm từ tệp GeoJSON"><i class="fa-solid fa-file-import"></i> Nhập</button></div>';
       else h += '<p class="bda-ro"><i class="fa-solid fa-eye"></i> Bạn chỉ xem được bản đồ (sửa vùng cần quyền “Quản lý người dùng, khu vực, bản đồ”).</p>';
-      if (ov.length) h += '<div class="bda-warn"><i class="fa-solid fa-triangle-exclamation"></i><span><b>Vùng chồng lên nhau:</b> ' + ov.map(p => esc(p[0].ten) + ' ↔ ' + esc(p[1].ten)).join(', ') + '. Điểm ở chỗ chồng sẽ hiện cả 2 vùng trên app.</span></div>';
+      if (ov.length) h += '<div class="bda-warn bda-ov"><i class="fa-solid fa-triangle-exclamation"></i><div><b>' + ov.length + ' cặp vùng chồng lên nhau</b> — điểm ở chỗ chồng hiện cả 2 vùng trên app. Chọn vùng <b>giữ</b> phần chồng, vùng kia tự cắt bớt cho khít:' +
+        ov.map((p, i) => '<div class="bda-ovr"><span>' + esc(p[0].ten) + ' <i class="fa-solid fa-arrows-left-right"></i> ' + esc(p[1].ten) + '</span>' + (sua ? '<span class="bda-ovb"><button type="button" class="btn btn-secondary btn-sm" data-bda="giu" data-a="' + esc(p[0].id) + '" data-b="' + esc(p[1].id) + '" title="' + esc(p[0].ten) + ' giữ phần chồng, cắt bớt ' + esc(p[1].ten) + '">Giữ cho ' + esc(p[0].ten) + '</button><button type="button" class="btn btn-secondary btn-sm" data-bda="giu" data-a="' + esc(p[1].id) + '" data-b="' + esc(p[0].id) + '" title="' + esc(p[1].ten) + ' giữ phần chồng, cắt bớt ' + esc(p[0].ten) + '">Giữ cho ' + esc(p[1].ten) + '</button></span>' : '') + '</div>').join('') + '</div></div>';
       if (free.length) h += '<div class="bda-warn info"><i class="fa-solid fa-user-clock"></i><span><b>' + free.length + ' bưu tá chưa thuộc vùng nào:</b> ' + free.slice(0, 10).map(u => esc(u.ten)).join(', ') + (free.length > 10 ? '…' : '') + '</span></div>';
       if (!zs.length) h += '<div class="bda-empty"><i class="fa-solid fa-draw-polygon"></i><b>Chưa có khu vực nào</b><span>Bấm “Khu vực mới”, đặt tên, chọn bưu tá phụ trách rồi vẽ ranh giới trên bản đồ.</span></div>';
       h += zs.map(z => {
@@ -8974,6 +9121,7 @@
       else if (k === 'popbc'){ bdaDongPop(); bdaLuuBc(Number(b.dataset.lat), Number(b.dataset.lng), b.dataset.dc || ''); }
       else if (k === 'ghim') bdaGhim(Number(b.dataset.lat), Number(b.dataset.lng), b.dataset.dc || '');
       else if (k === 'soxoa') bdaSoXoa(id);
+      else if (k === 'giu') bdaGiuChong(b.dataset.a, b.dataset.b, b);
       else if (k === 'donxl') bdaDonXl(id);
     });
     // hộp Khu vực (dùng chung với trang Khu vực) cần danh sách người dùng → tải trước nếu chưa có
@@ -9339,13 +9487,20 @@
       bdaDonVe(true);
     });
     $('bda-fit').addEventListener('click', () => { BDA.fit = false; bdaVe(); });
-    $('bda-full').addEventListener('click', () => {
-      BDA.full = !BDA.full;
-      $('bda').classList.toggle('full', BDA.full);
+    // Toàn màn hình: chuyển khung bản đồ ra thẳng <body> (khung cha có hiệu ứng / làm mờ nền sẽ giữ nó lại,
+    // thanh trên đè lên bản đồ và ô bật lên) — thoát thì trả về chỗ cũ
+    $('bda-full').addEventListener('click', () => bdaToanMan(!BDA.full));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && BDA.full && !BDA.ed && !BDA.cho && !document.querySelector('.modal-back:not([hidden])')) bdaToanMan(false); });
+    function bdaToanMan(on){
+      const el = $('bda');
+      if (on && !BDA.full){ BDA.cho0 = document.createComment('bda'); el.parentNode.insertBefore(BDA.cho0, el); document.body.appendChild(el); }
+      if (!on && BDA.full && BDA.cho0 && BDA.cho0.parentNode){ BDA.cho0.parentNode.insertBefore(el, BDA.cho0); BDA.cho0.remove(); BDA.cho0 = null; }
+      BDA.full = !!on;
+      el.classList.toggle('full', BDA.full);
       document.documentElement.classList.toggle('bda-full-on', BDA.full);
       $('bda-full').innerHTML = '<i class="fa-solid ' + (BDA.full ? 'fa-down-left-and-up-right-to-center' : 'fa-up-right-and-down-left-from-center') + '"></i>';
       setTimeout(() => BDA.map && BDA.map.invalidateSize(), 80);
-    });
+    }
     window.addEventListener('resize', () => { if (BDA.map && DP.sub === 'bd') BDA.map.invalidateSize(); });
 
     /* ---------- xuất / nhập GeoJSON ---------- */
@@ -9587,6 +9742,26 @@
       toast('Đã lấy ranh giới: ' + x.display_name.split(',').slice(0, 3).join(',') + ' (' + MAPC.fmtArea(MAPC.areaKm2(pts)) + ')' + (n.ds.length > 1 ? ' — chưa đúng? bấm “Kết quả khác”' : ''), 6000);
     }
     function bdaNomiKhac(){ const n = BDA.nomi; if (!n || n.ds.length < 2) return; n.i = (n.i + 1) % n.ds.length; bdaNomiDung(); }
+
+    /* ---------- sửa 1 cặp vùng chồng: vùng A giữ phần chồng, vùng B bị cắt bớt (lưu luôn) ---------- */
+    async function bdaGiuChong(idA, idB, btn){
+      const A = BDA.zones.find(z => z.id === idA), B = BDA.zones.find(z => z.id === idB);
+      if (!A || !B || BDA.ed) return;
+      if (btn) btn.disabled = true;
+      try{
+        const r = await MAPC.truVung(B.pts, [A.pts]);
+        if (!r){ toast('“' + B.ten + '” nằm trọn trong “' + A.ten + '” — sửa tay ranh giới của ' + B.ten, 5000); return; }
+        let pts = r.pts; const max = (BDA.d.maxDinh || 400) - 5;
+        for (let tol = 0.6; pts.length > max && tol < 20; tol *= 1.6) pts = bdaGon(r.pts, tol);
+        const truoc = MAPC.areaKm2(B.pts);
+        await dpCall('kvLuuVung', DP.pin, B.id, MAPC.enc(pts), B.mau);
+        const v = (BDA.d.vung || []).find(x => x.id === B.id); if (v){ v.p = MAPC.enc(pts); v.sua = Date.now(); }
+        sfx('done'); toast('Đã cắt “' + B.ten + '” khỏi phần chồng (bớt ' + MAPC.fmtArea(Math.max(0, truoc - MAPC.areaKm2(pts))) + ')' + (r.soManh > 1 ? ' · giữ mảnh lớn nhất' : ''), 4500);
+        if (typeof NDA !== 'undefined') NDA.at = 0;
+        bdaVe(); bdaSide();
+      }catch(err){ sfx('err'); toast('Không cắt được: ' + err.message, 5000); }
+      finally{ if (btn) btn.disabled = false; }
+    }
 
     // Khởi tạo tab biên bản (bọc try/catch: nếu lỗi ở đây thì các tab khác vẫn chạy bình thường)
     try{ bbRestore(); bbRefresh(); }
