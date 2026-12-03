@@ -567,14 +567,60 @@
     .res .ln.ok i{ color:var(--ok); } .res .ln.err i{ color:var(--err); } .res .ln.wait i{ color:var(--muted); }
 
     /* ---------- Lịch làm ---------- */
-    .week{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
-    .day{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 3px 9px; border-radius:12px; border:1.5px solid var(--line); background:#fff; min-width:0; }
-    .day .dw{ font-size:12.5px; font-weight:700; color:var(--muted); }
-    .day .dn{ font-family:var(--num); font-size:21px; font-weight:700; line-height:1; }
-    .day .sh{ width:100%; margin-top:4px; padding:5px 1px; border-radius:7px; font-size:11.5px; font-weight:800; text-align:center; line-height:1.15; overflow-wrap:anywhere; }
+    /* thẻ Hôm nay: ca + giờ thật to, vạch màu theo ca */
+    .lt-today{ display:flex; align-items:stretch; gap:12px; margin:0 0 14px; padding:16px 16px 16px 20px; border-radius:18px; background:var(--ink); color:#fff; position:relative; overflow:hidden; box-shadow:0 10px 24px -14px rgba(15,35,64,.6); }
+    .lt-today::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:7px; background:var(--c); }
+    .lt-l{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+    .lt-k{ font-size:13px; font-weight:700; color:#B8C6DA; }
+    .lt-n{ font-size:27px; line-height:1.1; font-weight:800; letter-spacing:-.01em; }
+    .lt-g{ font-family:var(--num); font-size:17px; font-weight:700; color:var(--sig); }
+    .lt-g i{ font-size:14px; margin-right:2px; }
+    .lt-r{ flex:none; display:flex; flex-direction:column; justify-content:center; align-items:flex-end; gap:2px; padding-left:12px; border-left:1px solid rgba(255,255,255,.16); text-align:right; }
+    .lt-r span{ font-size:12px; font-weight:700; color:#B8C6DA; }
+    .lt-r b{ font-size:16px; }
+    .lt-r small{ font-family:var(--num); font-size:13px; color:#D6DFEA; }
+    /* ca của tôi: danh sách dọc theo ngày, chữ to, dễ đọc trên điện thoại */
+    .lw-sum{ margin:-4px 0 10px; font-size:14px; color:var(--muted); }
+    .lw-sum b{ font-family:var(--num); font-size:18px; color:var(--ink); }
+    .week{ display:flex; flex-direction:column; gap:6px; }
+    .day{ display:flex; align-items:center; gap:12px; min-height:58px; padding:8px 12px 8px 14px; border-radius:14px; border:1.5px solid var(--line); background:#fff; color:var(--ink); position:relative; box-shadow:inset 5px 0 0 var(--c, #D5DCE5); }
+    .day .dd{ flex:none; width:56px; display:flex; flex-direction:column; line-height:1.1; }
+    .day .dw{ font-size:12.5px; font-weight:700; opacity:.75; }
+    .day .dn{ font-family:var(--num); font-size:22px; font-weight:700; }
+    .day .dn small{ font-size:13px; font-weight:600; opacity:.7; }
+    .day .dc{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+    .day .sh{ font-size:17px; font-weight:800; line-height:1.2; }
+    .day .gio{ font-family:var(--num); font-size:14px; font-weight:600; opacity:.85; }
+    .day .tag{ flex:none; padding:4px 9px; border-radius:99px; background:var(--ink); color:#fff; font-size:12px; font-weight:800; }
     .day.today{ border-color:var(--ink); border-width:2.5px; }
-    .day.today .dw{ color:var(--ink); }
-    .day.past{ opacity:.55; }
+    .day.past{ opacity:.5; }
+    /* cả bưu cục theo ngày */
+    .ld-chips{ display:flex; gap:5px; overflow-x:auto; padding:2px 2px 10px; margin:0 -2px; scrollbar-width:none; }
+    .ld{ flex:1 0 38px; min-width:0; min-height:62px; padding:0 1px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; border-radius:12px; border:1.5px solid var(--line); background:#fff; color:var(--ink); line-height:1.1; }
+    .ld span{ font-size:12px; font-weight:700; color:var(--muted); }
+    .ld b{ font-family:var(--num); font-size:19px; }
+    .ld small{ font-size:10px; font-weight:700; color:var(--muted); white-space:nowrap; }
+    .ld.td{ border-color:var(--sig-dk); }
+    .ld[aria-selected="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; }
+    .ld[aria-selected="true"] span, .ld[aria-selected="true"] small{ color:#C9D4E3; }
+    .lg-g{ margin-top:8px; padding:10px 12px 12px; border-radius:14px; box-shadow:inset 4px 0 0 var(--c, #CBD5E1); background:#F5F7FA; }
+    .lg-h{ display:flex; align-items:baseline; gap:8px; margin-bottom:8px; }
+    .lg-h b{ font-size:15px; }
+    .lg-h span{ font-family:var(--num); font-size:13px; font-weight:600; opacity:.85; }
+    .lg-h em{ margin-left:auto; font-style:normal; font-family:var(--num); font-size:15px; font-weight:800; }
+    .lg-p{ display:flex; flex-wrap:wrap; gap:6px; }
+    .lg-p span{ padding:5px 10px; border-radius:99px; background:#fff; color:var(--ink); font-size:14px; font-weight:600; }
+    .lg-p span.me{ background:var(--sig); font-weight:800; }
+    .ld-all{ margin-top:12px; }
+    .ld-all summary{ cursor:pointer; font-size:14px; font-weight:700; color:var(--muted); padding:6px 0; }
+    /* công tháng */
+    .lc{ display:grid; grid-template-columns:1.25fr 1fr; gap:8px; }
+    .lc-c{ display:flex; flex-direction:column; gap:3px; padding:12px 14px; border-radius:14px; background:#F5F7FA; min-width:0; }
+    .lc-c.on{ background:var(--ink); color:#fff; }
+    .lc-c span{ font-size:12.5px; font-weight:700; opacity:.75; }
+    .lc-c b{ font-family:var(--num); font-size:30px; line-height:1.05; }
+    .lc-c b small{ font-family:inherit; font-size:14px; font-weight:700; opacity:.8; }
+    .lc-c em{ font-style:normal; font-size:12.5px; opacity:.8; line-height:1.35; }
     .sh-cn{ background:var(--ink); color:#fff; } .sh-s{ background:var(--sig); color:var(--ink); } .sh-c{ background:var(--c-lich); color:#fff; }
     .sh-n{ background:var(--err-soft); color:#A3231A; } .sh-x{ background:#EEF1F5; color:var(--faint); }
     .legend{ display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:12px; font-size:13px; color:var(--muted); }
@@ -793,8 +839,8 @@
     .bd-res .ic{ flex:none; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:#F1F5F9; color:var(--c, #475569); }
     .bd-res .ic.g{ background:#FFE6F0; color:var(--p8541); }
     .bd-res .go b{ color:var(--p8541-ink); }
-    .bd-fab{ position:absolute; z-index:500; right:10px; top:72px; display:flex; flex-direction:column; gap:8px; }
-    .bd-fab button{ width:46px; height:46px; border-radius:13px; border:0; background:#fff; color:var(--ink); font-size:17px; box-shadow:0 8px 18px -10px rgba(15,35,64,.6), 0 0 0 1px rgba(15,35,64,.12); }
+    .bd-fab{ position:absolute; z-index:500; right:10px; top:72px; display:flex; flex-direction:column; gap:6px; }
+    .bd-fab button{ width:44px; height:44px; border-radius:13px; border:0; background:#fff; color:var(--ink); font-size:17px; box-shadow:0 8px 18px -10px rgba(15,35,64,.6), 0 0 0 1px rgba(15,35,64,.12); }
     .bd-fab button.on{ background:var(--ink); color:var(--sig); }
     .bd-fab button.wait i{ animation:fa-spin 1s linear infinite; }
     .bd-msg{ position:absolute; z-index:450; left:50%; top:45%; transform:translate(-50%, -50%); width:min(340px, calc(100% - 40px)); display:flex; flex-direction:column; align-items:center; gap:6px; padding:20px 18px; border-radius:16px; background:#fff; text-align:center; box-shadow:0 18px 40px -16px rgba(15,35,64,.55); }
@@ -809,7 +855,7 @@
     .bd-zones button{ flex:none; display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 13px; border-radius:99px; border:0; background:#fff; font-size:13.5px; font-weight:700; white-space:nowrap; box-shadow:0 6px 14px -8px rgba(15,35,64,.6), 0 0 0 1px rgba(15,35,64,.12); }
     .bd-zones .dot{ width:11px; height:11px; border-radius:50%; background:var(--c); }
     .bd-zones em{ font-style:normal; font-size:11px; font-weight:800; padding:1px 6px; border-radius:99px; background:var(--sig); color:var(--ink); }
-    .bd-card{ position:relative; max-width:640px; width:100%; margin:0 auto; max-height:52vh; overflow-y:auto; background:#fff; border-radius:18px 18px 0 0; padding:14px 14px 12px; box-shadow:0 -14px 34px -18px rgba(15,35,64,.6); overscroll-behavior:contain; }
+    .bd-card{ position:relative; max-width:640px; width:100%; margin:0 auto; max-height:46vh; overflow-y:auto; background:#fff; border-radius:18px 18px 0 0; padding:14px 14px 12px; box-shadow:0 -14px 34px -18px rgba(15,35,64,.6); overscroll-behavior:contain; }
     .bd-x{ position:absolute; right:10px; top:10px; width:38px; height:38px; border:0; border-radius:11px; background:var(--ink-soft); color:var(--ink); }
     .bd-h{ display:flex; align-items:center; gap:11px; padding-right:44px; margin-bottom:8px; }
     .bd-h b{ display:block; font-size:17px; line-height:1.25; }
@@ -830,6 +876,37 @@
     .bd-none{ margin:8px 2px; font-size:13.5px; color:var(--muted); }
     .bd-acts{ display:flex; gap:8px; margin-top:10px; }
     .bd-acts .btn{ flex:1; min-height:42px; font-size:13.5px; text-decoration:none; justify-content:center; }
+
+    /* ---- 3.14: bản đồ — menu nền, đơn của tôi, Sổ địa chỉ, vị trí giao ---- */
+    .bd-fab .mnen{ right:calc(100% + 8px); top:0; }
+    .bd-fab button{ position:relative; }
+    .bd-fab button b{ position:absolute; top:-5px; right:-5px; min-width:20px; height:20px; padding:0 5px; border-radius:99px; background:#1D4ED8; color:#fff; font-size:11.5px; font-weight:800; display:grid; place-items:center; border:2px solid #fff; font-family:var(--num); }
+    .bd-do{ display:flex; gap:7px; align-items:flex-start; margin:8px 0 4px; padding:8px 10px; border-radius:10px; font-size:13px; line-height:1.4; background:#F1F5FA; color:#344B66; }
+    .bd-do i{ margin-top:3px; }
+    .bd-do.chinh_xac{ background:#ECFDF3; color:#05603A; }
+    .bd-do.so{ background:#E6F6F8; color:#0B5563; }
+    .bd-do.noi_suy, .bd-do.gan_dung{ background:#FFF6E5; color:#7A4300; }
+    .bd-ghim{ display:flex; flex-direction:column; gap:8px; margin:8px 0 4px; padding:10px 12px; border-radius:12px; background:#E6F6F8; color:#0B5563; font-size:13.5px; line-height:1.4; }
+    .bd-vt{ display:flex; flex-direction:column; gap:6px; margin:10px 0 4px; }
+    .bd-vt small{ font-size:12.5px; color:var(--muted); text-align:center; }
+    .bd-don{ margin-top:10px; padding:10px 12px; border-radius:14px; background:#F5F7FA; box-shadow:inset 4px 0 0 #D97706; }
+    .bd-don.nhan{ box-shadow:inset 4px 0 0 #1D4ED8; }
+    .bd-don .t{ display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+    .bd-don .t b{ font-size:15px; }
+    .bd-don .t span{ font-size:12.5px; color:var(--muted); white-space:nowrap; }
+    .bd-don small{ display:block; margin-top:2px; font-size:13px; color:var(--muted); }
+    .bd-don small.gc{ color:var(--ink); }
+    .bd-don .bd-acts{ margin-top:8px; }
+    .bd-res .ic.so{ background:#E6F6F8; color:#0E7490; }
+    .vt-row{ display:flex; gap:8px; align-items:stretch; margin-top:12px; }
+    .vt-btn{ flex:1; min-width:0; display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; border:1.5px dashed #9DB4CF; background:#F7FAFD; color:var(--ink); text-align:left; }
+    .vt-btn > i{ flex:none; width:36px; height:36px; border-radius:11px; display:grid; place-items:center; background:#E8F0FB; color:#1D4ED8; font-size:16px; }
+    .vt-btn span{ display:flex; flex-direction:column; min-width:0; }
+    .vt-btn b{ font-size:14.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .vt-btn small{ font-size:12.5px; color:var(--muted); line-height:1.35; }
+    .vt-row.on .vt-btn{ border-style:solid; border-color:#1D4ED8; background:#EEF4FF; }
+    .vt-row.on .vt-btn > i{ background:#1D4ED8; color:#fff; }
+    .vt-x{ flex:none; width:46px; border-radius:14px; border:1.5px solid var(--line); background:#fff; color:var(--muted); font-size:16px; }
 
     /* ================= BẢN ĐỒ — kiểu dùng chung (ghim, nhãn vùng, nút Leaflet) ================= */
     .leaflet-container{ font-family:inherit; background:#E9EEF3; }
@@ -854,6 +931,24 @@
     .mv.mid{ width:12px !important; height:12px !important; margin:-6px 0 0 -6px !important; border-width:2px; opacity:.75; cursor:copy; }
     .mv.first{ background:var(--c, #2563EB); }
     .mv:hover{ transform:scale(1.25); }
+    /* nền nhạt (khi không có bản đồ vector): bớt màu để vùng tô nổi bật */
+    .mt-nhat{ filter:saturate(.35) brightness(1.06) contrast(.9); }
+    /* menu chọn nền */
+    .mnen{ position:absolute; z-index:1200; right:0; top:calc(100% + 6px); width:250px; padding:6px; border-radius:14px; background:#fff; box-shadow:0 16px 36px -12px rgba(15,35,64,.45), 0 0 0 1px rgba(15,35,64,.08); }
+    .mnen-t{ display:block; padding:6px 10px 4px; font-size:12px; color:#5B6B80; font-weight:700; }
+    .mnen button{ display:flex; align-items:center; gap:10px; width:100%; padding:9px 10px; border:0; border-radius:10px; background:none; text-align:left; cursor:pointer; font:inherit; color:#0F2340; }
+    .mnen button:hover, .mnen button:focus-visible{ background:#F1F5FA; outline:none; }
+    .mnen button i{ width:30px; height:30px; flex:none; display:grid; place-items:center; border-radius:9px; background:#EEF3F9; color:#1D4ED8; font-size:14px; }
+    .mnen button span{ display:flex; flex-direction:column; line-height:1.25; min-width:0; }
+    .mnen button b{ font-size:14px; }
+    .mnen button small{ font-size:12px; color:#5B6B80; }
+    .mnen button[aria-checked="true"]{ background:#EAF2FF; }
+    .mnen button[aria-checked="true"] i{ background:#1D4ED8; color:#fff; }
+    /* lớp yêu cầu điều phối / đơn trên bản đồ */
+    .mdon{ display:grid; place-items:center; min-width:30px; height:30px; padding:0 7px; border-radius:99px; background:var(--c); color:#fff; font-size:12.5px; font-weight:800; border:2.5px solid #fff; box-shadow:0 6px 14px -6px rgba(15,35,64,.6), 0 0 0 1px rgba(15,35,64,.18); transform:translate(-50%, -50%); white-space:nowrap; }
+    .mdon.cum{ min-width:38px; height:38px; font-size:14px; }
+    .mdon i{ font-size:12px; }
+    .mpin.so{ background:#0E7490; }
 
     /* =====================================================================
        QUÉT MÃ BẰNG CAMERA — toàn màn hình (điện thoại) / khung giữa (máy tính)
@@ -1098,6 +1193,10 @@
           <label class="lb" for="f-gc"><i class="fa-regular fa-note-sticky"></i> Ghi chú</label>
           <div class="fw"><textarea id="f-gc" class="field" rows="2" placeholder="VD: khách hẹn giao sau 17h" maxlength="500"></textarea><button type="button" class="fx" data-clr="f-gc" aria-label="Xóa ghi chú" hidden><i class="fa-solid fa-xmark"></i></button></div>
           <div class="quick" id="q-gc" hidden></div>
+          <div class="vt-row" id="vt-row" hidden>
+            <button type="button" class="vt-btn" id="vt-btn" onclick="bdChonViTri()"><i class="fa-solid fa-map-pin"></i><span><b id="vt-t">Gắn vị trí giao</b><small id="vt-s">Chọn trên bản đồ — người nhận thấy đơn trên bản đồ, bấm là chỉ đường</small></span></button>
+            <button type="button" class="vt-x" id="vt-x" onclick="vtBo()" hidden aria-label="Bỏ vị trí giao"><i class="fa-solid fa-xmark"></i></button>
+          </div>
           <datalist id="dl-den"></datalist>
         </section>
       </div>
@@ -1208,19 +1307,26 @@
     <!-- ===================== LỊCH LÀM ===================== -->
     <section id="v-lich" class="view" hidden>
       <div class="vh"><div><h1>Lịch làm</h1><p id="lich-sub">Ca làm theo tuần do admin xếp</p></div></div>
+      <section class="lt-today" id="lich-today" hidden></section>
       <div class="seg" id="lich-seg" role="tablist" aria-label="Tuần">
         <button type="button" class="on" data-w="0" onclick="lichWeek(0)">Tuần này</button>
         <button type="button" data-w="1" onclick="lichWeek(1)">Tuần sau</button>
       </div>
       <section class="pn" id="lich-me"></section>
       <section class="pn" id="lich-team-pn" hidden>
-        <h2><i class="fa-solid fa-people-group"></i> Cả bưu cục</h2>
-        <div class="team" id="lich-team"></div>
+        <h2><i class="fa-solid fa-people-group"></i> Cả bưu cục <span class="opt" id="lich-team-sum"></span></h2>
+        <div class="ld-chips" id="lich-team-days" role="tablist" aria-label="Chọn ngày"></div>
+        <div id="lich-team-day"></div>
+        <details class="ld-all"><summary><i class="fa-solid fa-table"></i> Xem bảng cả tuần</summary><div class="team" id="lich-team"></div></details>
+      </section>
+      <section class="pn" id="lich-cong-pn" hidden>
+        <h2><i class="fa-solid fa-chart-simple"></i> Công của bạn <span class="opt">theo lịch đã công bố</span></h2>
+        <div class="lc" id="lich-cong"></div>
       </section>
       <section class="pn" id="lich-dk-pn" hidden>
-        <h2><i class="fa-solid fa-calendar-plus"></i> Xin nghỉ / đổi ca</h2>
+        <h2><i class="fa-solid fa-calendar-plus"></i> Xin nghỉ</h2>
         <p class="tiny" style="margin:-4px 0 12px" id="lich-rule"></p>
-        <button type="button" class="btn btn-go btn-block" onclick="openDk()"><i class="fa-solid fa-pen-to-square"></i> Tạo đăng ký mới</button>
+        <button type="button" class="btn btn-go btn-block" onclick="openDk()"><i class="fa-solid fa-pen-to-square"></i> Xin nghỉ</button>
         <div class="list-head" style="margin-top:16px"><span id="dk-sum">Đăng ký của bạn</span></div>
         <div id="dk-list"></div>
       </section>
@@ -1241,7 +1347,8 @@
         <div class="bd-fab">
           <button type="button" id="bd-me" aria-label="Vị trí của tôi" title="Vị trí của tôi"><i class="fa-solid fa-location-crosshairs"></i></button>
           <button type="button" id="bd-home" aria-label="Về bưu cục" title="Về bưu cục"><i class="fa-solid fa-house-flag"></i></button>
-          <button type="button" id="bd-lop" aria-label="Đổi nền: đường phố / vệ tinh" title="Đổi nền: đường phố / vệ tinh"><i class="fa-solid fa-layer-group"></i></button>
+          <button type="button" id="bd-lop" aria-label="Chọn nền bản đồ" title="Chọn nền bản đồ" aria-haspopup="menu"><i class="fa-solid fa-layer-group"></i></button>
+          <button type="button" id="bd-don" aria-label="Đơn của tôi trên bản đồ" title="Đơn của tôi (có vị trí giao)" aria-pressed="false" hidden><i class="fa-solid fa-box"></i><b id="bd-don-n" hidden></b></button>
         </div>
         <div class="bd-msg" id="bd-msg" hidden></div>
         <div class="bd-bot">
@@ -1308,26 +1415,24 @@
       <div style="margin-top:14px">
         <label class="set"><i class="fa-solid fa-volume-high"></i><span>Âm báo khi quét<small>Bíp khi thêm mã, báo mã trùng</small></span><input type="checkbox" id="me-snd" onchange="setSound(this.checked)"></label>
         <div class="set" id="me-install"><i class="fa-solid fa-mobile-screen"></i><span>Thêm vào màn hình chính<small id="me-install-t"></small></span></div>
-        <div class="set"><i class="fa-solid fa-circle-info"></i><span>Phiên bản 3.13.0<small id="me-mode"></small></span></div>
+        <div class="set"><i class="fa-solid fa-circle-info"></i><span>Phiên bản 3.14.0<small id="me-mode"></small></span></div>
       </div>
       <button type="button" class="btn btn-line btn-block me-out" id="me-out" onclick="meDangXuat()" hidden><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</button>
     </div>
   </div>
 
-  <!-- Đăng ký nghỉ / đổi ca -->
+  <!-- Xin nghỉ -->
   <div class="sheet-back" id="dk" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dk-t">
-      <h3 id="dk-t">Xin nghỉ / đổi ca <button type="button" class="x" onclick="closeSheet('dk')" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button></h3>
-      <p class="lead">Admin duyệt xong sẽ tự cập nhật vào lịch làm.</p>
-      <div class="grp-t">Xin nghỉ</div>
+      <h3 id="dk-t">Xin nghỉ <button type="button" class="x" onclick="closeSheet('dk')" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button></h3>
+      <p class="lead">Admin duyệt xong sẽ tự cập nhật vào lịch làm. Cần đổi ca thì báo trực tiếp admin.</p>
+      <div class="grp-t">Nghỉ</div>
       <div class="opts" id="dk-opt-n"></div>
-      <div class="grp-t">Đổi ca làm</div>
-      <div class="opts" id="dk-opt-c"></div>
       <div class="grp-t" id="dk-days-t">Chọn ngày (chọn được nhiều ngày)</div>
       <div class="dates" id="dk-dates"></div>
       <label class="lb" for="dk-lydo">Lý do <span style="font-weight:500;color:var(--muted)">(không bắt buộc)</span></label>
       <textarea id="dk-lydo" class="field" rows="2" maxlength="300" placeholder="VD: việc gia đình"></textarea>
-      <button type="button" class="btn btn-go btn-block" style="margin-top:14px" id="dk-send" onclick="sendDk()"><i class="fa-solid fa-paper-plane"></i> Gửi đăng ký</button>
+      <button type="button" class="btn btn-go btn-block" style="margin-top:14px" id="dk-send" onclick="sendDk()"><i class="fa-solid fa-paper-plane"></i> Gửi xin nghỉ</button>
     </div>
   </div>
 
@@ -1843,8 +1948,11 @@
 
   <script>
     /* ================= BẢN ĐỒ — phần dùng chung (trang admin + app bưu tá) =================
-       Nền OpenStreetMap / ảnh vệ tinh Esri (trình duyệt tải trực tiếp, không cần khóa API).
-       Thư viện Leaflet chỉ tải khi mở bản đồ lần đầu (không làm chậm lúc mở trang).
+       Nền (trình duyệt tải trực tiếp, không cần khóa API):
+         · "Rõ nét" / "Nền nhạt": bản đồ vector OpenFreeMap (miễn phí, không giới hạn) vẽ bằng MapLibre — chữ sắc nét,
+           tên đường tiếng Việt; máy không hỗ trợ WebGL hoặc mạng lỗi → tự chuyển về nền OpenStreetMap.
+         · "OpenStreetMap": nền ảnh cũ, nhẹ máy.  · "Vệ tinh": ảnh Esri + lớp tên đường / địa danh.
+       Thư viện chỉ tải khi mở bản đồ lần đầu (không làm chậm lúc mở trang).
        Vùng lưu dạng "vĩ,kinh;vĩ,kinh;…" (5 số lẻ ≈ 1 m). */
     const MAPC = (function(){
       const SL = String.fromCharCode(47);
@@ -1854,6 +1962,21 @@
       const SAT = url(['server.arcgisonline.com', 'ArcGIS', 'rest', 'services', 'World_Imagery', 'MapServer', 'tile', '{z}', '{y}', '{x}']);
       const GMAP = url(['www.google.com', 'maps', '']);
       const OSM_CR = '© <a href="' + url(['www.openstreetmap.org', 'copyright']) + '" target="_blank" rel="noopener">OpenStreetMap</a>';
+      const ESRI = svc => url(['server.arcgisonline.com', 'ArcGIS', 'rest', 'services'].concat(svc).concat(['MapServer', 'tile', '{z}', '{y}', '{x}']));
+      const SAT_DUONG = ESRI(['Reference', 'World_Transportation']), SAT_TEN = ESRI(['Reference', 'World_Boundaries_and_Places']);
+      const JSD = url(['cdn.jsdelivr.net', 'npm', '']);
+      const ML = JSD + ['maplibre-gl@5.24.1', 'dist', ''].join(SL);
+      const MLL = JSD + ['@maplibre', 'maplibre-gl-leaflet@0.1.4', 'leaflet-maplibre-gl.js'].join(SL);
+      const PCL = JSD + ['polygon-clipping@0.15.7', 'dist', 'polygon-clipping.umd.min.js'].join(SL);
+      const OFM = url(['tiles.openfreemap.org', 'styles', '']);
+      const OFM_CR = '<a href="' + url(['openfreemap.org', '']) + '" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles · ' + OSM_CR;
+      // các nền chọn được (k lưu vào máy)
+      const NEN = [
+        { k:'ro', n:'Rõ nét', mo:'Tên đường sắc nét, dễ đọc', ic:'fa-map', vec:'liberty' },
+        { k:'nhat', n:'Nền nhạt', mo:'Vùng màu nổi bật, dễ phân vùng', ic:'fa-layer-group', vec:'positron' },
+        { k:'duong', n:'OpenStreetMap', mo:'Nền cũ, nhẹ máy', ic:'fa-road' },
+        { k:'vetinh', n:'Vệ tinh', mo:'Ảnh thật + tên đường', ic:'fa-satellite' }
+      ];
       const MAU = ['#2563EB', '#DC2626', '#059669', '#D97706', '#7C3AED', '#DB2777', '#0891B2', '#65A30D', '#EA580C', '#4F46E5', '#0D9488', '#9333EA'];
       let ld = null;
       function load(){
@@ -1872,12 +1995,143 @@
         });
         return ld;
       }
-      // nền bản đồ: đường phố (mặc định) / vệ tinh
-      function nen(L){
-        return {
-          duong:L.tileLayer(OSM, { maxZoom:19, maxNativeZoom:19, attribution:OSM_CR }),
-          vetinh:L.tileLayer(SAT, { maxZoom:19, maxNativeZoom:18, attribution:'Ảnh vệ tinh © Esri' })
-        };
+      // tải 1 tệp script / css (dùng cho thư viện vẽ vector và cắt vùng — chỉ tải khi cần)
+      function js(src, ready, ms){
+        return new Promise((res, rej) => {
+          if (ready()) return res();
+          const s = document.createElement('script');
+          s.src = src; s.crossOrigin = ''; s.async = true;
+          const t = setTimeout(() => { s.remove(); rej(new Error('Tải thư viện quá lâu')); }, ms || 25000);
+          s.onload = () => { clearTimeout(t); if (ready()) res(); else rej(new Error('Không mở được thư viện')); };
+          s.onerror = () => { clearTimeout(t); s.remove(); rej(new Error('Không tải được thư viện — kiểm tra mạng')); };
+          document.head.appendChild(s);
+        });
+      }
+      function css(href){
+        if (document.querySelector('link[data-mapc="' + href + '"]')) return;
+        const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.crossOrigin = ''; l.setAttribute('data-mapc', href);
+        document.head.appendChild(l);
+      }
+      function webgl(){ try{ const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }catch(e){ return false; } }
+      let vecLd = null;
+      function loadVec(){
+        if (window.maplibregl && window.L && window.L.maplibreGL) return Promise.resolve();
+        if (vecLd) return vecLd;
+        css(ML + 'maplibre-gl.css');
+        vecLd = js(ML + 'maplibre-gl.js', () => !!window.maplibregl, 30000).then(() => js(MLL, () => !!(window.L && window.L.maplibreGL), 15000));
+        vecLd.catch(() => { vecLd = null; });
+        return vecLd;
+      }
+      // kiểu bản đồ OpenFreeMap, đổi nhãn sang tên tiếng Việt (name:vi → name)
+      const kieu = {};
+      async function styleVi(ten){
+        if (!kieu[ten]){
+          const ctl = window.AbortController ? new AbortController() : null, t = setTimeout(() => ctl && ctl.abort(), 12000);
+          try{
+            const r = await fetch(OFM + ten, ctl ? { signal:ctl.signal } : {});
+            if (!r.ok) throw new Error('Kiểu bản đồ lỗi ' + r.status);
+            const st = await r.json();
+            (st.layers || []).forEach(l => {
+              const f = l.layout && l.layout['text-field'];
+              if (f && JSON.stringify(f).indexOf('name') >= 0 && !/housenumber/.test(l['source-layer'] || '')) l.layout['text-field'] = ['coalesce', ['get', 'name:vi'], ['get', 'name']];
+            });
+            kieu[ten] = st;
+          }finally{ clearTimeout(t); }
+        }
+        return JSON.parse(JSON.stringify(kieu[ten]));
+      }
+      function raster(L, k){
+        if (k === 'vetinh') return L.layerGroup([
+          L.tileLayer(SAT, { maxZoom:19, maxNativeZoom:18, attribution:'Ảnh vệ tinh © Esri' }),
+          L.tileLayer(SAT_DUONG, { maxZoom:19, maxNativeZoom:18, opacity:.95 }),
+          L.tileLayer(SAT_TEN, { maxZoom:19, maxNativeZoom:18 })
+        ]);
+        return L.tileLayer(OSM, { maxZoom:19, maxNativeZoom:19, attribution:OSM_CR, className:k === 'nhat' ? 'mt-nhat' : '' });
+      }
+      // Bộ điều khiển nền cho 1 bản đồ: set('ro' | 'nhat' | 'duong' | 'vetinh') → Promise<k thực dùng>
+      //   nền vector lỗi (không WebGL, không tải được, quá 15 giây chưa hiện) → tự về OpenStreetMap, gọi loi(thông báo)
+      function nenCtl(L, map, loi){
+        let cur = null, k = '', tok = 0;
+        const dat = (lay, kk) => { if (cur) map.removeLayer(cur); cur = lay; k = kk; lay.addTo(map); if (lay.bringToBack) lay.bringToBack(); };
+        const luiVe = (kk, msg) => { dat(raster(L, kk === 'nhat' ? 'nhat' : 'duong'), kk === 'nhat' ? 'nhat' : 'duong'); if (loi) loi(msg); };
+        async function set(kk){
+          const def = NEN.find(x => x.k === kk) || NEN[0], my = ++tok;
+          if (!def.vec){ dat(raster(L, def.k), def.k); return k; }
+          try{
+            if (!webgl()) throw new Error('Máy này không vẽ được bản đồ rõ nét (thiếu WebGL)');
+            const r = await Promise.all([styleVi(def.vec), loadVec()]);
+            if (my !== tok) return k;
+            const lay = L.maplibreGL({ style:r[0], attribution:OFM_CR, interactive:false });
+            dat(lay, def.k);
+            const gl = lay.getMaplibreMap && lay.getMaplibreMap();
+            if (gl){
+              let xong = false;
+              const hong = msg => { if (xong || my !== tok || cur !== lay) return; xong = true; luiVe(def.k, msg); };
+              gl.once('load', () => { xong = true; });
+              gl.on('error', ev => { if (!xong) hong('Không tải được bản đồ rõ nét'); else if (ev && ev.error && /webgl|context/i.test(String(ev.error.message))) hong('Bản đồ rõ nét bị lỗi hiển thị'); });
+              setTimeout(() => hong('Bản đồ rõ nét tải quá lâu'), 15000);
+            }
+          }catch(e){
+            if (my !== tok) return k;
+            luiVe(def.k, (e && e.message ? e.message : 'Không mở được bản đồ rõ nét') + ' — đang dùng nền OpenStreetMap.');
+          }
+          return k;
+        }
+        return { set, get:() => k };
+      }
+      // menu chọn nền (gắn vào nút trên bản đồ)
+      function nenMenu(btn, ctl, chon){
+        const cu = btn.parentNode.querySelector('.mnen');
+        if (cu){ cu.remove(); return; }
+        const m = document.createElement('div');
+        m.className = 'mnen'; m.setAttribute('role', 'menu');
+        m.innerHTML = '<b class="mnen-t">Nền bản đồ</b>' + NEN.map(x => '<button type="button" role="menuitemradio" aria-checked="' + (ctl.get() === x.k) + '" data-nen="' + x.k + '"><i class="fa-solid ' + x.ic + '"></i><span><b>' + x.n + '</b><small>' + x.mo + '</small></span></button>').join('');
+        btn.parentNode.appendChild(m);
+        const dong = ev => { if (ev && (m.contains(ev.target) || btn.contains(ev.target))) return; m.remove(); document.removeEventListener('pointerdown', dong, true); };
+        setTimeout(() => document.addEventListener('pointerdown', dong, true), 0);
+        m.addEventListener('click', ev => { const b = ev.target.closest('[data-nen]'); if (!b) return; m.remove(); document.removeEventListener('pointerdown', dong, true); chon(b.dataset.nen); });
+        const f = m.querySelector('[aria-checked="true"]') || m.querySelector('button'); if (f) f.focus();
+      }
+      const nenTen = k => (NEN.find(x => x.k === k) || NEN[0]).n;
+      // nền cũ (3.13): giữ cho chỗ nào còn gọi
+      function nen(L){ return { duong:raster(L, 'duong'), vetinh:raster(L, 'vetinh') }; }
+
+      /* ---------- hình học cho vẽ vùng ---------- */
+      // giản lược đường vẽ tay (Douglas–Peucker trên toạ độ màn hình, sai số tol px)
+      function simplify(pts, tol){
+        if (pts.length < 4) return pts.slice();
+        const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
+        const st = [[0, pts.length - 1]];
+        while (st.length){
+          const [a, b] = st.pop(); let md = 0, mi = -1;
+          const ax = pts[a][0], ay = pts[a][1], bx = pts[b][0], by = pts[b][1], dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+          for (let i = a + 1; i < b; i++){
+            const t = L2 ? Math.max(0, Math.min(1, ((pts[i][0] - ax) * dx + (pts[i][1] - ay) * dy) / L2)) : 0;
+            const d = Math.hypot(pts[i][0] - (ax + t * dx), pts[i][1] - (ay + t * dy));
+            if (d > md){ md = d; mi = i; }
+          }
+          if (md > tol && mi > 0){ keep[mi] = 1; st.push([a, mi], [mi, b]); }
+        }
+        return pts.filter((p, i) => keep[i]);
+      }
+      // điểm gần nhất trên đoạn ab (toạ độ phẳng)
+      function nearSeg(p, a, b){
+        const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
+        const t = L2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)) : 0;
+        return [a[0] + t * dx, a[1] + t * dy];
+      }
+      // thư viện cắt vùng (phần chồng nhau) — tải khi cần
+      const loadClip = () => js(PCL, () => !!window.polygonClipping, 20000).then(() => window.polygonClipping);
+      // vùng A trừ đi các vùng khác (toạ độ [vĩ, kinh]) → giữ mảnh lớn nhất; null nếu bị trừ hết
+      async function truVung(A, others){
+        const pc = await loadClip();
+        const ring = pts => { const r = pts.map(p => [p[1], p[0]]); r.push(r[0].slice()); return [r]; };
+        let kq = [ring(A)];
+        others.forEach(o => { if (o.length >= 3 && kq.length) kq = pc.difference(kq, [ring(o)]); });
+        if (!kq.length) return null;
+        const manh = kq.map(poly => poly[0].slice(0, -1).map(c => [c[1], c[0]])).filter(r => r.length >= 3);
+        manh.sort((a, b) => areaKm2(b) - areaKm2(a));
+        return manh.length ? { pts:manh[0], soManh:manh.length } : null;
       }
       function parse(p){
         if (Array.isArray(p)) return p.filter(a => Array.isArray(a) && isFinite(a[0]) && isFinite(a[1])).map(a => [Number(a[0]), Number(a[1])]);
@@ -1964,7 +2218,25 @@
         });
       }
       const MAC_DINH = [20.9506, 105.7366];   // khung nhìn ban đầu khi admin chưa đặt vị trí bưu cục
-      return { load, nen, parse, enc, inPoly, areaKm2, center, dist, distPoly, zoneAt, fmtDist, fmtArea, dirUrl, viewUrl, fold, ghim, nhan, viTri, MAU, ICON_DIEM, MAC_DINH };
+      // chỉ đường qua nhiều điểm trên Google Maps (tối đa 9 điểm dừng + đích)
+      function routeUrl(goc, ds){
+        const p = ll => Number(ll[0]).toFixed(6) + ',' + Number(ll[1]).toFixed(6);
+        if (!ds.length) return '';
+        const dich = ds[ds.length - 1], giua = ds.slice(0, -1).slice(0, 9);
+        return GMAP + 'dir/?api=1' + (goc ? '&origin=' + p(goc) : '') + '&destination=' + p(dich) + (giua.length ? '&waypoints=' + encodeURIComponent(giua.map(p).join('|')) : '') + '&travelmode=driving';
+      }
+      // xếp thứ tự đi: điểm gần nhất trước (đủ dùng cho vài chục điểm)
+      function thuTu(goc, ds){
+        const con = ds.slice(), out = []; let cur = goc;
+        while (con.length){
+          let bi = 0;
+          if (cur){ let bd = Infinity; con.forEach((x, i) => { const d = dist(cur, x.ll); if (d < bd){ bd = d; bi = i; } }); }
+          const x = con.splice(bi, 1)[0]; out.push(x); cur = x.ll;
+        }
+        return out;
+      }
+      return { load, nen, nenCtl, nenMenu, nenTen, NEN, parse, enc, inPoly, areaKm2, center, dist, distPoly, zoneAt, fmtDist, fmtArea, dirUrl, viewUrl, routeUrl, thuTu, fold, ghim, nhan, viTri,
+               simplify, nearSeg, truVung, loadClip, js, MAU, ICON_DIEM, MAC_DINH };
     })();
     /* ================= APP BƯU TÁ — phần chung: máy chủ, hồ sơ, điều hướng, thông báo ================= */
     /* Báo lỗi ngay trên màn hình (nếu có) */
@@ -2471,13 +2743,22 @@
     window.addEventListener('offline', netState);
 
     /* ---------------- Ca hôm nay trên đầu trang ---------------- */
-    const CA = { cn:'Cả ngày', s:'Sáng', c:'Chiều', n:'Nghỉ' };
+    // mẫu ca mặc định; máy chủ gửi mẫu admin đang dùng (giờ, công, màu, ca riêng) trong cfg.ca
+    const CA_MD = [
+      { k:'cn', ten:'Cả ngày', ngan:'Cả ngày', loai:'lam', bd:'07:30', kt:'17:30', cong:1, mau:'#0F2340' },
+      { k:'s', ten:'Sáng', ngan:'Sáng', loai:'lam', bd:'07:30', kt:'11:30', cong:0.5, mau:'#E9A100' },
+      { k:'c', ten:'Chiều', ngan:'Chiều', loai:'lam', bd:'13:30', kt:'17:30', cong:0.5, mau:'#7C3AED' },
+      { k:'n', ten:'Nghỉ', ngan:'Nghỉ', loai:'nghi', bd:'', kt:'', cong:0, mau:'#E11D48' }
+    ];
+    const caDs = () => (APP.cfg && APP.cfg.ca && APP.cfg.ca.length ? APP.cfg.ca : CA_MD);
+    const caOf = k => (k ? caDs().find(c => c.k === k) || null : null);
     function headerShift(){
       const w = APP.d && APP.d.lich && APP.d.lich[0], t = today();
       let v = null;
       if (w && w.pub && w.cua){ const i = (w.ngay || []).indexOf(t); if (i >= 0) v = w.cua[i] || ''; }
-      $('top-shift').hidden = v === null || v === '';
-      if (v) $('top-shift-t').textContent = CA[v] || v;
+      const c = caOf(v);
+      $('top-shift').hidden = !c;
+      if (c){ $('top-shift-t').textContent = c.ngan || c.ten; $('top-shift').title = c.ten + (c.bd && c.kt ? ' ' + c.bd + '–' + c.kt : ''); }
     }
     /* ================= ĐIỀU PHỐI: gửi mã đơn để admin xử lý ================= */
     const LOAI = {
@@ -2501,12 +2782,12 @@
     // S: trạng thái điều phối (giữ tên cũ)
     const S = { loai:'', app:'', codes:[], imgs:[], mine:[], mineLoaded:false, view:'form', sending:false, decoding:false, imgSeq:0,
                 scanStack:[], newFrom:-1, showAll:false, last:null, upRun:0, qAll:{},
-                nguoi:[], dang:-1, giao:{}, denAuto:'', chon:new Set(), mo:{}, kvLoc:'' };   // điều cho ai (1 hoặc nhiều người) — xem mục 3
+                nguoi:[], dang:-1, giao:{}, denAuto:'', chon:new Set(), mo:{}, kvLoc:'', vt:null };   // điều cho ai (1 hoặc nhiều người) — xem mục 3; vt: vị trí giao chọn trên bản đồ
 
     /* ---------------- Nháp (giữ lại khi lỡ tải lại trang) ---------------- */
     function saveDraft(){
       sset(K.draft, JSON.stringify({ loai:S.loai, app:S.app, codes:S.codes, den:$('f-den').value, gc:$('f-gc').value, attach:$('f-attach').checked,
-                                     nguoi:S.nguoi, dang:S.dang, giao:S.giao, denAuto:S.denAuto }));
+                                     nguoi:S.nguoi, dang:S.dang, giao:S.giao, denAuto:S.denAuto, vt:S.vt }));
       renderSendbar();
     }
     function loadDraft(){
@@ -2518,6 +2799,7 @@
       $('f-den').value = d.den || ''; $('f-gc').value = d.gc || '';
       $('f-attach').checked = d.attach !== false;
       S.denAuto = typeof d.denAuto === 'string' ? d.denAuto : '';
+      S.vt = d.vt && isFinite(d.vt.lat) && isFinite(d.vt.lng) ? { lat:Number(d.vt.lat), lng:Number(d.vt.lng), dc:String(d.vt.dc || '').slice(0, 160) } : null;
       if (Array.isArray(d.nguoi)){
         S.nguoi = d.nguoi.filter(x => x && typeof x.ten === 'string' && x.ten.trim()).slice(0, MAX_NGUOI)
                    .map(x => ({ ten:String(x.ten).slice(0, 80), den:String(x.den || '').slice(0, 120), auto:!!x.auto }));
@@ -3222,6 +3504,7 @@
           gc:$('f-gc').value.trim(), tok:tk
         };
         if (phan) payload.phan = phan;
+        if (S.vt && coTinhNang('vt')) payload.vt = S.vt;
         // Gửi nền: lưu vào "hộp thư đi" rồi trả màn hình ngay — không bắt bưu tá chờ máy chủ (Apps Script thường mất 2–5 giây).
         // Tắt app giữa chừng / mất mạng → lần mở sau tự gửi nốt; mã tok giúp máy chủ không tạo 2 bản.
         obGhi(obDoc().filter(j => j.tok !== tk).concat([{ tok:tk, p:payload, t:Date.now(), n:0 }]));
@@ -3230,9 +3513,9 @@
         S.last = { id:'', tok:tk, pend:true, loai:payload.loai, app:payload.app, so:payload.ma.length, anh:payload.anh.length, cho:payload.cho, den:payload.den, gc:payload.gc, t:Date.now(), phan };
         S.imgs.forEach(x => URL.revokeObjectURL(x.url));
         S.codes = []; S.imgs = []; S.newFrom = -1; S.showAll = false; S.app = ''; S.qAll = {};
-        S.nguoi = []; S.giao = {}; S.dang = -1; S.denAuto = ''; S.chon.clear(); S.mo = {};
+        S.nguoi = []; S.giao = {}; S.dang = -1; S.denAuto = ''; S.chon.clear(); S.mo = {}; S.vt = null;
         $('f-den').value = ''; $('f-gc').value = ''; $('bad-note').hidden = true;
-        renderCodes(); renderImgs(); renderApp(); renderNguoi(); renderQuick(); saveDraft();
+        renderCodes(); renderImgs(); renderApp(); renderNguoi(); renderQuick(); renderVt(); saveDraft();
         sfx('done'); vib([60, 40, 120]);
         showDone(); renderMine();
         obChay();
@@ -3399,6 +3682,20 @@
       catch(err){ b.disabled = false; toast(err.message, 4000); sfx('err'); }
     });
 
+    /* ---------------- Vị trí giao (chọn trên bản đồ, gửi kèm yêu cầu) ---------------- */
+    function renderVt(){
+      const row = $('vt-row'); if (!row) return;
+      const co = !!(APP.cfg && APP.cfg.quyen && APP.cfg.quyen.bd && APP.cfg.bd && coTinhNang('vt'));
+      row.hidden = !co;
+      if (!co) return;
+      row.classList.toggle('on', !!S.vt);
+      $('vt-t').textContent = S.vt ? 'Vị trí giao: ' + (S.vt.dc || (S.vt.lat.toFixed(5) + ', ' + S.vt.lng.toFixed(5))) : 'Gắn vị trí giao';
+      $('vt-s').textContent = S.vt ? 'Người nhận thấy đơn trên bản đồ · bấm để đổi' : 'Chọn trên bản đồ — người nhận thấy đơn trên bản đồ, bấm là chỉ đường';
+      $('vt-x').hidden = !S.vt;
+    }
+    function vtDat(lat, lng, dc){ S.vt = { lat:Number(lat), lng:Number(lng), dc:String(dc || '').slice(0, 160) }; renderVt(); saveDraft(); }
+    function vtBo(){ S.vt = null; renderVt(); saveDraft(); sfx('tap'); }
+
     /* ================= NGƯỜI DÙNG: chọn người nhận ("Điều cho ai") + đăng nhập ("Bạn là ai?") =================
        Chỉ admin thêm người (trang Người dùng). App chỉ cho chọn người có trong danh sách: tìm theo tên, mã đoạn 3,
        tuyến, khu vực; lọc theo khu vực. Máy chủ chưa có danh sách người dùng (bản cũ) → vẫn gõ được tên như trước. */
@@ -3506,6 +3803,7 @@
       $('cho-opt').textContent = dpnOn() ? '· chọn được nhiều người' : '· 1 người';
       $('cho-pick-s').textContent = S.nguoi.length ? (S.nguoi.length > 1 ? 'Thêm / bỏ người — đang chọn ' + S.nguoi.length + ' người' : 'Đổi người hoặc thêm người để chia mã') : 'Tìm tên, mã đoạn 3, tuyến, khu vực';
       $('cho-map').hidden = !(APP.cfg.quyen.bd && APP.cfg.bd && APP.cfg.bd.n);
+      renderVt();
       if (!one){ box.hidden = true; box.innerHTML = ''; return; }
       const doan = doanCua(one.ten), kv = kvCua(one.ten), t = tuyenCua(one.ten);
       box.hidden = false;
@@ -3554,8 +3852,11 @@
 
     /* ================= BẢN ĐỒ PHÂN VÙNG (app bưu tá) =================
        Xem vùng admin vẽ, chạm 1 điểm / tìm địa chỉ → biết thuộc vùng nào, ai phụ trách → "Điều cho" người đó.
-       Dữ liệu vùng chỉ tải khi mở tab (không làm chậm lúc mở app); máy chủ đổi vùng → mã phiên bản đổi → tải lại. */
-    const BD = { L:null, map:null, data:null, v:'', stale:false, nen:null, lop:'duong', g:null, sel:null, me:null, zones:[], err:'', busy:false, fit:false, tim:0, last:null };
+       Dữ liệu vùng chỉ tải khi mở tab (không làm chậm lúc mở app); máy chủ đổi vùng → mã phiên bản đổi → tải lại.
+       3.14: nền rõ nét / nền nhạt / vệ tinh có tên đường · "Đơn của tôi" (yêu cầu có vị trí giao) + lộ trình Google Maps
+             · kết quả tìm sai chỗ → kéo ghim đúng chỗ, "Ghim vào Sổ địa chỉ" cho cả bưu cục · chọn vị trí giao cho yêu cầu. */
+    const BD = { L:null, map:null, data:null, v:'', stale:false, nen:null, nenC:null, lop:'ro', g:null, dg:null, sel:null, me:null, meLL:null, zones:[], err:'', busy:false, fit:false, tim:0, last:null,
+                 don:false, chonVt:false };
     function bdApply(){
       const v = APP.cfg.bd ? APP.cfg.bd.v : '';
       if (BD.data && v !== BD.v){ BD.stale = true; if (APP.tab === 'bd') bdTai(); }
@@ -3572,7 +3873,7 @@
       if (!APP.cfg.bd){ bdMsg('<i class="fa-solid fa-map"></i><b>Chưa dùng được bản đồ</b><span>Máy chủ chưa cập nhật bản mới. Báo admin cập nhật Code.gs.</span>'); return; }
       try{
         if (!BD.map){ bdMsg('<i class="fa-solid fa-spinner fa-spin"></i><b>Đang mở bản đồ…</b>'); await bdMo(); }
-        if (!BD.data || BD.stale) await bdTai();
+        if (!BD.data || BD.stale || Date.now() - (BD.at || 0) > 120000) await bdTai();   // đơn trên bản đồ: làm mới sau 2 phút
         else bdMsg('');
         setTimeout(() => BD.map && BD.map.invalidateSize(), 80);
       }catch(e){
@@ -3585,21 +3886,22 @@
       BD.L = L;
       BD.map = L.map('bd-map', { zoomControl:false, attributionControl:true, tap:true, minZoom:5, maxZoom:19 });
       BD.map.attributionControl.setPrefix(false);
-      BD.nen = MAPC.nen(L);
-      BD.lop = sget('bt_bd_nen') === 'vetinh' ? 'vetinh' : 'duong';
-      BD.nen[BD.lop].addTo(BD.map);
+      BD.nenC = MAPC.nenCtl(L, BD.map, msg => toast(msg, 5000));
+      const nk = sget('bt_bd_nen');
+      BD.lop = MAPC.NEN.some(x => x.k === nk) ? nk : 'ro';
+      BD.nenC.set(BD.lop).then(k => { BD.lop = k; $('bd-lop').classList.toggle('on', k !== 'ro'); });
       BD.g = L.layerGroup().addTo(BD.map);
+      BD.dg = L.layerGroup().addTo(BD.map);
       const c = MAPC.MAC_DINH;
       BD.map.setView(c, 14);
       BD.map.on('click', e => bdCham(e.latlng.lat, e.latlng.lng, {}));
-      $('bd-lop').classList.toggle('on', BD.lop === 'vetinh');
     }
     async function bdTai(){
       if (BD.busy) return;
       BD.busy = true;
       try{
         const d = await runR('apBanDo', APP.dev);
-        BD.data = d; BD.v = APP.cfg.bd ? APP.cfg.bd.v : ''; BD.stale = false;
+        BD.data = d; BD.v = APP.cfg.bd ? APP.cfg.bd.v : ''; BD.stale = false; BD.at = Date.now();
         bdMsg('');
         bdVe();
       }catch(e){
@@ -3640,7 +3942,8 @@
         else if (bc) BD.map.setView([bc.lat, bc.lng], bc.z || 15);
       }
       bdChips();
-      if (!BD.zones.length) bdMsg('<i class="fa-solid fa-draw-polygon"></i><b>Admin chưa vẽ vùng nào</b><span>Khi admin vẽ khu vực trên trang Bản đồ, vùng sẽ hiện ở đây.</span>');
+      bdDonVe(false);
+      if (!BD.zones.length && !BD.chonVt) bdMsg('<i class="fa-solid fa-draw-polygon"></i><b>Admin chưa vẽ vùng nào</b><span>Khi admin vẽ khu vực trên trang Bản đồ, vùng sẽ hiện ở đây.</span>');
     }
     // hàng chip khu vực dưới bản đồ: vùng của tôi trước
     function bdChips(){
@@ -3655,10 +3958,15 @@
       bdTheVung(z);
       sfx('tap');
     }
-    function bdGhim(lat, lng){
+    // ghim đỏ tại điểm đang xem; kết quả tìm địa chỉ → kéo được (sai chỗ thì kéo tới đúng chỗ)
+    function bdGhim(lat, lng, keo){
       const L = BD.L;
       if (BD.sel) BD.sel.remove();
-      BD.sel = L.marker([lat, lng], { icon:MAPC.ghim(L, 'fa-location-crosshairs', '#E0005A', 'sel'), zIndexOffset:800, interactive:false }).addTo(BD.g);
+      BD.sel = L.marker([lat, lng], { icon:MAPC.ghim(L, 'fa-location-crosshairs', '#E0005A', 'sel'), zIndexOffset:800, interactive:!!keo, draggable:!!keo, title:keo ? 'Kéo tới đúng vị trí' : '' }).addTo(BD.g);
+      if (keo) BD.sel.on('dragend', () => {
+        const ll = BD.sel.getLatLng(), o = Object.assign({}, (BD.last && BD.last.o) || {}, { keo:true, da:true });
+        bdCham(ll.lat, ll.lng, o);
+      });
     }
     // người phụ trách 1 vùng (mỗi người 1 dòng + nút Điều cho)
     function bdNguoi(z, dc){
@@ -3681,12 +3989,18 @@
     function bdCham(lat, lng, o){
       if (!BD.map) return;
       o = o || {};
-      bdGhim(lat, lng);
       const r = MAPC.zoneAt(lat, lng, BD.zones), bc = BD.data && BD.data.cfg;
+      bdGhim(lat, lng, !!o.keo);
       const ten = o.diem ? o.diem.ten : o.bc ? o.bc.ten : o.dc ? o.dc : o.toi ? 'Vị trí của bạn' : 'Điểm bạn chọn';
       const phu = [o.diem && o.diem.dc ? o.diem.dc : '', o.diem ? ((BD.data.loai || {})[o.diem.loai] || '') : '', bc && !o.bc ? 'cách bưu cục ' + MAPC.fmtDist(MAPC.dist([bc.lat, bc.lng], [lat, lng])) : ''].filter(Boolean).join(' · ');
       const dc = o.dc || (o.diem ? o.diem.ten + (o.diem.dc ? ', ' + o.diem.dc : '') : '');
       let h = '<div class="bd-h pt"><span class="bd-sw"><i class="fa-solid ' + (o.diem ? MAPC.ICON_DIEM[o.diem.loai] || 'fa-location-dot' : o.bc ? 'fa-house-flag' : 'fa-location-crosshairs') + '"></i></span><div><b>' + esc(ten) + '</b>' + (phu ? '<small>' + esc(phu) + '</small>' : '') + '</div></div>';
+      // chọn vị trí giao cho yêu cầu đang soạn
+      if (BD.chonVt) h += '<div class="bd-vt"><button type="button" class="btn btn-go btn-block" data-bdvt><i class="fa-solid fa-map-pin"></i> Dùng làm vị trí giao</button><small>Chưa đúng chỗ? Chạm chỗ khác trên bản đồ' + (o.keo ? ' hoặc kéo ghim đỏ' : '') + '.</small></div>';
+      // độ chính xác kết quả tìm + ghim vào Sổ địa chỉ
+      const DO = { so:['fa-book-bookmark', 'Từ Sổ địa chỉ của bưu cục (đã ghim đúng chỗ)'], chinh_xac:['fa-circle-check', 'Google: chính xác tới số nhà'], noi_suy:['fa-ruler', 'Google: ước theo dãy số nhà — có thể lệch vài nhà'], gan_dung:['fa-circle-exclamation', 'Google: gần đúng (chỉ tới đường / khu vực)'] };
+      if (o.dc && !o.da && DO[o.do]) h += '<p class="bd-do ' + esc(o.do) + '"><i class="fa-solid ' + DO[o.do][0] + '"></i> ' + DO[o.do][1] + (o.do !== 'so' && o.do !== 'chinh_xac' ? '. Sai chỗ? <b>kéo ghim đỏ</b> tới đúng nhà.' : '') + '</p>';
+      if (o.dc && o.da && APP.cfg.quyen.bd) h += '<div class="bd-ghim"><span><i class="fa-solid fa-book-bookmark"></i> Đã dời ghim. Lưu để lần sau ai tìm “' + esc(o.q || o.dc) + '” cũng ra đúng chỗ này.</span><button type="button" class="btn btn-go btn-sm" data-bdghim><i class="fa-solid fa-book-bookmark"></i> Ghim vào Sổ địa chỉ</button></div>';
       if (r.hit.length) h += r.hit.map(z => '<div class="bd-z" style="--c:' + z.mau + '"><span class="bd-zt"><i class="dot"></i>Thuộc <b>' + esc(z.ten) + '</b>' + (z.ma ? ' · ' + esc(z.ma) : '') + '</span>' + bdNguoi(z, dc) + '</div>').join('');
       else if (r.near) h += '<div class="bd-z out" style="--c:' + r.near.z.mau + '"><span class="bd-zt"><i class="fa-solid fa-circle-exclamation"></i> Ngoài các vùng đã vẽ — gần nhất: <b>' + esc(r.near.z.ten) + '</b> (' + MAPC.fmtDist(r.near.d) + ')</span>' + bdNguoi(r.near.z, dc) + '</div>';
       else h += '<p class="bd-none">Admin chưa vẽ vùng nào để đối chiếu.</p>';
@@ -3696,7 +4010,12 @@
       bdThe(h);
     }
     $('bd-card').addEventListener('click', e => {
-      if (e.target.closest('[data-bdx]')){ $('bd-card').hidden = true; if (BD.sel){ BD.sel.remove(); BD.sel = null; } return; }
+      if (e.target.closest('[data-bdx]')){ $('bd-card').hidden = true; if (BD.sel){ BD.sel.remove(); BD.sel = null; } if (BD.chonVt) bdChonVtXong(); return; }
+      if (e.target.closest('[data-bdvt]')){ bdDungVt(); return; }
+      if (e.target.closest('[data-bdghim]')){ bdGhimSo(e.target.closest('[data-bdghim]')); return; }
+      if (e.target.closest('[data-bdroute]')){ bdLoTrinh(); return; }
+      const cp = e.target.closest('[data-bdcp]');
+      if (cp){ const d = ((BD.data && BD.data.don) || []).find(x => x.id === cp.dataset.bdcp); if (d) copyText(d.ma.join('\n')).then(() => toast('Đã sao chép ' + d.ma.length + ' mã')).catch(() => toast('Không sao chép được')); return; }
       const b = e.target.closest('[data-bddc]'); if (b) bdDieuCho(b.dataset.bddc, b.dataset.dc || '');
     });
     // "Điều cho" từ bản đồ → thêm người nhận vào phiếu, ghi địa chỉ vào ghi chú (nếu có), quay về Điều phối
@@ -3707,6 +4026,8 @@
         if (!themNguoi(ten)) return;
       }
       if (dc){ const g = $('f-gc'), cur = g.value.trim(), line = 'Đ/c: ' + dc; if (cur.indexOf(line) < 0) g.value = cur ? cur + '\n' + line : line; }
+      // vị trí đang xem trên bản đồ → vị trí giao của yêu cầu (người nhận thấy đơn trên bản đồ)
+      if (BD.last && isFinite(BD.last.lat) && coTinhNang('vt') && !(BD.last.o && (BD.last.o.toi || BD.last.o.bc))) vtDat(BD.last.lat, BD.last.lng, dc || (BD.last.o && BD.last.o.dc) || '');
       renderNguoi(); renderCodes(); renderQuick(); saveDraft();
       sfx('ok');
       go('dp');
@@ -3730,8 +4051,9 @@
       let h = list.map((r, i) => r.k === 'z' ? '<button type="button" data-bdr="' + i + '"><span class="ic" style="--c:' + r.z.mau + '"><i class="fa-solid fa-draw-polygon"></i></span><span><b>' + esc(r.z.ten) + '</b><small>Khu vực · ' + r.z.ds.length + ' người</small></span></button>'
         : r.k === 'p' ? '<button type="button" data-bdr="' + i + '"><span class="ic"><i class="fa-solid ' + (MAPC.ICON_DIEM[r.p.loai] || 'fa-location-dot') + '"></i></span><span><b>' + esc(r.p.ten) + '</b><small>' + esc(r.p.dc || (BD.data.loai || {})[r.p.loai] || 'Điểm') + '</small></span></button>'
         : '<button type="button" data-bdr="' + i + '"><span class="ic"><i class="fa-solid fa-user"></i></span><span><b>' + esc(r.p.ten) + '</b><small>' + esc(r.zs.map(z => z.ten).join(', ')) + '</small></span></button>').join('');
-      if (geo) h += geo.length ? geo.map((g, i) => '<button type="button" data-bdg="' + i + '"><span class="ic g"><i class="fa-solid fa-location-dot"></i></span><span><b>' + esc(g.dc) + '</b><small>' + (g.gan ? 'Khớp gần đúng' : 'Địa chỉ') + '</small></span></button>').join('')
-        : '<p class="bd-none">Google không tìm thấy “' + esc(q) + '”. Thử ghi rõ hơn (số nhà, đường, phường) hoặc chạm thẳng lên bản đồ.</p>';
+      const DOT = { so:'Sổ địa chỉ · đã ghim đúng chỗ', chinh_xac:'Chính xác tới số nhà', noi_suy:'Ước theo dãy số nhà', gan_dung:'Gần đúng (đường / khu vực)' };
+      if (geo) h += geo.length ? geo.map((g, i) => '<button type="button" data-bdg="' + i + '"><span class="ic g' + (g.do === 'so' ? ' so' : '') + '"><i class="fa-solid ' + (g.do === 'so' ? 'fa-book-bookmark' : 'fa-location-dot') + '"></i></span><span><b>' + esc(g.dc) + '</b><small>' + esc(DOT[g.do] || (g.gan ? 'Khớp gần đúng' : 'Địa chỉ')) + '</small></span></button>').join('')
+        : '<p class="bd-none">Không tìm thấy “' + esc(q) + '”. Thử ghi rõ hơn (số nhà, ngõ, phường) hoặc chạm thẳng lên bản đồ.</p>';
       else if (q.length >= 3) h += '<button type="button" data-bdgo class="go"><span class="ic g"><i class="fa-solid fa-magnifying-glass-location"></i></span><span><b>Tìm địa chỉ “' + esc(q) + '”</b><small>Tìm trên Google Maps</small></span></button>';
       box.innerHTML = h; box.hidden = !h;
       BD.res = list; BD.geo = geo || null;
@@ -3754,6 +4076,7 @@
       try{
         const r = await runR('bdTim', APP.dev, q);
         if (t !== BD.tim) return;
+        BD.geoQ = q;
         bdResRender(bdTimLocal(q), (r && r.ds) || []);
       }catch(e){
         const w = $('bd-wait'); if (w) w.remove();
@@ -3765,7 +4088,7 @@
       const a = e.target.closest('[data-bdr]'), g = e.target.closest('[data-bdg]');
       if (!a && !g) return;
       $('bd-res').hidden = true; $('bd-q').blur();
-      if (g){ const x = BD.geo[Number(g.dataset.bdg)]; if (!x) return; BD.map.setView([x.lat, x.lng], Math.max(BD.map.getZoom(), 17)); bdCham(x.lat, x.lng, { dc:x.dc }); return; }
+      if (g){ const x = BD.geo[Number(g.dataset.bdg)]; if (!x) return; BD.map.setView([x.lat, x.lng], Math.max(BD.map.getZoom(), 17)); bdCham(x.lat, x.lng, { dc:x.dc, do:x.do, keo:true, q:BD.geoQ || '' }); return; }
       const r = BD.res[Number(a.dataset.bdr)]; if (!r) return;
       if (r.k === 'z') bdVung(r.z.ten);
       else if (r.k === 'p'){ BD.map.setView([r.p.lat, r.p.lng], Math.max(BD.map.getZoom(), 17)); bdCham(r.p.lat, r.p.lng, { diem:r.p }); }
@@ -3780,6 +4103,7 @@
         if (BD.me) BD.me.remove();
         BD.me = L.layerGroup([L.circle([p[0], p[1]], { radius:Math.min(p[2] || 30, 300), color:'#2563EB', weight:1, fillOpacity:.12, interactive:false }),
                              L.circleMarker([p[0], p[1]], { radius:8, color:'#fff', weight:3, fillColor:'#2563EB', fillOpacity:1, interactive:false })]).addTo(BD.map);
+        BD.meLL = [p[0], p[1]];
         BD.map.setView([p[0], p[1]], Math.max(BD.map.getZoom(), 16));
         bdCham(p[0], p[1], { toi:true });
       }catch(e){ toast(e.message, 6000); }
@@ -3793,13 +4117,91 @@
     });
     $('bd-lop').addEventListener('click', () => {
       if (!BD.map) return;
-      BD.nen[BD.lop].remove();
-      BD.lop = BD.lop === 'duong' ? 'vetinh' : 'duong';
-      BD.nen[BD.lop].addTo(BD.map); BD.nen[BD.lop].bringToBack();
-      sset('bt_bd_nen', BD.lop);
-      $('bd-lop').classList.toggle('on', BD.lop === 'vetinh');
-      toast(BD.lop === 'vetinh' ? 'Nền ảnh vệ tinh' : 'Nền bản đồ đường phố', 1500);
+      MAPC.nenMenu($('bd-lop'), BD.nenC, k => BD.nenC.set(k).then(kk => {
+        BD.lop = kk; sset('bt_bd_nen', kk);
+        $('bd-lop').classList.toggle('on', kk !== 'ro');
+        if (kk === k) toast('Nền bản đồ: ' + MAPC.nenTen(kk), 1500);
+        sfx('tap');
+      }));
     });
+    $('bd-don').addEventListener('click', async () => {
+      if (!BD.don && Date.now() - (BD.at || 0) > 30000){ try{ await bdTai(); }catch(e){ /* dùng dữ liệu cũ */ } }
+      BD.don = !BD.don;
+      $('bd-don').classList.toggle('on', BD.don); $('bd-don').setAttribute('aria-pressed', BD.don);
+      bdDonVe(true); sfx('tap');
+      if (BD.don) bdTheDon();
+    });
+
+    /* ----- Đơn của tôi: yêu cầu có vị trí giao (mình gửi hoặc được điều cho mình) ----- */
+    function bdDonDs(){ return ((BD.data && BD.data.don) || []).filter(d => d.vt); }
+    function bdDonVe(fit){
+      const L = BD.L, g = BD.dg; if (!L || !g) return;
+      g.clearLayers();
+      const ds = bdDonDs(), nhan = ds.filter(d => d.nhan && d.tt === 'cho');
+      $('bd-don').hidden = !ds.length && !BD.don;
+      $('bd-don-n').hidden = !nhan.length; $('bd-don-n').textContent = nhan.length;
+      if (!BD.don) return;
+      ds.forEach(d => {
+        const mau = d.tt === 'xong' ? '#15803D' : d.nhan ? '#1D4ED8' : '#D97706';
+        const m = L.marker([d.vt.lat, d.vt.lng], { icon:L.divIcon({ className:'mpin-w', html:'<span class="mdon" style="--c:' + mau + '"><i class="fa-solid ' + (d.nhan ? 'fa-box' : 'fa-paper-plane') + '"></i>&nbsp;' + (d.so || d.ma.length || '') + '</span>', iconSize:null }), zIndexOffset:650, title:d.vt.dc || '' }).addTo(g);
+        m.on('click', e => { L.DomEvent.stopPropagation(e); bdTheDon(d.id); });
+      });
+      if (fit && ds.length) BD.map.fitBounds(L.latLngBounds(ds.map(d => [d.vt.lat, d.vt.lng])).pad(0.3), { maxZoom:17 });
+    }
+    function bdTheDon(id){
+      const ds = bdDonDs(), mot = id ? ds.filter(d => d.id === id) : ds;
+      if (!ds.length){ bdThe('<div class="bd-h pt"><span class="bd-sw"><i class="fa-solid fa-box"></i></span><div><b>Chưa có đơn nào trên bản đồ</b><small>Khi gửi yêu cầu, bấm “Gắn vị trí giao” để người nhận thấy đơn trên bản đồ.</small></div></div>'); return; }
+      const nhanCho = ds.filter(d => d.nhan && d.tt === 'cho');
+      let h = '<div class="bd-h pt"><span class="bd-sw"><i class="fa-solid fa-box"></i></span><div><b>' + (id ? 'Đơn trên bản đồ' : 'Đơn của tôi · ' + ds.length) + '</b><small>' + (nhanCho.length ? nhanCho.length + ' đơn điều cho bạn đang chờ' : 'Đơn bạn gửi / được điều cho bạn (5 giờ gần đây)') + '</small></div></div>';
+      h += mot.map(d => '<div class="bd-don' + (d.nhan ? ' nhan' : '') + '"><div class="t"><b>' + (d.nhan ? 'Từ ' + esc(d.ten || 'bưu tá') : 'Bạn gửi → ' + esc(d.cho || '')) + '</b><span>' + whenText(d.t) + '</span></div>' +
+        '<small>' + esc([(d.so || 0) + ' mã', d.tt === 'xong' ? 'đã xử lý' : 'chờ xử lý', d.vt.dc].filter(Boolean).join(' · ')) + '</small>' +
+        (d.gc ? '<small class="gc"><i class="fa-regular fa-note-sticky"></i> ' + esc(d.gc) + '</small>' : '') +
+        '<div class="bd-acts"><a class="btn btn-line btn-sm" href="' + esc(MAPC.dirUrl(d.vt.lat, d.vt.lng)) + '" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Chỉ đường</a>' +
+        (d.ma.length ? '<button type="button" class="btn btn-line btn-sm" data-bdcp="' + esc(d.id) + '"><i class="fa-regular fa-copy"></i> Chép ' + d.ma.length + ' mã</button>' : '') + '</div></div>').join('');
+      if (!id && nhanCho.length > 1) h += '<button type="button" class="btn btn-go btn-block" data-bdroute style="margin-top:10px"><i class="fa-solid fa-route"></i> Lộ trình giao ' + Math.min(nhanCho.length, 10) + ' đơn (Google Maps)</button>';
+      bdThe(h);
+    }
+    // lộ trình: các đơn điều cho mình đang chờ, đi điểm gần nhất trước (từ vị trí của tôi hoặc bưu cục)
+    function bdLoTrinh(){
+      const bc = BD.data && BD.data.cfg, goc = BD.meLL || (bc ? [bc.lat, bc.lng] : null);
+      const ds = bdDonDs().filter(d => d.nhan && d.tt === 'cho').map(d => ({ d, ll:[d.vt.lat, d.vt.lng] }));
+      const tt = MAPC.thuTu(goc, ds).slice(0, 10);
+      const u = MAPC.routeUrl(goc, tt.map(x => x.ll));
+      if (u) window.open(u, '_blank', 'noopener');
+      if (ds.length > 10) toast('Google Maps chỉ nhận 10 điểm — đã lấy 10 đơn gần nhất', 4000);
+    }
+
+    /* ----- Sổ địa chỉ: kéo ghim đúng chỗ rồi lưu cho cả bưu cục ----- */
+    async function bdGhimSo(btn){
+      const L0 = BD.last; if (!L0 || !L0.o || !L0.o.dc) return;
+      const dc = L0.o.q && L0.o.q.length >= 3 ? L0.o.q : L0.o.dc;   // ghi đúng chữ bưu tá hay gõ → lần sau gõ vậy là ra ngay
+      btn.disabled = true;
+      try{
+        const r = await run('bdGhim', APP.dev, { dc, lat:L0.lat, lng:L0.lng });
+        sfx('done'); toast((r && r.moi === false ? 'Đã sửa vị trí “' : 'Đã ghim “') + dc + '” vào Sổ địa chỉ — cả bưu cục tìm sẽ ra đúng chỗ này', 4500);
+        bdCham(L0.lat, L0.lng, Object.assign({}, L0.o, { da:false, do:'so', keo:false }));
+      }catch(e){ btn.disabled = false; sfx('err'); toast(e.message, 5000); }
+    }
+
+    /* ----- chọn vị trí giao cho yêu cầu đang soạn ----- */
+    function bdChonViTri(){
+      if (!(APP.cfg.quyen.bd && APP.cfg.bd)) return;
+      BD.chonVt = true;
+      go('bd');
+      setTimeout(() => {
+        if (S.vt && BD.map){ BD.map.setView([S.vt.lat, S.vt.lng], 17); bdCham(S.vt.lat, S.vt.lng, { dc:S.vt.dc }); }
+        toast('Tìm địa chỉ hoặc chạm lên bản đồ, rồi bấm “Dùng làm vị trí giao”', 4500);
+      }, 400);
+    }
+    function bdDungVt(){
+      const L0 = BD.last; if (!L0) return;
+      vtDat(L0.lat, L0.lng, (L0.o && (L0.o.dc || (L0.o.diem && L0.o.diem.ten))) || '');
+      bdChonVtXong();
+      sfx('ok'); go('dp'); dpView('form');
+      setTimeout(() => { const el = $('vt-row'); if (el) el.scrollIntoView({ behavior:'smooth', block:'center' }); }, 150);
+      toast('Đã gắn vị trí giao', 2500);
+    }
+    function bdChonVtXong(){ BD.chonVt = false; }
     /* ================= BIÊN BẢN BÀN GIAO (bưu tá): quét → PDF trên máy → bản sao gửi admin ================= */
     const BB_PER = 124, BB_MAX = 1000;
     // Bên nhận mặc định giống tiện ích admin khi admin chưa cài danh sách riêng
@@ -4207,28 +4609,29 @@
       bbRenderCodes(); bbBar();
     }
     function bbOnShow(){ if (!BT.ready){ bbLoadDraft(); BT.ready = true; bbRenderMau(); bbRenderCodes(); } setTimeout(bbRender, 0); bbBar(); }
-    /* ================= LỊCH LÀM: xem ca đã công bố + xin nghỉ / đổi ca (admin duyệt) ================= */
+    /* ================= LỊCH LÀM: hôm nay, ca của tôi, cả bưu cục theo ngày, công tháng, xin nghỉ (admin duyệt) ================= */
     const DK = {
       nghi:  { n:'Nghỉ cả ngày', full:'Xin nghỉ cả ngày',    g:'n' },
       nghi_s:{ n:'Nghỉ sáng',    full:'Xin nghỉ buổi sáng',  g:'n' },
       nghi_c:{ n:'Nghỉ chiều',   full:'Xin nghỉ buổi chiều', g:'n' },
+      // đăng ký cũ (trước 3.14) — chỉ còn để hiện lại trong danh sách
       ca_cn: { n:'Làm cả ngày',  full:'Đổi sang làm cả ngày', g:'c' },
       ca_s:  { n:'Ca sáng',      full:'Đổi sang ca sáng',     g:'c' },
       ca_c:  { n:'Ca chiều',     full:'Đổi sang ca chiều',    g:'c' }
     };
     const DKTT = { cho:{ n:'Chờ duyệt', c:'s-cho', ic:'fa-hourglass-half' }, duyet:{ n:'Đã duyệt', c:'s-xong', ic:'fa-circle-check' }, tuchoi:{ n:'Từ chối', c:'s-tuchoi', ic:'fa-ban' } };
-    const LI = { w:0, loai:'nghi', days:[] };
+    const LI = { w:0, loai:'nghi', days:[], day:-1 };
 
     function lichApply(d, first){
       const q = APP.cfg.quyen;
       $('lich-team-pn').hidden = !q.lich_xem;
       $('lich-dk-pn').hidden = !q.lich_dk;
       $('lich-seg').hidden = !q.lich_xem;
-      const L = APP.cfg.lich || {};
-      $('lich-rule').textContent = 'Đăng ký trước tối đa ' + (L.ahead || 14) + ' ngày' + (L.maxOff ? ' · mỗi ngày tối đa ' + L.maxOff + ' người nghỉ cả ngày' : '') + '.';
+      const L = APP.cfg.lich || {}, kn = (L.khongNghi || []).map(j => ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][j]);
+      $('lich-rule').textContent = 'Xin nghỉ trước tối đa ' + (L.ahead || 14) + ' ngày' + (L.maxOff ? ' · mỗi ngày tối đa ' + L.maxOff + ' người nghỉ cả ngày' : '') + (kn.length ? ' · ' + kn.join(', ') + ' hạn chế nghỉ cả ngày' : '') + '.';
       dkNotify(first);
     }
-    // Báo khi đăng ký nghỉ / đổi ca được duyệt hoặc từ chối
+    // Báo khi đăng ký nghỉ được duyệt hoặc từ chối
     function dkNotify(first){
       const list = (APP.d && APP.d.dk) || [], seen = sjson(K.dkSeen, {}), next = {}, changed = [];
       list.forEach(r => { if (seen[r.id] && seen[r.id] !== r.tt) changed.push(r); next[r.id] = r.tt; });
@@ -4238,48 +4641,115 @@
       toast((DK[r.loai] ? DK[r.loai].n : 'Đăng ký') + ' ' + dm(r.ngay) + ': ' + T.n + (changed.length > 1 ? ' (và ' + (changed.length - 1) + ' đăng ký khác)' : ''), 4500);
       sfx(r.tt === 'tuchoi' ? 'err' : 'ping'); vib([80, 60, 80]);
     }
-    function lichWeek(w){ LI.w = w; renderLich(); sfx('tap'); }
-    const shCls = v => v ? 'sh-' + v : 'sh-x';
+    function lichWeek(w){ LI.w = w; LI.day = -1; renderLich(); sfx('tap'); }
+
+    // ô ca: nền nhạt cùng tông + vạch màu bên trái (đọc rõ ngoài trời)
+    function hexRgb(h){ const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '')); const n = m ? parseInt(m[1], 16) : 0x0E7490; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+    function mixHex(h, w, t){ const a = hexRgb(h), b = hexRgb(w); return 'rgb(' + a.map((x, i) => Math.round(x * (1 - t) + b[i] * t)).join(',') + ')'; }
+    function caStyle(v){ const c = caOf(v); return c ? '--c:' + esc(c.mau) + ';background:' + mixHex(c.mau, '#FFFFFF', .84) + ';color:' + mixHex(c.mau, '#000000', .45) : ''; }
+    const caGio = c => c && c.bd && c.kt ? c.bd + ' – ' + c.kt : '';
+    const congTxt = n => String(Math.round(n * 100) / 100).replace('.', ',');
+    // tìm ca của tôi ở ngày s trong các tuần đã công bố (lịch 2 tuần + lịch theo ngày "lt")
+    function myShift(s){
+      const ws = (APP.d && APP.d.lich) || [];
+      for (const w of ws){ if (w && w.pub && w.cua){ const i = (w.ngay || []).indexOf(s); if (i >= 0) return w.cua[i] || ''; } }
+      const lt = (APP.d && APP.d.lt) || [];
+      for (const x of lt) if (x[0] === s) return x[1];
+      return null;
+    }
+
     function renderLich(){
       if (!APP.d) return;
       const q = APP.cfg.quyen, weeks = APP.d.lich || [], t = today();
       document.querySelectorAll('#lich-seg button').forEach(b => b.classList.toggle('on', Number(b.dataset.w) === LI.w));
+      renderToday();
+      renderCong();
       const box = $('lich-me');
       if (!q.lich_xem){
-        box.innerHTML = '<h2><i class="fa-solid fa-calendar-week"></i> Lịch của bạn</h2><div class="empty"><i class="fa-solid fa-eye-slash"></i><b>Admin chưa cho xem lịch</b>Bạn vẫn gửi được đăng ký nghỉ / đổi ca ở dưới.</div>';
+        box.innerHTML = '<h2><i class="fa-solid fa-calendar-week"></i> Lịch của bạn</h2><div class="empty"><i class="fa-solid fa-eye-slash"></i><b>Admin chưa cho xem lịch</b>Bạn vẫn gửi được đơn xin nghỉ ở dưới.</div>';
       }else{
         const w = weeks[LI.w];
         if (!w || !w.pub){
           const ng = w && w.ngay ? w.ngay : [];
           box.innerHTML = '<h2><i class="fa-solid fa-calendar-week"></i> ' + (LI.w ? 'Tuần sau' : 'Tuần này') + (ng.length ? ' <span class="opt">' + dm(ng[0]) + ' – ' + dm(ng[6]) + '</span>' : '') + '</h2>' +
             '<div class="empty"><i class="fa-regular fa-calendar"></i><b>Admin chưa công bố lịch tuần ' + (LI.w ? 'sau' : 'này') + '</b>Khi admin công bố, bạn sẽ nhận thông báo.</div>';
-          $('lich-team').innerHTML = ''; $('lich-team-pn').hidden = true;
+          $('lich-team').innerHTML = ''; $('lich-team-day').innerHTML = ''; $('lich-team-days').innerHTML = ''; $('lich-team-pn').hidden = true;
         }else{
           const cua = w.cua;
+          let cong = 0, nghi = 0;
+          (cua || []).forEach(v => { const c = caOf(v); if (!c) return; cong += Number(c.cong) || 0; if (c.loai === 'nghi') nghi++; });
           let h = '<h2><i class="fa-solid fa-calendar-week"></i> Ca của bạn <span class="opt">' + dm(w.ngay[0]) + ' – ' + dm(w.ngay[6]) + '</span></h2>';
-          h += '<div class="week">' + w.ngay.map((s, i) => {
-            const v = cua ? (cua[i] || '') : '';
-            return '<div class="day' + (s === t ? ' today' : '') + (s < t ? ' past' : '') + '"><span class="dw">' + thu(s) + '</span><span class="dn">' + s.slice(8) + '</span>' +
-              '<span class="sh ' + shCls(v) + '">' + (v ? CA[v] : '—') + '</span></div>';
+          if (cua) h += '<p class="lw-sum"><b>' + congTxt(cong) + '</b> công' + (nghi ? ' · ' + nghi + ' ngày nghỉ' : '') + '</p>';
+          h += '<div class="week lw">' + w.ngay.map((s, i) => {
+            const v = cua ? (cua[i] || '') : '', c = caOf(v);
+            return '<div class="day' + (s === t ? ' today' : '') + (s < t ? ' past' : '') + '"' + (c ? ' style="' + caStyle(v) + '"' : '') + '>' +
+              '<span class="dd"><span class="dw">' + thu(s) + '</span><span class="dn">' + s.slice(8) + '<small>/' + s.slice(5, 7) + '</small></span></span>' +
+              '<span class="dc"><span class="sh">' + esc(c ? c.ngan || c.ten : '—') + '</span>' + (caGio(c) ? '<span class="gio">' + caGio(c) + '</span>' : '') + '</span>' +
+              (s === t ? '<span class="tag">Hôm nay</span>' : '') + '</div>';
           }).join('') + '</div>';
           if (!cua) h += '<p class="tiny"><i class="fa-solid fa-circle-info"></i> Không thấy tên <b>' + esc(APP.me.ten || '(chưa nhập)') + '</b> trong lịch tuần này. Kiểm tra tên trong Hồ sơ có đúng với tên admin xếp lịch không.</p>';
-          h += '<div class="legend"><span><i class="sh-cn"></i> Cả ngày</span><span><i class="sh-s"></i> Sáng</span><span><i class="sh-c"></i> Chiều</span><span><i class="sh-n"></i> Nghỉ</span></div>';
           box.innerHTML = h;
-          // cả bưu cục
-          const rows = w.rows || [], me = norm(APP.me.ten);
-          $('lich-team-pn').hidden = !rows.length;
-          $('lich-team').innerHTML = '<table><thead><tr><th>Bưu tá</th>' + w.ngay.map(s => '<th>' + thu(s) + '<br>' + s.slice(8) + '</th>').join('') + '</tr></thead><tbody>' +
-            rows.map(r => '<tr' + (norm(r.ten) === me ? ' class="me"' : '') + '><td>' + esc(r.ten) + '</td>' + r.d.map(v => '<td><span class="cell ' + shCls(v) + '">' + (v ? CA[v] : '—') + '</span></td>').join('') + '</tr>').join('') +
-            '</tbody></table>';
+          renderTeam(w);
         }
       }
       renderDkList();
     }
+
+    // Thẻ "Hôm nay": ca + giờ to, rõ; kèm ca ngày mai
+    function renderToday(){
+      const box = $('lich-today'), q = APP.cfg.quyen, t = today();
+      if (!q.lich_xem){ box.hidden = true; return; }
+      const v = myShift(t), v2 = myShift(addDays(t, 1));
+      if (v === null && v2 === null){ box.hidden = true; return; }
+      const c = caOf(v), c2 = caOf(v2);
+      box.hidden = false;
+      box.setAttribute('style', c ? '--c:' + esc(c.mau) : '--c:#94A3B8');
+      box.innerHTML = '<div class="lt-l"><span class="lt-k">Hôm nay · ' + thu(t) + ' ' + dm(t) + '</span>' +
+        '<b class="lt-n">' + esc(c ? c.ten : (v === null ? 'Chưa có lịch' : 'Chưa xếp ca')) + '</b>' +
+        (caGio(c) ? '<span class="lt-g"><i class="fa-regular fa-clock"></i> ' + caGio(c) + '</span>' : c && c.loai === 'nghi' ? '<span class="lt-g">Nghỉ ngơi nhé!</span>' : '') + '</div>' +
+        (v2 !== null ? '<div class="lt-r"><span>Ngày mai</span><b>' + esc(c2 ? c2.ngan || c2.ten : '—') + '</b>' + (caGio(c2) ? '<small>' + caGio(c2) + '</small>' : '') + '</div>' : '');
+    }
+
+    // Cả bưu cục: chọn ngày → ai làm ca nào, ai nghỉ (gọn trên điện thoại); bảng cả tuần để xem thêm
+    function renderTeam(w){
+      const rows = w.rows || [], me = norm(APP.me.ten), t = today();
+      $('lich-team-pn').hidden = !rows.length;
+      if (!rows.length) return;
+      if (LI.day < 0 || LI.day > 6) LI.day = Math.max(0, w.ngay.indexOf(t));
+      $('lich-team-days').innerHTML = w.ngay.map((s, i) => {
+        const lam = rows.filter(r => { const c = caOf(r.d[i]); return c && c.loai !== 'nghi'; }).length;
+        return '<button type="button" role="tab" class="ld' + (s === t ? ' td' : '') + '" aria-selected="' + (i === LI.day) + '" data-ld="' + i + '"><span>' + thu(s) + '</span><b>' + s.slice(8) + '</b><small>' + lam + ' làm</small></button>';
+      }).join('');
+      const j = LI.day, nhom = [];
+      caDs().forEach(c => { const ai = rows.filter(r => r.d[j] === c.k); if (ai.length) nhom.push({ c, ai }); });
+      const chua = rows.filter(r => !caOf(r.d[j]));
+      if (chua.length) nhom.push({ c:null, ai:chua });
+      $('lich-team-sum').textContent = thu(w.ngay[j]) + ' ' + dm(w.ngay[j]);
+      $('lich-team-day').innerHTML = nhom.map(g => '<div class="lg-g"' + (g.c ? ' style="' + caStyle(g.c.k) + '"' : '') + '><div class="lg-h"><b>' + esc(g.c ? g.c.ten : 'Chưa xếp') + '</b>' + (caGio(g.c) ? '<span>' + caGio(g.c) + '</span>' : '') + '<em>' + g.ai.length + '</em></div>' +
+        '<div class="lg-p">' + g.ai.map(r => '<span' + (norm(r.ten) === me ? ' class="me"' : '') + '>' + esc(r.ten) + '</span>').join('') + '</div></div>').join('');
+      $('lich-team').innerHTML = '<table><thead><tr><th>Bưu tá</th>' + w.ngay.map(s => '<th>' + thu(s) + '<br>' + s.slice(8) + '</th>').join('') + '</tr></thead><tbody>' +
+        rows.map(r => '<tr' + (norm(r.ten) === me ? ' class="me"' : '') + '><td>' + esc(r.ten) + '</td>' + r.d.map(v => { const c = caOf(v); return '<td><span class="cell"' + (c ? ' style="' + caStyle(v) + '"' : '') + '>' + esc(c ? c.ngan || c.ten : '—') + '</span></td>'; }).join('') + '</tr>').join('') +
+        '</tbody></table>';
+    }
+    $('lich-team-days').addEventListener('click', e => { const b = e.target.closest('[data-ld]'); if (!b) return; LI.day = Number(b.dataset.ld); renderTeam(APP.d.lich[LI.w]); sfx('tap'); });
+
+    // Công tháng này / tháng trước (chỉ tính tuần admin đã công bố)
+    function renderCong(){
+      const pn = $('lich-cong-pn'), lt = (APP.d && APP.d.lt) || [];
+      if (!APP.cfg.quyen.lich_xem || !lt.length){ pn.hidden = true; return; }
+      pn.hidden = false;
+      const t = today(), m0 = t.slice(0, 7), m1 = (() => { const y = Number(t.slice(0, 4)), m = Number(t.slice(5, 7)); return m === 1 ? (y - 1) + '-12' : y + '-' + String(m - 1).padStart(2, '0'); })();
+      const tinh = (m, den) => { const o = { cong:0, lam:0, nghi:0 }; lt.forEach(x => { if (x[0].slice(0, 7) !== m || (den && x[0] > den)) return; const c = caOf(x[1]); if (!c) return; o.cong += Number(c.cong) || 0; if (c.loai === 'nghi') o.nghi++; else o.lam++; }); return o; };
+      const a = tinh(m0, t), all = tinh(m0, ''), b = tinh(m1, '');
+      $('lich-cong').innerHTML = '<div class="lc-c on"><span>Tháng ' + Number(m0.slice(5)) + ' · đến hôm nay</span><b>' + congTxt(a.cong) + '<small> công</small></b><em>' + a.lam + ' ngày làm · ' + a.nghi + ' nghỉ' + (all.cong > a.cong ? ' · đã xếp cả tháng ' + congTxt(all.cong) + ' công' : '') + '</em></div>' +
+        '<div class="lc-c"><span>Tháng ' + Number(m1.slice(5)) + '</span><b>' + congTxt(b.cong) + '<small> công</small></b><em>' + b.lam + ' ngày làm · ' + b.nghi + ' nghỉ</em></div>';
+    }
+
     function renderDkList(){
       if (!APP.cfg.quyen.lich_dk) return;
       const list = (APP.d && APP.d.dk) || [], cho = list.filter(r => r.tt === 'cho').length;
       $('dk-sum').textContent = list.length ? fmt(list.length) + ' đăng ký · ' + cho + ' chờ duyệt' : 'Đăng ký của bạn';
-      if (!list.length){ $('dk-list').innerHTML = '<div class="empty"><i class="fa-regular fa-calendar-plus"></i><b>Chưa có đăng ký nào</b>Bấm “Tạo đăng ký mới” để xin nghỉ hoặc đổi ca.</div>'; return; }
+      if (!list.length){ $('dk-list').innerHTML = '<div class="empty"><i class="fa-regular fa-calendar-plus"></i><b>Chưa có đơn xin nghỉ nào</b>Bấm “Xin nghỉ”, chọn ngày rồi gửi — admin duyệt là lịch tự cập nhật.</div>'; return; }
       $('dk-list').innerHTML = list.map(r => {
         const T = DKTT[r.tt] || DKTT.cho, D = DK[r.loai] || DK.nghi;
         return '<article class="rq tlich"><div class="r1"><span class="no">' + thu(r.ngay) + ' ' + dm(r.ngay) + '</span><span class="badge ' + T.c + '"><i class="fa-solid ' + T.ic + '"></i> ' + T.n + '</span></div>' +
@@ -4297,41 +4767,37 @@
       catch(err){ b.disabled = false; toast(err.message, 4000); sfx('err'); }
     });
 
-    /* ---------- Hộp tạo đăng ký ---------- */
+    /* ---------- Hộp xin nghỉ (3.14: bỏ đổi ca — cần đổi ca thì báo trực tiếp admin) ---------- */
     function openDk(){
       if (!APP.me.ten){ needHello(); return; }
       LI.days = []; $('dk-lydo').value = '';
+      if (!/^nghi/.test(LI.loai)) LI.loai = 'nghi';
       renderDkOpts(); renderDkDates();
       $('dk').hidden = false;
     }
     function renderDkOpts(){
       const btn = k => '<button type="button" role="radio" aria-checked="' + (LI.loai === k) + '" data-dk="' + k + '">' + DK[k].n + '</button>';
       $('dk-opt-n').innerHTML = ['nghi', 'nghi_s', 'nghi_c'].map(btn).join('');
-      $('dk-opt-c').innerHTML = ['ca_cn', 'ca_s', 'ca_c'].map(btn).join('');
     }
-    ['dk-opt-n', 'dk-opt-c'].forEach(id => $(id).addEventListener('click', e => {
+    $('dk-opt-n').addEventListener('click', e => {
       const b = e.target.closest('button[data-dk]'); if (!b) return;
       LI.loai = b.dataset.dk; renderDkOpts(); renderDkDates(); sfx('tap');
-    }));
-    // Ca đã xếp của tôi vào ngày s (nếu lịch tuần đó đã công bố)
-    function myShift(s){
-      const ws = (APP.d && APP.d.lich) || [];
-      for (const w of ws){ if (w && w.pub && w.cua){ const i = (w.ngay || []).indexOf(s); if (i >= 0) return w.cua[i] || ''; } }
-      return null;
-    }
+    });
     function renderDkDates(){
-      const L = APP.cfg.lich || {}, ahead = L.ahead || 14, max = L.maxOff || 0, t = today(), nghi = (APP.d && APP.d.nghi) || {};
+      const L = APP.cfg.lich || {}, ahead = L.ahead || 14, max = L.maxOff || 0, kn = L.khongNghi || [], t = today(), nghi = (APP.d && APP.d.nghi) || {};
       const mine = ((APP.d && APP.d.dk) || []).filter(r => r.tt !== 'tuchoi');
       let h = '';
       const ok = new Set();
       for (let i = 0; i <= ahead; i++){
         const s = addDays(t, i), o = nghi[s] || { nghi:0, cho:0 }, used = o.nghi + o.cho;
-        const da = mine.some(r => r.ngay === s && r.loai === LI.loai), sh = myShift(s);
+        const da = mine.some(r => r.ngay === s && r.loai === LI.loai), sh = myShift(s), cs = caOf(sh);
+        const wd = (new Date(s + 'T00:00:00Z').getUTCDay() + 6) % 7;
         let cap = '', dis = false, full = false;
-        if (LI.loai === 'nghi' && sh === 'n'){ cap = 'Đã nghỉ'; dis = true; }
+        if (LI.loai === 'nghi' && cs && cs.loai === 'nghi'){ cap = 'Đã nghỉ'; dis = true; }
         else if (da){ cap = 'Đã xin'; dis = true; }
+        else if (LI.loai === 'nghi' && kn.indexOf(wd) >= 0){ cap = 'Hạn chế'; dis = true; full = true; }
         else if (LI.loai === 'nghi' && max){ full = used >= max; cap = full ? 'Đủ người' : 'Nghỉ ' + used + '/' + max; dis = full; }
-        else if (sh) cap = CA[sh];
+        else if (cs) cap = esc(cs.ngan || cs.ten);
         if (!dis) ok.add(s);
         const on = LI.days.indexOf(s) >= 0 && !dis;
         h += '<button type="button" class="dt' + (full ? ' max' : '') + '" data-d="' + s + '" aria-pressed="' + on + '"' + (dis ? ' disabled' : '') + '>' +
@@ -4351,11 +4817,11 @@
     async function sendDk(){
       if (!LI.days.length){ toast('Chọn ít nhất 1 ngày'); return; }
       const btn = $('dk-send'); btn.disabled = true;
-      busy(true, 'Đang gửi đăng ký...', '', 0.5);
+      busy(true, 'Đang gửi xin nghỉ...', '', 0.5);
       try{
         const r = await run('apDangKyLich', { dev:APP.dev, ten:APP.me.ten, sdt:meLienHe(), loai:LI.loai, ngay:LI.days.slice().sort(), lydo:$('dk-lydo').value.trim() });
         closeSheet('dk');
-        toast('Đã gửi ' + r.n + ' đăng ký — chờ admin duyệt' + (r.boQua ? ' (bỏ qua ' + r.boQua + ' ngày đã có)' : ''), 4000);
+        toast('Đã gửi ' + r.n + ' ngày xin nghỉ — chờ admin duyệt' + (r.boQua ? ' (bỏ qua ' + r.boQua + ' ngày đã có)' : ''), 4000);
         sfx('done'); vib([60, 40, 120]);
         await reload(true);
         renderLich();

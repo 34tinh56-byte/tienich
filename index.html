@@ -150,7 +150,7 @@
       if (!cur && !noBar) bar('setup');
     })();
   </script>
-  <title>Tiện ích công việc - Phiên bản 3.13.0</title>
+  <title>Tiện ích công việc - Phiên bản 3.14.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#EEF5FC">
   <link rel="preconnect" href="https://script.google.com">
@@ -1392,8 +1392,15 @@
     .ap-grid-card{ padding:14px 16px; }
     .ap-brush{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-bottom:12px; }
     #ap-brush{ display:flex; flex-wrap:wrap; gap:6px; }
-    .ap-b{ min-height:36px; padding:0 12px; border-radius:10px; border:1.5px solid var(--line); background:#fff; font-size:13px; font-weight:700; color:#3E5A7C; }
-    .ap-b.on{ outline:3px solid var(--blue); outline-offset:1px; }
+    .ap-b{ display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 12px; border-radius:10px; border:1.5px solid var(--line); background:#fff; font-size:13px; font-weight:700; color:#3E5A7C; cursor:pointer; }
+    .ap-b .sw{ width:12px; height:12px; border-radius:4px; background:var(--c); flex:none; }
+    .ap-b small{ font-weight:600; color:var(--muted); font-size:11.5px; font-variant-numeric:tabular-nums; }
+    .ap-b:hover{ border-color:#B9CBE0; }
+    .ap-b.on{ outline:3px solid var(--blue); outline-offset:1px; border-color:var(--blue); background:#F2F7FE; color:var(--navy); }
+    .ap-brush-tip{ flex-basis:100%; font-size:12.5px; }
+    .ap-lv{ margin-bottom:14px; }
+    .ap-warn{ display:flex; gap:8px; align-items:flex-start; margin:0 0 10px; padding:9px 12px; border-radius:var(--r-xs); background:#FFF1F3; border:1px solid #F7C6D1; color:#9F1D3B; font-size:13px; line-height:1.45; }
+    .ap-warn i{ margin-top:3px; }
     .ap-grid-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:var(--r-sm); background:#fff; }
     .ap-grid{ width:100%; min-width:760px; border-collapse:collapse; font-size:13px; }
     .ap-grid th, .ap-grid td{ padding:5px 4px; border-bottom:1px solid #EAF1F8; text-align:center; }
@@ -1406,12 +1413,19 @@
     .ap-grid .ac{ white-space:nowrap; width:76px; }
     .ap-gc{ width:100%; min-height:34px; border:1px solid transparent; border-radius:8px; padding:4px 8px; font-size:12.5px; background:transparent; }
     .ap-gc:hover, .ap-gc:focus{ border-color:var(--line); background:#fff; outline:none; }
-    .ap-c{ position:relative; width:100%; min-width:64px; min-height:36px; border-radius:9px; border:0; font-size:12.5px; font-weight:800; cursor:pointer; transition:transform .08s ease; }
+    .ap-c{ position:relative; width:100%; min-width:64px; min-height:36px; border-radius:9px; border:0; font-size:12.5px; font-weight:800; cursor:pointer; transition:transform .08s ease; box-shadow:inset 3px 0 0 var(--c, transparent); user-select:none; -webkit-user-select:none; touch-action:manipulation; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 6px; }
+    .ap-c:hover{ filter:brightness(.97); }
+    .ap-dh{ display:block; width:100%; border:0; background:none; font:inherit; color:inherit; font-weight:700; cursor:pointer; padding:4px 2px; border-radius:8px; line-height:1.2; }
+    .ap-dh:hover{ background:#E6EEF8; }
+    .ap-dh.bad{ color:#C42B50; }
+    .ap-dh .kn{ color:#C42B50; font-size:10px; margin-left:3px; }
+    .ap-nb{ display:block; max-width:170px; border:0; background:none; font:inherit; font-weight:700; color:var(--navy); cursor:pointer; padding:6px 6px; margin-left:-6px; border-radius:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; }
+    .ap-nb:hover{ background:#EEF4FB; }
+    .ap-grid thead .nm small{ display:block; font-weight:600; color:var(--muted); font-size:11px; }
+    .ap-grid .cg{ width:58px; color:var(--navy); font-variant-numeric:tabular-nums; }
     .ap-c:active{ transform:scale(.95); }
     .ap-c.req::after{ content:""; position:absolute; top:3px; right:3px; width:9px; height:9px; border-radius:50%; background:#F0603C; box-shadow:0 0 0 2px #fff; }
-    .ap-v-cn{ background:#123B68; color:#fff; } .ap-v-s{ background:#FFE08A; color:#5C4200; } .ap-v-c{ background:#EDE4FF; color:#5B21B6; }
-    .ap-v-n{ background:#FFE8EE; color:#C42B50; } .ap-v-x{ background:#F4F7FB; color:#9AA8BA; }
-    .ap-b.ap-v-cn{ border-color:#123B68; } .ap-b.ap-v-s{ border-color:#F2C94C; } .ap-b.ap-v-c{ border-color:#C4B5FD; } .ap-b.ap-v-n{ border-color:#F7B6C6; }
+    .ap-v-x{ background:#F4F7FB; color:#9AA8BA; }
     .ap-ib{ width:32px; height:32px; border-radius:9px; border:0; background:none; color:var(--muted); }
     .ap-ib:hover{ background:#EEF4FB; color:var(--navy); }
     .ap-grid tfoot td{ background:#FAFCFF; font-weight:700; color:var(--muted-strong); }
@@ -1489,6 +1503,60 @@
       .ap-week-acts .btn{ flex:1 1 auto; }
     }
     #ap-cfm.modal-back{ z-index:120; }   /* hộp xác nhận luôn nổi trên hộp thoại khác (VD: xóa người dùng từ hộp sửa) */
+
+    /* ---- Thống kê công ---- */
+    .ap-cong-kpi{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:14px; }
+    .ap-cong-kpi div{ padding:12px 14px; border-radius:12px; background:#F4F8FD; }
+    .ap-cong-kpi span{ display:block; font-size:12.5px; color:var(--muted-strong); font-weight:600; }
+    .ap-cong-kpi b{ display:block; margin-top:2px; font-size:22px; color:var(--navy); font-variant-numeric:tabular-nums; }
+    .ap-ct{ width:100%; min-width:560px; border-collapse:collapse; font-size:13.5px; }
+    .ap-ct th, .ap-ct td{ padding:8px 10px; border-bottom:1px solid #EAF1F8; text-align:left; }
+    .ap-ct thead th{ background:#F4F8FD; font-size:12.5px; color:var(--muted-strong); white-space:nowrap; }
+    .ap-ct .nm{ font-weight:700; color:var(--navy); }
+    .ap-ct .num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .ap-ct .bar{ width:22%; min-width:90px; }
+    .ap-ct .bar i{ display:block; height:8px; border-radius:99px; background:var(--blue); opacity:.85; }
+    .ap-ct tfoot td{ font-weight:700; background:#FAFCFF; color:var(--navy); }
+    .ap-ct .sw{ display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--c); margin-right:5px; vertical-align:-1px; }
+    .ap-ct .z, .ap-cg .z{ color:#C3CEDC; }
+    .ap-cg{ min-width:100%; border-collapse:collapse; font-size:12px; }
+    .ap-cg th, .ap-cg td{ padding:3px 2px; text-align:center; border-bottom:1px solid #EAF1F8; min-width:30px; }
+    .ap-cg thead th{ background:#F4F8FD; font-weight:700; color:var(--muted-strong); line-height:1.15; }
+    .ap-cg thead small{ display:block; font-weight:600; color:var(--muted); font-size:10.5px; }
+    .ap-cg th.cn, .ap-cg th.cn small{ color:#C42B50; }
+    .ap-cg .td{ background:#FFFBEA; }
+    .ap-cg .nm{ position:sticky; left:0; z-index:1; background:#fff; text-align:left; padding-left:10px; font-weight:700; color:var(--navy); white-space:nowrap; min-width:130px; box-shadow:1px 0 0 #EAF1F8; }
+    .ap-cg thead .nm{ background:#F4F8FD; }
+    .ap-cg .num{ padding:0 10px; font-variant-numeric:tabular-nums; color:var(--navy); }
+    .ap-cgc{ display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px; font-weight:800; box-shadow:inset 0 -2px 0 var(--c); }
+    .ap-lg{ display:inline-flex; align-items:center; gap:5px; margin-left:12px; font-size:12.5px; color:var(--muted-strong); }
+    /* ---- Ca làm & quy định ---- */
+    .ap-ca-h, .ap-ca{ display:grid; grid-template-columns:44px minmax(140px,1.4fr) 110px 124px 124px 90px 40px; gap:8px; align-items:center; }
+    .ap-ca-h{ font-size:12px; font-weight:700; color:var(--muted-strong); padding:0 4px 6px; }
+    .ap-ca{ padding:8px 4px; border-top:1px solid #EAF1F8; }
+    .ap-ca .field{ min-height:38px; padding:6px 10px; }
+    .ap-ca .field:disabled{ opacity:.45; }
+    .ap-ca-mau{ width:40px; height:36px; border:1px solid var(--line); border-radius:10px; padding:2px; background:#fff; cursor:pointer; }
+    .ap-ca-ten{ color:var(--navy); }
+    .ap-ca-ten small{ margin-left:6px; font-weight:600; color:var(--muted); font-size:11.5px; }
+    .ap-rule{ padding:0 !important; }
+    .ap-kn{ display:flex; flex-direction:column; gap:8px; margin-top:16px; }
+    .ap-kn-days{ display:flex; gap:6px; flex-wrap:wrap; }
+    .ap-kn-d{ min-width:50px; min-height:38px; border-radius:10px; border:1.5px solid var(--line); background:#fff; font-weight:700; color:#3E5A7C; cursor:pointer; }
+    .ap-kn-d.on{ background:#FFE8EE; border-color:#F7B6C6; color:#C42B50; }
+    #ap-lv-ca .dp-cfg-foot{ padding:16px 0 0; }
+    /* ---- Tự xếp ---- */
+    .ap-auto{ display:flex; flex-direction:column; gap:14px; }
+    .ap-auto .label{ display:block; margin-bottom:6px; }
+    .ap-auto-ck{ display:flex; gap:10px; align-items:center; font-size:14px; color:var(--navy); cursor:pointer; }
+    .ap-auto-ck input{ width:18px; height:18px; accent-color:var(--blue); flex:none; }
+    .ap-auto-rule{ padding:10px 12px; border-radius:10px; background:#F4F8FD; }
+    @media (max-width:760px){
+      .ap-cong-kpi{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .ap-ca-h{ display:none; }
+      .ap-ca{ grid-template-columns:44px 1fr 1fr; }
+      .ap-ca > :last-child{ justify-self:end; }
+    }
     /* ---- Biên bản: quét nhanh, nhắc kiểm tra, dữ liệu phiên trước ---- */
     .bb-bigscan{ width:100%; min-height:66px; flex-direction:column; gap:3px; font-size:15px; border-radius:18px; white-space:normal; text-align:center; }
     .bb-bigscan span{ display:inline-flex; align-items:center; gap:8px; }
@@ -1560,6 +1628,24 @@
     .mv.mid{ width:12px !important; height:12px !important; margin:-6px 0 0 -6px !important; border-width:2px; opacity:.75; cursor:copy; }
     .mv.first{ background:var(--c, #2563EB); }
     .mv:hover{ transform:scale(1.25); }
+    /* nền nhạt (khi không có bản đồ vector): bớt màu để vùng tô nổi bật */
+    .mt-nhat{ filter:saturate(.35) brightness(1.06) contrast(.9); }
+    /* menu chọn nền */
+    .mnen{ position:absolute; z-index:1200; right:0; top:calc(100% + 6px); width:250px; padding:6px; border-radius:14px; background:#fff; box-shadow:0 16px 36px -12px rgba(15,35,64,.45), 0 0 0 1px rgba(15,35,64,.08); }
+    .mnen-t{ display:block; padding:6px 10px 4px; font-size:12px; color:#5B6B80; font-weight:700; }
+    .mnen button{ display:flex; align-items:center; gap:10px; width:100%; padding:9px 10px; border:0; border-radius:10px; background:none; text-align:left; cursor:pointer; font:inherit; color:#0F2340; }
+    .mnen button:hover, .mnen button:focus-visible{ background:#F1F5FA; outline:none; }
+    .mnen button i{ width:30px; height:30px; flex:none; display:grid; place-items:center; border-radius:9px; background:#EEF3F9; color:#1D4ED8; font-size:14px; }
+    .mnen button span{ display:flex; flex-direction:column; line-height:1.25; min-width:0; }
+    .mnen button b{ font-size:14px; }
+    .mnen button small{ font-size:12px; color:#5B6B80; }
+    .mnen button[aria-checked="true"]{ background:#EAF2FF; }
+    .mnen button[aria-checked="true"] i{ background:#1D4ED8; color:#fff; }
+    /* lớp yêu cầu điều phối / đơn trên bản đồ */
+    .mdon{ display:grid; place-items:center; min-width:30px; height:30px; padding:0 7px; border-radius:99px; background:var(--c); color:#fff; font-size:12.5px; font-weight:800; border:2.5px solid #fff; box-shadow:0 6px 14px -6px rgba(15,35,64,.6), 0 0 0 1px rgba(15,35,64,.18); transform:translate(-50%, -50%); white-space:nowrap; }
+    .mdon.cum{ min-width:38px; height:38px; font-size:14px; }
+    .mdon i{ font-size:12px; }
+    .mpin.so{ background:#0E7490; }
 
     /* ================= BẢN ĐỒ & PHÂN VÙNG (trang admin) ================= */
     .bda{ display:grid; grid-template-columns:minmax(0, 1fr) 372px; gap:14px; align-items:stretch; }
@@ -1619,7 +1705,7 @@
     /* ----- cột phải ----- */
     .bda-side{ display:flex; flex-direction:column; min-height:0; max-height:calc(100vh - 250px); min-width:0; background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow-sm); overflow:hidden; }
     .bda-tabs{ flex:none; display:flex; gap:2px; padding:6px; border-bottom:1px solid var(--line); background:#F7FAFD; }
-    .bda-tabs button{ flex:1; height:38px; border:0; border-radius:10px; background:none; font:700 13px var(--font); color:var(--muted-strong); cursor:pointer; white-space:nowrap; }
+    .bda-tabs button{ flex:1 1 auto; min-width:0; height:38px; padding:0 6px; border:0; border-radius:10px; background:none; font:700 12.5px var(--font); color:var(--muted-strong); cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .bda-tabs button b{ font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-left:2px; }
     .bda-tabs button.on{ background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(12,34,62,.12), 0 0 0 1px var(--line); }
     .bda-tabs button.on i{ color:var(--blue); }
@@ -1754,6 +1840,28 @@
     .nd-pin .hint{ margin:6px 0 0; font-size:12px; }
     @media (max-width:560px){ .nd-roles, .nd-qg{ grid-template-columns:1fr; } }
 
+    /* 3.14: yêu cầu trên bản đồ, cách vẽ, Sổ địa chỉ */
+    .bda-don{ position:relative; }
+    .bda-don b{ position:absolute; top:-6px; right:-6px; min-width:19px; height:19px; padding:0 5px; border-radius:99px; background:#D97706; color:#fff; font:800 11px var(--font); display:grid; place-items:center; border:2px solid #fff; }
+    .bda-tr{ position:absolute; }
+    .bda-mapw.lasso .bda-map{ cursor:crosshair; touch-action:none; }
+    .bda-mapw.lasso .leaflet-interactive{ cursor:crosshair; }
+    .bda-mode{ display:inline-flex; padding:3px; border-radius:10px; background:#EEF3F9; gap:2px; }
+    .bda-mode button{ height:30px; padding:0 10px; border:0; border-radius:8px; background:none; font:700 12.5px var(--font); color:var(--muted-strong); cursor:pointer; white-space:nowrap; }
+    .bda-mode button.on{ background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(12,34,62,.15); }
+    .bda-mode button.on i{ color:var(--blue); }
+    .bda-chong{ color:#B42318; }
+    .bda-do{ display:flex; gap:6px; align-items:flex-start; margin:6px 0 2px; padding:6px 8px; border-radius:8px; font-size:12px; line-height:1.35; background:#F1F5FA; color:#344B66; }
+    .bda-do.chinh_xac{ background:#ECFDF3; color:#05603A; }
+    .bda-do.so{ background:#E6F6F8; color:#0B5563; }
+    .bda-do.gan_dung, .bda-do.noi_suy{ background:#FFF6E5; color:#8A4B00; }
+    .bda-do i{ margin-top:2px; }
+    .bda-donp + .bda-donp{ margin-top:8px; padding-top:8px; border-top:1px solid var(--line); }
+    .bda-donp .t{ display:flex; align-items:center; gap:6px; }
+    .bda-donp .dot{ width:9px; height:9px; border-radius:50%; background:var(--c); flex:none; }
+    .bda-soq{ width:100%; margin:0 0 10px; }
+    .bda-res .ic.so{ background:#E6F6F8; color:#0E7490; }
+
     /* =====================================================================
        Giao diện admin đậm hơn (bản 3.12.2): thanh bên mực đậm, chữ đậm hơn,
        viền / bóng rõ hơn, biểu tượng tiêu đề thẻ đặc màu. Màu nhấn vẫn theo
@@ -1874,7 +1982,7 @@
       <div class="side-foot">
         <button type="button" class="btn btn-secondary side-theme" onclick="openTheme()" title="Tùy chỉnh giao diện"><i class="fa-solid fa-palette"></i><span>Tùy chỉnh giao diện</span></button>
         <div class="support">
-          <div><b>Phiên bản 3.13.0</b></div>
+          <div><b>Phiên bản 3.14.0</b></div>
           <div class="row"><span id="side-mode" class="badge b-ok"><i class="fa-solid fa-circle-check"></i> Apps Script</span></div>
           <div class="row" style="justify-content:flex-start">Tìm nhanh: <kbd>Ctrl</kbd><kbd>K</kbd></div>
         </div>
@@ -1895,7 +2003,7 @@
           <div class="tb-chips">
             <span class="chip"><i class="fa-regular fa-clock" style="color:var(--blue)"></i><span id="clock-text" class="mono">--:--:--</span></span>
             <span class="chip"><span class="dot" id="mode-dot"></span><span id="mode-text">Apps Script</span></span>
-            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 3.13.0</span>
+            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 3.14.0</span>
           </div>
         </div>
 
@@ -2371,7 +2479,8 @@
                     <button type="button" data-to="tai"><i class="fa-solid fa-fire"></i> Khối lượng hôm nay</button>
                   </div>
                   <div class="bda-tr">
-                    <button type="button" class="bda-ib" id="bda-lop" title="Đổi nền: đường phố / vệ tinh" aria-label="Đổi nền bản đồ"><i class="fa-solid fa-layer-group"></i></button>
+                    <button type="button" class="bda-ib bda-don" id="bda-don" title="Hiện yêu cầu điều phối hôm nay có vị trí giao" aria-label="Yêu cầu hôm nay trên bản đồ" aria-pressed="false"><i class="fa-solid fa-truck-fast"></i><b id="bda-don-n" hidden></b></button>
+                    <button type="button" class="bda-ib" id="bda-lop" title="Chọn nền bản đồ" aria-label="Chọn nền bản đồ" aria-haspopup="menu"><i class="fa-solid fa-layer-group"></i></button>
                     <button type="button" class="bda-ib" id="bda-fit" title="Xem toàn bộ" aria-label="Xem toàn bộ"><i class="fa-solid fa-expand"></i></button>
                     <button type="button" class="bda-ib" id="bda-full" title="Toàn màn hình" aria-label="Toàn màn hình"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
                   </div>
@@ -2383,10 +2492,12 @@
                   <div class="bda-tabs" role="tablist">
                     <button type="button" role="tab" data-bt2="kv" class="on" aria-selected="true"><i class="fa-solid fa-draw-polygon"></i> Khu vực <b id="bda-n-kv"></b></button>
                     <button type="button" role="tab" data-bt2="diem" aria-selected="false"><i class="fa-solid fa-location-dot"></i> Điểm <b id="bda-n-d"></b></button>
+                    <button type="button" role="tab" data-bt2="so" aria-selected="false"><i class="fa-solid fa-book-bookmark"></i> Sổ địa chỉ <b id="bda-n-so"></b></button>
                     <button type="button" role="tab" data-bt2="bc" aria-selected="false"><i class="fa-solid fa-house-flag"></i> Bưu cục</button>
                   </div>
                   <div class="bda-pane" id="bda-p-kv"></div>
                   <div class="bda-pane" id="bda-p-diem" hidden></div>
+                  <div class="bda-pane" id="bda-p-so" hidden></div>
                   <div class="bda-pane" id="bda-p-bc" hidden></div>
                 </aside>
               </div>
@@ -2480,59 +2591,112 @@
           <div id="bt-lich" class="bt-pane" hidden>
             <div id="ap-gate-lich"></div>
             <div id="ap-lich-main" class="bt-pane" hidden>
-              <div class="card ap-week">
-                <div class="ap-week-nav">
-                  <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="apWeek(-7)" aria-label="Tuần trước"><i class="fa-solid fa-chevron-left"></i></button>
-                  <div class="ap-week-t"><b id="ap-week-t">Tuần</b><span id="ap-week-st"></span></div>
-                  <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="apWeek(7)" aria-label="Tuần sau"><i class="fa-solid fa-chevron-right"></i></button>
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="apWeek(0)" id="ap-week-now">Tuần này</button>
-                </div>
-                <div class="ap-week-acts">
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="apCopyPrev()"><i class="fa-solid fa-clone"></i> Chép lịch tuần trước</button>
-                  <button type="button" class="btn btn-primary btn-sm" id="ap-save" onclick="apSave()"><i class="fa-solid fa-floppy-disk"></i> Lưu lịch</button>
-                  <button type="button" class="btn btn-success btn-sm" id="ap-pub" onclick="apPublish(false)"><i class="fa-solid fa-bullhorn"></i> Công bố cho bưu tá</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="ap-unpub" onclick="apPublish(true)" hidden><i class="fa-solid fa-eye-slash"></i> Thôi công bố</button>
-                </div>
+              <div class="seg ap-lv" role="tablist" aria-label="Lịch làm">
+                <button type="button" class="seg-btn active" data-lv="xep" role="tab" aria-selected="true"><i class="fa-solid fa-table-cells"></i> Xếp lịch tuần</button>
+                <button type="button" class="seg-btn" data-lv="cong" role="tab" aria-selected="false"><i class="fa-solid fa-chart-column"></i> Thống kê công</button>
+                <button type="button" class="seg-btn" data-lv="ca" role="tab" aria-selected="false"><i class="fa-solid fa-sliders"></i> Ca làm &amp; quy định</button>
               </div>
 
-              <div class="card ap-grid-card">
-                <div class="ap-brush" role="radiogroup" aria-label="Bấm vào ô để">
-                  <span class="hint">Bấm vào ô để:</span>
-                  <div id="ap-brush"></div>
-                </div>
-                <div class="ap-grid-wrap"><table class="ap-grid" id="ap-grid"></table></div>
-                <form class="ap-add" onsubmit="apAddRow(event)">
-                  <input id="ap-add-in" class="field" list="ap-roster" maxlength="60" placeholder="Thêm bưu tá vào lịch tuần này" autocomplete="off">
-                  <datalist id="ap-roster"></datalist>
-                  <button class="btn btn-secondary btn-sm"><i class="fa-solid fa-user-plus"></i> Thêm</button>
-                </form>
-                <div class="ap-dirty" id="ap-dirty" hidden><i class="fa-solid fa-circle-exclamation"></i> Có thay đổi chưa lưu — bấm <b>Lưu lịch</b> (lịch đã công bố sẽ cập nhật cho bưu tá ngay khi lưu).</div>
-              </div>
-
-              <div class="card">
-                <div class="ap-sec-h">
-                  <h3><i class="fa-solid fa-inbox" style="color:var(--blue)"></i> Đăng ký nghỉ / đổi ca của bưu tá</h3>
-                  <div class="seg" style="margin:0">
-                    <button type="button" class="seg-btn active" data-dkf="cho" onclick="apDkF('cho')">Chờ duyệt <span class="slot-cnt" id="ap-dk-cnt">0</span></button>
-                    <button type="button" class="seg-btn" data-dkf="xl" onclick="apDkF('xl')">Đã xử lý</button>
+              <!-- ---- Xếp lịch tuần ---- -->
+              <div id="ap-lv-xep">
+                <div class="card ap-week">
+                  <div class="ap-week-nav">
+                    <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="apWeek(-7)" aria-label="Tuần trước"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="ap-week-t"><b id="ap-week-t">Tuần</b><span id="ap-week-st"></span></div>
+                    <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="apWeek(7)" aria-label="Tuần sau"><i class="fa-solid fa-chevron-right"></i></button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="apWeek(0)" id="ap-week-now">Tuần này</button>
+                  </div>
+                  <div class="ap-week-acts">
+                    <button type="button" class="btn btn-secondary btn-sm" id="ap-auto-btn" onclick="apAutoOpen()"><i class="fa-solid fa-wand-magic-sparkles"></i> Tự xếp</button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="apCopyPrev()"><i class="fa-solid fa-clone"></i> Chép tuần trước</button>
+                    <button type="button" class="btn btn-secondary btn-sm btn-icon" id="ap-undo" onclick="apUndo()" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác" disabled><i class="fa-solid fa-rotate-left"></i></button>
+                    <button type="button" class="btn btn-primary btn-sm" id="ap-save" onclick="apSave()"><i class="fa-solid fa-floppy-disk"></i> Lưu lịch</button>
+                    <button type="button" class="btn btn-success btn-sm" id="ap-pub" onclick="apPublish(false)"><i class="fa-solid fa-bullhorn"></i> Công bố cho bưu tá</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="ap-unpub" onclick="apPublish(true)" hidden><i class="fa-solid fa-eye-slash"></i> Thôi công bố</button>
                   </div>
                 </div>
-                <div id="ap-dk-list"></div>
-                <div class="ap-bulk" id="ap-dk-bulk" hidden>
-                  <b id="ap-dk-bulk-t">0 đăng ký</b>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="apDkAct(null, 'duyet')"><i class="fa-solid fa-check"></i> Duyệt</button>
-                  <button type="button" class="btn btn-danger btn-sm" onclick="apDkAct(null, 'tuchoi')"><i class="fa-solid fa-ban"></i> Từ chối</button>
+
+                <div class="card ap-grid-card">
+                  <div class="ap-brush" role="radiogroup" aria-label="Chọn ca để tô">
+                    <div id="ap-brush"></div>
+                    <span class="hint ap-brush-tip"><i class="fa-solid fa-hand-pointer"></i> Chọn ca rồi bấm hoặc <b>kéo chuột</b> qua các ô · bấm <b>tên thứ</b> để tô cả cột · bấm <b>tên người</b> để tô cả tuần</span>
+                  </div>
+                  <div class="ap-warn" id="ap-warn" hidden></div>
+                  <div class="ap-grid-wrap"><table class="ap-grid" id="ap-grid"></table></div>
+                  <form class="ap-add" onsubmit="apAddRow(event)">
+                    <input id="ap-add-in" class="field" list="ap-roster" maxlength="60" placeholder="Thêm người vào lịch tuần này" autocomplete="off">
+                    <datalist id="ap-roster"></datalist>
+                    <button class="btn btn-secondary btn-sm"><i class="fa-solid fa-user-plus"></i> Thêm</button>
+                  </form>
+                  <div class="ap-dirty" id="ap-dirty" hidden><i class="fa-solid fa-circle-exclamation"></i> Có thay đổi chưa lưu — bấm <b>Lưu lịch</b> (lịch đã công bố sẽ cập nhật cho bưu tá ngay khi lưu).</div>
+                </div>
+
+                <div class="card">
+                  <div class="ap-sec-h">
+                    <h3><i class="fa-solid fa-inbox" style="color:var(--blue)"></i> Đăng ký nghỉ của bưu tá</h3>
+                    <div class="seg" style="margin:0">
+                      <button type="button" class="seg-btn active" data-dkf="cho" onclick="apDkF('cho')">Chờ duyệt <span class="slot-cnt" id="ap-dk-cnt">0</span></button>
+                      <button type="button" class="seg-btn" data-dkf="xl" onclick="apDkF('xl')">Đã xử lý</button>
+                    </div>
+                  </div>
+                  <div id="ap-dk-list"></div>
+                  <div class="ap-bulk" id="ap-dk-bulk" hidden>
+                    <b id="ap-dk-bulk-t">0 đăng ký</b>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="apDkAct(null, 'duyet')"><i class="fa-solid fa-check"></i> Duyệt</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="apDkAct(null, 'tuchoi')"><i class="fa-solid fa-ban"></i> Từ chối</button>
+                  </div>
                 </div>
               </div>
 
-              <details class="card dp-cfg">
-                <summary><span class="ti"><i class="fa-solid fa-sliders"></i></span> Quy định đăng ký lịch <i class="fa-solid fa-chevron-down chev"></i></summary>
-                <div class="dp-cfg-grid">
-                  <div><label class="label" for="ap-maxoff"><i class="fa-solid fa-user-slash" style="color:var(--blue)"></i> Số người được nghỉ cả ngày tối đa / ngày <span class="sub">(0 = không giới hạn)</span></label><input id="ap-maxoff" class="field" type="number" min="0" max="50" inputmode="numeric"></div>
-                  <div><label class="label" for="ap-ahead"><i class="fa-solid fa-calendar-plus" style="color:var(--blue)"></i> Cho đăng ký trước tối đa <span class="sub">(ngày)</span></label><input id="ap-ahead" class="field" type="number" min="1" max="60" inputmode="numeric"></div>
+              <!-- ---- Thống kê công ---- -->
+              <div id="ap-lv-cong" hidden>
+                <div class="card ap-week">
+                  <div class="ap-week-nav">
+                    <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="apCongThang(-1)" aria-label="Tháng trước"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="ap-week-t"><b id="ap-cong-t">Tháng</b><span class="hint" id="ap-cong-st"></span></div>
+                    <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="apCongThang(1)" aria-label="Tháng sau"><i class="fa-solid fa-chevron-right"></i></button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="apCongThang(0)" id="ap-cong-now">Tháng này</button>
+                  </div>
+                  <div class="ap-week-acts">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="apCongLoad(true)"><i class="fa-solid fa-rotate"></i> Làm mới</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="ap-cong-xls" onclick="apCongExcel()"><i class="fa-solid fa-file-excel"></i> Xuất Excel</button>
+                  </div>
                 </div>
-                <div class="dp-cfg-foot"><span class="hint">Bưu tá thấy số người đã nghỉ mỗi ngày; ngày đã đủ người thì không chọn được “Nghỉ cả ngày”.</span><button type="button" class="btn btn-primary btn-sm" onclick="apSaveRule()"><i class="fa-solid fa-floppy-disk"></i> Lưu quy định</button></div>
-              </details>
+                <div class="card">
+                  <div class="ap-cong-kpi" id="ap-cong-kpi"></div>
+                  <div class="ap-grid-wrap"><table class="ap-ct" id="ap-cong-sum"></table></div>
+                </div>
+                <div class="card">
+                  <div class="ap-sec-h"><h3><i class="fa-solid fa-calendar-days" style="color:var(--blue)"></i> Bảng chấm công theo ngày</h3><span class="hint" id="ap-cong-legend"></span></div>
+                  <div class="ap-grid-wrap"><table class="ap-cg" id="ap-cong-grid"></table></div>
+                </div>
+              </div>
+
+              <!-- ---- Ca làm & quy định ---- -->
+              <div id="ap-lv-ca" hidden>
+                <div class="card">
+                  <div class="ap-sec-h">
+                    <h3><i class="fa-solid fa-clock" style="color:var(--blue)"></i> Ca làm của bưu cục</h3>
+                    <button type="button" class="btn btn-secondary btn-sm" id="ap-ca-add" onclick="apCaAdd()"><i class="fa-solid fa-plus"></i> Thêm ca</button>
+                  </div>
+                  <p class="hint" style="margin:0 0 12px">Giờ và công dùng để tính <b>Thống kê công</b> và hiện trên app bưu tá. Ca mặc định không đổi tên được; ca thêm riêng (VD “Ca tối”, “Trực kho”, “Nghỉ phép”) đặt tên tuỳ ý.</p>
+                  <div class="ap-ca-list" id="ap-ca-list"></div>
+                </div>
+                <div class="card">
+                  <div class="ap-sec-h"><h3><i class="fa-solid fa-scale-balanced" style="color:var(--blue)"></i> Quy định xếp lịch &amp; xin nghỉ</h3></div>
+                  <div class="dp-cfg-grid ap-rule">
+                    <div><label class="label" for="ap-maxoff"><i class="fa-solid fa-user-slash" style="color:var(--blue)"></i> Số người được nghỉ cả ngày tối đa / ngày <span class="sub">(0 = không giới hạn)</span></label><input id="ap-maxoff" class="field" type="number" min="0" max="50" inputmode="numeric"></div>
+                    <div><label class="label" for="ap-ahead"><i class="fa-solid fa-calendar-plus" style="color:var(--blue)"></i> Cho xin nghỉ trước tối đa <span class="sub">(ngày)</span></label><input id="ap-ahead" class="field" type="number" min="1" max="60" inputmode="numeric"></div>
+                    <div><label class="label" for="ap-mins"><i class="fa-solid fa-sun" style="color:#E9A100"></i> Ca sáng cần ít nhất <span class="sub">(người, 0 = không kiểm)</span></label><input id="ap-mins" class="field" type="number" min="0" max="99" inputmode="numeric"></div>
+                    <div><label class="label" for="ap-minc"><i class="fa-solid fa-cloud-sun" style="color:#7C3AED"></i> Ca chiều cần ít nhất <span class="sub">(người, 0 = không kiểm)</span></label><input id="ap-minc" class="field" type="number" min="0" max="99" inputmode="numeric"></div>
+                  </div>
+                  <div class="ap-kn">
+                    <span class="label" style="margin:0"><i class="fa-solid fa-ban" style="color:var(--err)"></i> Ngày hạn chế nghỉ cả ngày <span class="sub">(VD thứ 2 đông hàng — Tự xếp không xếp nghỉ, bưu tá không xin nghỉ cả ngày được)</span></span>
+                    <div class="ap-kn-days" id="ap-kn"></div>
+                  </div>
+                  <div class="dp-cfg-foot"><span class="hint">Lưới xếp lịch báo đỏ ngày thiếu người ca sáng / chiều hoặc quá số người nghỉ.</span><button type="button" class="btn btn-primary btn-sm" id="ap-rule-save" onclick="apSaveRule()"><i class="fa-solid fa-floppy-disk"></i> Lưu ca làm &amp; quy định</button></div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -2938,6 +3102,29 @@
       <div class="modal-foot">
         <button type="button" class="btn btn-secondary" id="ap-cfm-no">Không</button>
         <button type="button" class="btn btn-danger" id="ap-cfm-ok">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TỰ XẾP LỊCH TUẦN ===================== -->
+  <div id="ap-auto" class="modal-back no-print" hidden role="dialog" aria-modal="true" aria-labelledby="ap-auto-t">
+    <div class="modal fade-in" style="max-width:520px">
+      <div class="modal-head"><h3 id="ap-auto-t"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--blue)"></i> Tự xếp lịch tuần</h3><button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="apAutoClose()" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-body ap-auto">
+        <p class="hint" style="margin:0 0 4px">Xếp xong vẫn chưa lưu — bạn xem lại, sửa tay rồi bấm <b>Lưu lịch</b>. Bấm <b>Hoàn tác</b> nếu không ưng.</p>
+        <div><span class="label">Mỗi người nghỉ trong tuần</span>
+          <div class="seg" id="ap-auto-off" style="margin:0"><button type="button" class="seg-btn" data-v="0">Không nghỉ</button><button type="button" class="seg-btn active" data-v="1">1 ngày</button><button type="button" class="seg-btn" data-v="2">2 ngày</button></div></div>
+        <div><label class="label" for="ap-auto-ca">Ngày đi làm xếp ca</label><select id="ap-auto-ca" class="field"></select></div>
+        <div><span class="label">Cách xếp</span>
+          <div class="seg" id="ap-auto-mode" style="margin:0"><button type="button" class="seg-btn active" data-v="trong">Chỉ điền ô trống</button><button type="button" class="seg-btn" data-v="lai">Xếp lại cả tuần</button></div>
+          <span class="hint" id="ap-auto-mode-h">Giữ nguyên các ô bạn đã xếp.</span></div>
+        <label class="ap-auto-ck"><input type="checkbox" id="ap-auto-dk" checked> Ưu tiên cho nghỉ đúng ngày bưu tá đang xin nghỉ (chờ duyệt)</label>
+        <label class="ap-auto-ck"><input type="checkbox" id="ap-auto-xoay" checked> Xoay vòng ngày nghỉ so với tuần trước (công bằng hơn)</label>
+        <div class="ap-auto-rule hint" id="ap-auto-rule"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" onclick="apAutoClose()">Hủy</button>
+        <button type="button" class="btn btn-primary" id="ap-auto-go" onclick="apAutoRun()"><i class="fa-solid fa-wand-magic-sparkles"></i> Xếp lịch</button>
       </div>
     </div>
   </div>
@@ -3594,7 +3781,7 @@
     /* ============================================================
        TIỆN ÍCH CHUNG
        ============================================================ */
-    const APP_VERSION = "3.13.0";
+    const APP_VERSION = "3.14.0";
     const HAS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
 
     // Thoát ký tự HTML để mã/tên không phá vỡ giao diện
@@ -6159,8 +6346,11 @@
     })();
 
     /* ================= BẢN ĐỒ — phần dùng chung (trang admin + app bưu tá) =================
-       Nền OpenStreetMap / ảnh vệ tinh Esri (trình duyệt tải trực tiếp, không cần khóa API).
-       Thư viện Leaflet chỉ tải khi mở bản đồ lần đầu (không làm chậm lúc mở trang).
+       Nền (trình duyệt tải trực tiếp, không cần khóa API):
+         · "Rõ nét" / "Nền nhạt": bản đồ vector OpenFreeMap (miễn phí, không giới hạn) vẽ bằng MapLibre — chữ sắc nét,
+           tên đường tiếng Việt; máy không hỗ trợ WebGL hoặc mạng lỗi → tự chuyển về nền OpenStreetMap.
+         · "OpenStreetMap": nền ảnh cũ, nhẹ máy.  · "Vệ tinh": ảnh Esri + lớp tên đường / địa danh.
+       Thư viện chỉ tải khi mở bản đồ lần đầu (không làm chậm lúc mở trang).
        Vùng lưu dạng "vĩ,kinh;vĩ,kinh;…" (5 số lẻ ≈ 1 m). */
     const MAPC = (function(){
       const SL = String.fromCharCode(47);
@@ -6170,6 +6360,21 @@
       const SAT = url(['server.arcgisonline.com', 'ArcGIS', 'rest', 'services', 'World_Imagery', 'MapServer', 'tile', '{z}', '{y}', '{x}']);
       const GMAP = url(['www.google.com', 'maps', '']);
       const OSM_CR = '© <a href="' + url(['www.openstreetmap.org', 'copyright']) + '" target="_blank" rel="noopener">OpenStreetMap</a>';
+      const ESRI = svc => url(['server.arcgisonline.com', 'ArcGIS', 'rest', 'services'].concat(svc).concat(['MapServer', 'tile', '{z}', '{y}', '{x}']));
+      const SAT_DUONG = ESRI(['Reference', 'World_Transportation']), SAT_TEN = ESRI(['Reference', 'World_Boundaries_and_Places']);
+      const JSD = url(['cdn.jsdelivr.net', 'npm', '']);
+      const ML = JSD + ['maplibre-gl@5.24.1', 'dist', ''].join(SL);
+      const MLL = JSD + ['@maplibre', 'maplibre-gl-leaflet@0.1.4', 'leaflet-maplibre-gl.js'].join(SL);
+      const PCL = JSD + ['polygon-clipping@0.15.7', 'dist', 'polygon-clipping.umd.min.js'].join(SL);
+      const OFM = url(['tiles.openfreemap.org', 'styles', '']);
+      const OFM_CR = '<a href="' + url(['openfreemap.org', '']) + '" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles · ' + OSM_CR;
+      // các nền chọn được (k lưu vào máy)
+      const NEN = [
+        { k:'ro', n:'Rõ nét', mo:'Tên đường sắc nét, dễ đọc', ic:'fa-map', vec:'liberty' },
+        { k:'nhat', n:'Nền nhạt', mo:'Vùng màu nổi bật, dễ phân vùng', ic:'fa-layer-group', vec:'positron' },
+        { k:'duong', n:'OpenStreetMap', mo:'Nền cũ, nhẹ máy', ic:'fa-road' },
+        { k:'vetinh', n:'Vệ tinh', mo:'Ảnh thật + tên đường', ic:'fa-satellite' }
+      ];
       const MAU = ['#2563EB', '#DC2626', '#059669', '#D97706', '#7C3AED', '#DB2777', '#0891B2', '#65A30D', '#EA580C', '#4F46E5', '#0D9488', '#9333EA'];
       let ld = null;
       function load(){
@@ -6188,12 +6393,143 @@
         });
         return ld;
       }
-      // nền bản đồ: đường phố (mặc định) / vệ tinh
-      function nen(L){
-        return {
-          duong:L.tileLayer(OSM, { maxZoom:19, maxNativeZoom:19, attribution:OSM_CR }),
-          vetinh:L.tileLayer(SAT, { maxZoom:19, maxNativeZoom:18, attribution:'Ảnh vệ tinh © Esri' })
-        };
+      // tải 1 tệp script / css (dùng cho thư viện vẽ vector và cắt vùng — chỉ tải khi cần)
+      function js(src, ready, ms){
+        return new Promise((res, rej) => {
+          if (ready()) return res();
+          const s = document.createElement('script');
+          s.src = src; s.crossOrigin = ''; s.async = true;
+          const t = setTimeout(() => { s.remove(); rej(new Error('Tải thư viện quá lâu')); }, ms || 25000);
+          s.onload = () => { clearTimeout(t); if (ready()) res(); else rej(new Error('Không mở được thư viện')); };
+          s.onerror = () => { clearTimeout(t); s.remove(); rej(new Error('Không tải được thư viện — kiểm tra mạng')); };
+          document.head.appendChild(s);
+        });
+      }
+      function css(href){
+        if (document.querySelector('link[data-mapc="' + href + '"]')) return;
+        const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.crossOrigin = ''; l.setAttribute('data-mapc', href);
+        document.head.appendChild(l);
+      }
+      function webgl(){ try{ const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }catch(e){ return false; } }
+      let vecLd = null;
+      function loadVec(){
+        if (window.maplibregl && window.L && window.L.maplibreGL) return Promise.resolve();
+        if (vecLd) return vecLd;
+        css(ML + 'maplibre-gl.css');
+        vecLd = js(ML + 'maplibre-gl.js', () => !!window.maplibregl, 30000).then(() => js(MLL, () => !!(window.L && window.L.maplibreGL), 15000));
+        vecLd.catch(() => { vecLd = null; });
+        return vecLd;
+      }
+      // kiểu bản đồ OpenFreeMap, đổi nhãn sang tên tiếng Việt (name:vi → name)
+      const kieu = {};
+      async function styleVi(ten){
+        if (!kieu[ten]){
+          const ctl = window.AbortController ? new AbortController() : null, t = setTimeout(() => ctl && ctl.abort(), 12000);
+          try{
+            const r = await fetch(OFM + ten, ctl ? { signal:ctl.signal } : {});
+            if (!r.ok) throw new Error('Kiểu bản đồ lỗi ' + r.status);
+            const st = await r.json();
+            (st.layers || []).forEach(l => {
+              const f = l.layout && l.layout['text-field'];
+              if (f && JSON.stringify(f).indexOf('name') >= 0 && !/housenumber/.test(l['source-layer'] || '')) l.layout['text-field'] = ['coalesce', ['get', 'name:vi'], ['get', 'name']];
+            });
+            kieu[ten] = st;
+          }finally{ clearTimeout(t); }
+        }
+        return JSON.parse(JSON.stringify(kieu[ten]));
+      }
+      function raster(L, k){
+        if (k === 'vetinh') return L.layerGroup([
+          L.tileLayer(SAT, { maxZoom:19, maxNativeZoom:18, attribution:'Ảnh vệ tinh © Esri' }),
+          L.tileLayer(SAT_DUONG, { maxZoom:19, maxNativeZoom:18, opacity:.95 }),
+          L.tileLayer(SAT_TEN, { maxZoom:19, maxNativeZoom:18 })
+        ]);
+        return L.tileLayer(OSM, { maxZoom:19, maxNativeZoom:19, attribution:OSM_CR, className:k === 'nhat' ? 'mt-nhat' : '' });
+      }
+      // Bộ điều khiển nền cho 1 bản đồ: set('ro' | 'nhat' | 'duong' | 'vetinh') → Promise<k thực dùng>
+      //   nền vector lỗi (không WebGL, không tải được, quá 15 giây chưa hiện) → tự về OpenStreetMap, gọi loi(thông báo)
+      function nenCtl(L, map, loi){
+        let cur = null, k = '', tok = 0;
+        const dat = (lay, kk) => { if (cur) map.removeLayer(cur); cur = lay; k = kk; lay.addTo(map); if (lay.bringToBack) lay.bringToBack(); };
+        const luiVe = (kk, msg) => { dat(raster(L, kk === 'nhat' ? 'nhat' : 'duong'), kk === 'nhat' ? 'nhat' : 'duong'); if (loi) loi(msg); };
+        async function set(kk){
+          const def = NEN.find(x => x.k === kk) || NEN[0], my = ++tok;
+          if (!def.vec){ dat(raster(L, def.k), def.k); return k; }
+          try{
+            if (!webgl()) throw new Error('Máy này không vẽ được bản đồ rõ nét (thiếu WebGL)');
+            const r = await Promise.all([styleVi(def.vec), loadVec()]);
+            if (my !== tok) return k;
+            const lay = L.maplibreGL({ style:r[0], attribution:OFM_CR, interactive:false });
+            dat(lay, def.k);
+            const gl = lay.getMaplibreMap && lay.getMaplibreMap();
+            if (gl){
+              let xong = false;
+              const hong = msg => { if (xong || my !== tok || cur !== lay) return; xong = true; luiVe(def.k, msg); };
+              gl.once('load', () => { xong = true; });
+              gl.on('error', ev => { if (!xong) hong('Không tải được bản đồ rõ nét'); else if (ev && ev.error && /webgl|context/i.test(String(ev.error.message))) hong('Bản đồ rõ nét bị lỗi hiển thị'); });
+              setTimeout(() => hong('Bản đồ rõ nét tải quá lâu'), 15000);
+            }
+          }catch(e){
+            if (my !== tok) return k;
+            luiVe(def.k, (e && e.message ? e.message : 'Không mở được bản đồ rõ nét') + ' — đang dùng nền OpenStreetMap.');
+          }
+          return k;
+        }
+        return { set, get:() => k };
+      }
+      // menu chọn nền (gắn vào nút trên bản đồ)
+      function nenMenu(btn, ctl, chon){
+        const cu = btn.parentNode.querySelector('.mnen');
+        if (cu){ cu.remove(); return; }
+        const m = document.createElement('div');
+        m.className = 'mnen'; m.setAttribute('role', 'menu');
+        m.innerHTML = '<b class="mnen-t">Nền bản đồ</b>' + NEN.map(x => '<button type="button" role="menuitemradio" aria-checked="' + (ctl.get() === x.k) + '" data-nen="' + x.k + '"><i class="fa-solid ' + x.ic + '"></i><span><b>' + x.n + '</b><small>' + x.mo + '</small></span></button>').join('');
+        btn.parentNode.appendChild(m);
+        const dong = ev => { if (ev && (m.contains(ev.target) || btn.contains(ev.target))) return; m.remove(); document.removeEventListener('pointerdown', dong, true); };
+        setTimeout(() => document.addEventListener('pointerdown', dong, true), 0);
+        m.addEventListener('click', ev => { const b = ev.target.closest('[data-nen]'); if (!b) return; m.remove(); document.removeEventListener('pointerdown', dong, true); chon(b.dataset.nen); });
+        const f = m.querySelector('[aria-checked="true"]') || m.querySelector('button'); if (f) f.focus();
+      }
+      const nenTen = k => (NEN.find(x => x.k === k) || NEN[0]).n;
+      // nền cũ (3.13): giữ cho chỗ nào còn gọi
+      function nen(L){ return { duong:raster(L, 'duong'), vetinh:raster(L, 'vetinh') }; }
+
+      /* ---------- hình học cho vẽ vùng ---------- */
+      // giản lược đường vẽ tay (Douglas–Peucker trên toạ độ màn hình, sai số tol px)
+      function simplify(pts, tol){
+        if (pts.length < 4) return pts.slice();
+        const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
+        const st = [[0, pts.length - 1]];
+        while (st.length){
+          const [a, b] = st.pop(); let md = 0, mi = -1;
+          const ax = pts[a][0], ay = pts[a][1], bx = pts[b][0], by = pts[b][1], dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+          for (let i = a + 1; i < b; i++){
+            const t = L2 ? Math.max(0, Math.min(1, ((pts[i][0] - ax) * dx + (pts[i][1] - ay) * dy) / L2)) : 0;
+            const d = Math.hypot(pts[i][0] - (ax + t * dx), pts[i][1] - (ay + t * dy));
+            if (d > md){ md = d; mi = i; }
+          }
+          if (md > tol && mi > 0){ keep[mi] = 1; st.push([a, mi], [mi, b]); }
+        }
+        return pts.filter((p, i) => keep[i]);
+      }
+      // điểm gần nhất trên đoạn ab (toạ độ phẳng)
+      function nearSeg(p, a, b){
+        const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
+        const t = L2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)) : 0;
+        return [a[0] + t * dx, a[1] + t * dy];
+      }
+      // thư viện cắt vùng (phần chồng nhau) — tải khi cần
+      const loadClip = () => js(PCL, () => !!window.polygonClipping, 20000).then(() => window.polygonClipping);
+      // vùng A trừ đi các vùng khác (toạ độ [vĩ, kinh]) → giữ mảnh lớn nhất; null nếu bị trừ hết
+      async function truVung(A, others){
+        const pc = await loadClip();
+        const ring = pts => { const r = pts.map(p => [p[1], p[0]]); r.push(r[0].slice()); return [r]; };
+        let kq = [ring(A)];
+        others.forEach(o => { if (o.length >= 3 && kq.length) kq = pc.difference(kq, [ring(o)]); });
+        if (!kq.length) return null;
+        const manh = kq.map(poly => poly[0].slice(0, -1).map(c => [c[1], c[0]])).filter(r => r.length >= 3);
+        manh.sort((a, b) => areaKm2(b) - areaKm2(a));
+        return manh.length ? { pts:manh[0], soManh:manh.length } : null;
       }
       function parse(p){
         if (Array.isArray(p)) return p.filter(a => Array.isArray(a) && isFinite(a[0]) && isFinite(a[1])).map(a => [Number(a[0]), Number(a[1])]);
@@ -6280,7 +6616,25 @@
         });
       }
       const MAC_DINH = [20.9506, 105.7366];   // khung nhìn ban đầu khi admin chưa đặt vị trí bưu cục
-      return { load, nen, parse, enc, inPoly, areaKm2, center, dist, distPoly, zoneAt, fmtDist, fmtArea, dirUrl, viewUrl, fold, ghim, nhan, viTri, MAU, ICON_DIEM, MAC_DINH };
+      // chỉ đường qua nhiều điểm trên Google Maps (tối đa 9 điểm dừng + đích)
+      function routeUrl(goc, ds){
+        const p = ll => Number(ll[0]).toFixed(6) + ',' + Number(ll[1]).toFixed(6);
+        if (!ds.length) return '';
+        const dich = ds[ds.length - 1], giua = ds.slice(0, -1).slice(0, 9);
+        return GMAP + 'dir/?api=1' + (goc ? '&origin=' + p(goc) : '') + '&destination=' + p(dich) + (giua.length ? '&waypoints=' + encodeURIComponent(giua.map(p).join('|')) : '') + '&travelmode=driving';
+      }
+      // xếp thứ tự đi: điểm gần nhất trước (đủ dùng cho vài chục điểm)
+      function thuTu(goc, ds){
+        const con = ds.slice(), out = []; let cur = goc;
+        while (con.length){
+          let bi = 0;
+          if (cur){ let bd = Infinity; con.forEach((x, i) => { const d = dist(cur, x.ll); if (d < bd){ bd = d; bi = i; } }); }
+          const x = con.splice(bi, 1)[0]; out.push(x); cur = x.ll;
+        }
+        return out;
+      }
+      return { load, nen, nenCtl, nenMenu, nenTen, NEN, parse, enc, inPoly, areaKm2, center, dist, distPoly, zoneAt, fmtDist, fmtArea, dirUrl, viewUrl, routeUrl, thuTu, fold, ghim, nhan, viTri,
+               simplify, nearSeg, truVung, loadClip, js, MAU, ICON_DIEM, MAC_DINH };
     })();
     /* ============================================================
        QUẢN LÍ BƯU TÁ — ĐIỀU PHỐI (phía admin)
@@ -6701,6 +7055,7 @@
       if (!DP.started) return;
       if (DP.sub === 'nd' && typeof ndRender === 'function' && NDA.at) ndRender();   // ô tìm kiếm cũng lọc trang Người dùng
       if (DP.sub === 'kv' && typeof kvRender === 'function' && NDA.at) kvRender();
+      if (DP.sub === 'bd' && typeof bdaDonVe === 'function' && BDA.map) bdaDonVe(false);   // lớp yêu cầu trên bản đồ
       dpBadge(DP.rows.filter(r => r.tt === 'cho').length);
       if (!DP.ok) return;
       dpRenderStats();
@@ -7174,9 +7529,16 @@
        QUẢN LÍ BƯU TÁ — LỊCH LÀM VIỆC, BIÊN BẢN BƯU TÁ, QUYỀN & THÔNG BÁO (phía admin)
        Dữ liệu ở các sheet "Lịch làm việc", "Đăng ký lịch", "Thông báo", "Biên bản bưu tá"
        ============================================================ */
-    const AP_CA = { cn:'Cả ngày', s:'Sáng', c:'Chiều', n:'Nghỉ' };
-    const AP_CYCLE = ['', 'cn', 's', 'c', 'n'];
-    const AP_DK = { nghi:'Xin nghỉ cả ngày', nghi_s:'Xin nghỉ buổi sáng', nghi_c:'Xin nghỉ buổi chiều', ca_cn:'Đổi sang làm cả ngày', ca_s:'Đổi sang ca sáng', ca_c:'Đổi sang ca chiều' };
+    // Mẫu ca mặc định (máy chủ gửi mẫu đang dùng kèm giờ / công / màu; admin sửa ở "Ca làm & quy định")
+    const AP_CA_MD = [
+      { k:'cn', ten:'Cả ngày', ngan:'Cả ngày', loai:'lam', bd:'07:30', kt:'17:30', cong:1, mau:'#0F2340', md:true },
+      { k:'s', ten:'Sáng', ngan:'Sáng', loai:'lam', bd:'07:30', kt:'11:30', cong:0.5, mau:'#E9A100', md:true },
+      { k:'c', ten:'Chiều', ngan:'Chiều', loai:'lam', bd:'13:30', kt:'17:30', cong:0.5, mau:'#7C3AED', md:true },
+      { k:'n', ten:'Nghỉ', ngan:'Nghỉ', loai:'nghi', bd:'', kt:'', cong:0, mau:'#E11D48', md:true }
+    ];
+    const AP_THU7 = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+    // đăng ký cũ có thể còn loại "đổi ca" (app 3.14 chỉ còn xin nghỉ)
+    const AP_DK = { nghi:'Xin nghỉ cả ngày', nghi_s:'Xin nghỉ buổi sáng', nghi_c:'Xin nghỉ buổi chiều', ca_cn:'Đổi sang làm cả ngày (đăng ký cũ)', ca_s:'Đổi sang ca sáng (đăng ký cũ)', ca_c:'Đổi sang ca chiều (đăng ký cũ)' };
     const AP_TT = { cho:{ n:'Chờ duyệt', c:'b-warn' }, duyet:{ n:'Đã duyệt', c:'b-ok' }, tuchoi:{ n:'Từ chối', c:'b-err' } };
     const AP_QUYEN = [
       { k:'dp',       n:'Điều phối',              d:'Bưu tá gửi mã đơn / ảnh để admin xử lý và điều phối.', ic:'fa-paper-plane' },
@@ -7185,7 +7547,8 @@
       { k:'lich_xem', n:'Xem lịch & thông báo lịch', d:'Bưu tá xem lịch tuần đã công bố và nhận thông báo khi công bố lịch.', ic:'fa-calendar-days' },
       { k:'bd',       n:'Bản đồ phân vùng',       d:'Bưu tá xem vùng đã vẽ, tìm địa chỉ → biết ai phụ trách, bấm “Điều cho”, chỉ đường. Tắt riêng từng người ở trang Người dùng.', ic:'fa-map-location-dot' }
     ];
-    const AP = { tuan:'', d:null, rows:[], dirty:false, brush:'cycle', dkF:'cho', sel:new Set(), bbt:[], bbtAt:0, busy:false, lichCho:0, bbMoi:0, mau:[] };
+    const AP = { tuan:'', d:null, rows:[], dirty:false, brush:'cn', dkF:'cho', sel:new Set(), bbt:[], bbtAt:0, busy:false, lichCho:0, bbMoi:0, mau:[],
+                 ca:AP_CA_MD, caM:{}, undo:[], lv:'xep', cong:null, congT:'', caEd:null, caDirty:false, prev:{}, drag:null, justPainted:false };
     const apPad = n => String(n).padStart(2, '0');
     function apAdd(s, n){ const m = s.split('-').map(Number); const d = new Date(Date.UTC(m[0], m[1] - 1, m[2] + n)); return d.getUTCFullYear() + '-' + apPad(d.getUTCMonth() + 1) + '-' + apPad(d.getUTCDate()); }
     const apDM = s => { const m = String(s || '').split('-'); return m.length === 3 ? m[2] + '/' + m[1] : String(s || ''); };
@@ -7244,7 +7607,7 @@
       AP.busy = true;
       try{
         const r = await dpCall('apLichAdmin', DP.pin, tuan || '');
-        AP.d = r; AP.tuan = r.tuan; AP.dirty = false; AP.sel.clear();
+        AP.d = r; AP.tuan = r.tuan; AP.dirty = false; AP.sel.clear(); AP.undo = [];
         AP.rows = (r.rows || []).map(x => ({ ten:x.ten, d:x.d.slice(0, 7), gc:x.gc || '' }));
         // tuần chưa xếp: hiện sẵn danh sách bưu tá để điền
         if (!AP.rows.length) (r.roster || []).forEach(n => AP.rows.push({ ten:n, d:['','','','','','',''], gc:'' }));
@@ -7262,22 +7625,58 @@
       if ($('bt-cd') && !$('bt-cd').hidden && apReady('cd')) apRenderCd();
     }
 
+    /* ---------- mẫu ca: màu, giờ, buổi ---------- */
+    function apSetCa(list){
+      AP.ca = (list && list.length ? list : AP_CA_MD).map(c => Object.assign({}, c, { ngan:c.ngan || c.ten }));
+      AP.caM = {}; AP.ca.forEach(c => { AP.caM[c.k] = c; });
+    }
+    apSetCa(AP_CA_MD);
+    const apCa = k => AP.caM[k] || null;
+    const apLaNghi = k => { const c = apCa(k); return !!c && c.loai === 'nghi'; };
+    const apLaLam = k => { const c = apCa(k); return !!c && c.loai !== 'nghi'; };
+    // ca có làm buổi sáng / buổi chiều không (theo giờ; ca không ghi giờ coi như cả ngày)
+    const apSang = k => { const c = apCa(k); return !!c && c.loai !== 'nghi' && (!c.bd || c.bd < '12:00'); };
+    const apChieu = k => { const c = apCa(k); return !!c && c.loai !== 'nghi' && (!c.kt || (c.kt > '13:00' && (!c.bd || c.bd < '17:00'))); };
+    const apGioCa = c => c && c.bd && c.kt ? c.bd + '–' + c.kt : '';
+    function apHex(h){ const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '')); const n = m ? parseInt(m[1], 16) : 0x0E7490; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+    function apMix(h, w, t){ const a = apHex(h), b = apHex(w); return 'rgb(' + a.map((x, i) => Math.round(x * (1 - t) + b[i] * t)).join(',') + ')'; }
+    // ô lịch: nền nhạt + vạch màu bên trái + chữ đậm cùng tông (đọc rõ với mọi màu admin chọn)
+    function apCellStyle(k){
+      const c = apCa(k); if (!c) return '';
+      return '--c:' + esc(c.mau) + ';background:' + apMix(c.mau, '#FFFFFF', .84) + ';color:' + apMix(c.mau, '#000000', .42);
+    }
+    const apCongFmt = n => { const v = Math.round(n * 100) / 100; return String(v).replace('.', ','); };
+
+    /* ---------- chuyển màn: Xếp lịch / Thống kê công / Ca làm & quy định ---------- */
+    document.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => apLv(b.dataset.lv)));
+    function apLv(v){
+      AP.lv = v;
+      document.querySelectorAll('[data-lv]').forEach(b => { const on = b.dataset.lv === v; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+      ['xep', 'cong', 'ca'].forEach(k => { $('ap-lv-' + k).hidden = k !== v; });
+      if (v === 'cong') apCongLoad(false);
+      if (v === 'ca') apRenderCa();
+    }
+
     /* ---------- lịch tuần ---------- */
     function apRenderLich(){
       const r = AP.d; if (!r) return;
+      apSetCa(r.ca);
       const ng = r.ngay;
       $('ap-week-t').textContent = 'Tuần ' + apDM(ng[0]) + ' – ' + apDM(ng[6]) + '/' + ng[6].slice(0, 4);
       $('ap-week-st').innerHTML = r.pub ? '<span class="badge b-ok"><i class="fa-solid fa-eye"></i> Đã công bố ' + esc(dpWhen(r.pub)) + '</span>' : '<span class="badge b-warn"><i class="fa-solid fa-eye-slash"></i> Chưa công bố — bưu tá chưa thấy</span>';
       $('ap-week-now').hidden = ng.indexOf(r.homNay) >= 0;
       $('ap-pub').innerHTML = r.pub ? '<i class="fa-solid fa-bullhorn"></i> Công bố lại (báo bưu tá)' : '<i class="fa-solid fa-bullhorn"></i> Công bố cho bưu tá';
       $('ap-unpub').hidden = !r.pub;
-      $('ap-maxoff').value = r.meta.maxOff; $('ap-ahead').value = r.meta.ahead;
       $('ap-roster').innerHTML = (r.roster || []).map(n => '<option value="' + esc(n) + '">').join('');
+      if (AP.brush && AP.brush !== 'cycle' && !apCa(AP.brush)) AP.brush = 'cn';
       apRenderBrush(); apRenderGrid(); apRenderDk();
+      if (!AP.caDirty) apRenderCa();
     }
     function apRenderBrush(){
-      const opts = [['cycle', 'Đổi lần lượt'], ['cn', 'Cả ngày'], ['s', 'Sáng'], ['c', 'Chiều'], ['n', 'Nghỉ'], ['', 'Xóa ô']];
-      $('ap-brush').innerHTML = opts.map(o => '<button type="button" role="radio" class="ap-b' + (o[0] && o[0] !== 'cycle' ? ' ap-v-' + o[0] : '') + (AP.brush === o[0] ? ' on' : '') + '" aria-checked="' + (AP.brush === o[0]) + '" data-b="' + o[0] + '">' + o[1] + '</button>').join('');
+      const opts = [{ k:'cycle', n:'Đổi lần lượt', t:'Mỗi lần bấm đổi sang ca kế tiếp' }].concat(AP.ca.map(c => ({ k:c.k, n:c.ngan, t:apGioCa(c) ? c.ten + ' · ' + apGioCa(c) + ' · ' + apCongFmt(c.cong) + ' công' : c.ten, c }))).concat([{ k:'', n:'Xóa ô', t:'Bỏ trống ô' }]);
+      $('ap-brush').innerHTML = opts.map(o => '<button type="button" role="radio" class="ap-b' + (o.c ? ' ap-v-' + esc(o.k) : '') + (AP.brush === o.k ? ' on' : '') + '" aria-checked="' + (AP.brush === o.k) + '" data-b="' + esc(o.k) + '" title="' + esc(o.t) + '"' + (o.c ? ' style="--c:' + esc(o.c.mau) + '"' : '') + '>' +
+        (o.c ? '<i class="sw" aria-hidden="true"></i>' : o.k === 'cycle' ? '<i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>' : '<i class="fa-solid fa-eraser" aria-hidden="true"></i>') +
+        '<span>' + esc(o.n) + '</span>' + (o.c && apGioCa(o.c) ? '<small>' + esc(apGioCa(o.c)) + '</small>' : '') + '</button>').join('');
     }
     $('ap-brush').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (!b) return; AP.brush = b.dataset.b; apRenderBrush(); });
     // đăng ký đang chờ theo (tên, ngày) để đánh dấu trên lưới
@@ -7286,59 +7685,157 @@
       ((AP.d && AP.d.dk) || []).forEach(x => { if (x.tt === 'cho') (m[apNorm(x.ten) + '|' + x.ngay] = m[apNorm(x.ten) + '|' + x.ngay] || []).push(AP_DK[x.loai] || x.loai); });
       return m;
     }
+    // đếm theo ngày: đi làm / ca sáng / ca chiều / nghỉ
+    function apDem(j){
+      let lam = 0, sang = 0, chieu = 0, nghi = 0;
+      AP.rows.forEach(x => { const v = x.d[j]; if (apLaNghi(v)) nghi++; else if (apLaLam(v)){ lam++; if (apSang(v)) sang++; if (apChieu(v)) chieu++; } });
+      return { lam, sang, chieu, nghi };
+    }
+    function apCellHtml(row, i, j, pend){
+      const r = AP.d, ng = r.ngay, v = row.d[j] || '', c = apCa(v), p = pend[apNorm(row.ten) + '|' + ng[j]];
+      return '<td class="' + (ng[j] === r.homNay ? 'td' : '') + '"><button type="button" class="ap-c ap-v-' + (c ? esc(v) : 'x') + (p ? ' req' : '') + '" data-r="' + i + '" data-j="' + j + '"' + (c ? ' style="' + apCellStyle(v) + '"' : '') +
+        ' title="' + esc((c ? c.ten + (apGioCa(c) ? ' · ' + apGioCa(c) : '') : 'Trống') + (p ? ' — đang chờ duyệt: ' + p.join(', ') : '')) + '"' +
+        ' aria-label="' + esc(row.ten) + ' ' + apThu(ng[j]) + ' ' + apDM(ng[j]) + ': ' + esc(c ? c.ten : 'trống') + '">' + esc(c ? c.ngan : '—') + '</button></td>';
+    }
     function apRenderGrid(){
-      const r = AP.d, ng = r.ngay, max = r.meta.maxOff || 0, pend = apPendMap();
-      let h = '<thead><tr><th class="nm">Bưu tá</th>' + ng.map(s => '<th class="' + (s === r.homNay ? 'td' : '') + '">' + apThu(s) + '<small>' + apDM(s) + '</small></th>').join('') + '<th class="gc">Ghi chú</th><th class="ac"></th></tr></thead><tbody>';
-      if (!AP.rows.length) h += '<tr><td colspan="10" class="ap-empty">Chưa có bưu tá trong lịch tuần này — thêm tên ở ô bên dưới (hoặc lưu Danh sách bưu tá ở mục Điều phối → Gợi ý).</td></tr>';
+      const r = AP.d, ng = r.ngay, M = r.meta || {}, max = M.maxOff || 0, kn = M.khongNghi || [], pend = apPendMap();
+      const dem = ng.map((s, j) => apDem(j));
+      let h = '<thead><tr><th class="nm">Bưu tá <small>bấm tên = tô cả tuần</small></th>' + ng.map((s, j) => {
+        const thieu = (M.minS && dem[j].sang < M.minS) || (M.minC && dem[j].chieu < M.minC) || (max && dem[j].nghi > max);
+        return '<th class="' + (s === r.homNay ? 'td' : '') + '"><button type="button" class="ap-dh' + (thieu ? ' bad' : '') + '" data-col="' + j + '" title="Tô cả cột ' + apThu(s) + ' ' + apDM(s) + ' bằng ca đang chọn">' + apThu(s) + '<small>' + apDM(s) + '</small>' +
+          (kn.indexOf(j) >= 0 ? '<i class="fa-solid fa-ban kn" title="Ngày hạn chế nghỉ" aria-label="Ngày hạn chế nghỉ"></i>' : '') + '</button></th>';
+      }).join('') + '<th class="cg">Công</th><th class="gc">Ghi chú</th><th class="ac"></th></tr></thead><tbody>';
+      if (!AP.rows.length) h += '<tr><td colspan="11" class="ap-empty">Chưa có ai trong lịch tuần này — thêm tên ở ô bên dưới (hoặc thêm người ở mục Người dùng).</td></tr>';
       AP.rows.forEach((row, i) => {
-        h += '<tr><td class="nm" title="' + esc(row.ten) + '">' + esc(row.ten) + '</td>';
-        for (let j = 0; j < 7; j++){
-          const v = row.d[j] || '', p = pend[apNorm(row.ten) + '|' + ng[j]];
-          h += '<td class="' + (ng[j] === r.homNay ? 'td' : '') + '"><button type="button" class="ap-c ap-v-' + (v || 'x') + (p ? ' req' : '') + '" data-r="' + i + '" data-j="' + j + '"' +
-               (p ? ' title="Đang chờ duyệt: ' + esc(p.join(', ')) + '"' : '') + ' aria-label="' + esc(row.ten) + ' ' + apThu(ng[j]) + ' ' + apDM(ng[j]) + ': ' + (AP_CA[v] || 'trống') + '">' + (AP_CA[v] || '—') + '</button></td>';
-        }
-        h += '<td class="gc"><input class="ap-gc" data-r="' + i + '" maxlength="120" value="' + esc(row.gc) + '" placeholder="—"></td>' +
-             '<td class="ac"><button type="button" class="ap-ib" data-fill="' + i + '" title="Điền cả tuần theo lựa chọn đang chọn" aria-label="Điền cả tuần"><i class="fa-solid fa-fill-drip"></i></button>' +
+        const cong = row.d.reduce((t, v) => t + ((apCa(v) || {}).cong || 0), 0);
+        h += '<tr><td class="nm"><button type="button" class="ap-nb" data-row="' + i + '" title="Tô cả tuần của ' + esc(row.ten) + ' bằng ca đang chọn">' + esc(row.ten) + '</button></td>';
+        for (let j = 0; j < 7; j++) h += apCellHtml(row, i, j, pend);
+        h += '<td class="cg"><b>' + apCongFmt(cong) + '</b></td>' +
+             '<td class="gc"><input class="ap-gc" data-r="' + i + '" maxlength="120" value="' + esc(row.gc) + '" placeholder="—" aria-label="Ghi chú ' + esc(row.ten) + '"></td>' +
+             '<td class="ac"><button type="button" class="ap-ib" data-fill="' + i + '" title="Điền cả tuần theo ca đang chọn" aria-label="Điền cả tuần"><i class="fa-solid fa-fill-drip"></i></button>' +
              '<button type="button" class="ap-ib" data-del="' + i + '" title="Bỏ khỏi lịch tuần này" aria-label="Bỏ ' + esc(row.ten) + '"><i class="fa-solid fa-xmark"></i></button></td></tr>';
       });
-      // tổng theo ngày
-      const lam = j => AP.rows.filter(x => x.d[j] && x.d[j] !== 'n').length, nghi = j => AP.rows.filter(x => x.d[j] === 'n').length;
-      h += '</tbody><tfoot><tr><td class="nm">Đi làm</td>' + ng.map((s, j) => '<td>' + lam(j) + '</td>').join('') + '<td colspan="2"></td></tr>' +
-           '<tr><td class="nm">Nghỉ' + (max ? ' <small>(tối đa ' + max + ')</small>' : '') + '</td>' + ng.map((s, j) => { const n = nghi(j); return '<td class="' + (max && n > max ? 'over' : '') + '">' + n + '</td>'; }).join('') + '<td colspan="2"></td></tr></tfoot>';
+      const tong = AP.rows.reduce((t, row) => t + row.d.reduce((a, v) => a + ((apCa(v) || {}).cong || 0), 0), 0);
+      const dong = (nhan, f, cls, cong) => '<tr><td class="nm">' + nhan + '</td>' + dem.map((o, j) => { const v = f(o, j); return '<td class="' + (cls(o, j) ? 'over' : '') + '">' + v + '</td>'; }).join('') + '<td class="cg">' + (cong || '') + '</td><td colspan="2"></td></tr>';
+      h += '</tbody><tfoot>' +
+        dong('Đi làm', o => o.lam, () => false, '<b>' + apCongFmt(tong) + '</b>') +
+        dong('Có ca sáng' + (M.minS ? ' <small>(cần ' + M.minS + ')</small>' : ''), o => o.sang, o => M.minS && o.sang < M.minS) +
+        dong('Có ca chiều' + (M.minC ? ' <small>(cần ' + M.minC + ')</small>' : ''), o => o.chieu, o => M.minC && o.chieu < M.minC) +
+        dong('Nghỉ' + (max ? ' <small>(tối đa ' + max + ')</small>' : ''), o => o.nghi, (o, j) => (max && o.nghi > max) || (kn.indexOf(j) >= 0 && o.nghi > 0)) + '</tfoot>';
       $('ap-grid').innerHTML = h;
+      // cảnh báo gọn phía trên lưới
+      const w = [];
+      if (AP.rows.some(x => x.d.some(Boolean))) dem.forEach((o, j) => {
+        const p = [];
+        if (M.minS && o.sang < M.minS) p.push('ca sáng ' + o.sang + '/' + M.minS);
+        if (M.minC && o.chieu < M.minC) p.push('ca chiều ' + o.chieu + '/' + M.minC);
+        if (max && o.nghi > max) p.push(o.nghi + ' người nghỉ (tối đa ' + max + ')');
+        if (kn.indexOf(j) >= 0 && o.nghi > 0) p.push('ngày hạn chế nghỉ nhưng có ' + o.nghi + ' người nghỉ');
+        if (p.length) w.push('<b>' + apThu(ng[j]) + ' ' + apDM(ng[j]) + '</b>: ' + p.join(', '));
+      });
+      $('ap-warn').hidden = !w.length;
+      $('ap-warn').innerHTML = w.length ? '<i class="fa-solid fa-triangle-exclamation"></i> <span>' + w.join(' · ') + '</span>' : '';
       $('ap-dirty').hidden = !AP.dirty;
       $('ap-save').classList.toggle('pulse', AP.dirty);
+      $('ap-undo').disabled = !AP.undo.length;
     }
+    // giá trị tô theo ca đang chọn ("Đổi lần lượt" → ca kế tiếp; tô hàng / cột thì dùng Cả ngày)
+    function apBrushVal(cur, oneCell){
+      if (AP.brush !== 'cycle') return AP.brush;
+      if (!oneCell) return 'cn';
+      const vong = [''].concat(AP.ca.map(c => c.k));
+      return vong[(vong.indexOf(cur || '') + 1) % vong.length];
+    }
+    function apSnap(){ AP.undo.push(JSON.stringify(AP.rows)); if (AP.undo.length > 40) AP.undo.shift(); }
+    function apUndo(){
+      if (!AP.undo.length) return;
+      AP.rows = JSON.parse(AP.undo.pop());
+      AP.dirty = true; apRenderGrid(); toast('Đã hoàn tác');
+    }
+    function apPaint(btn){
+      const row = AP.rows[Number(btn.dataset.r)], j = Number(btn.dataset.j);
+      if (!row) return false;
+      const v = apBrushVal(row.d[j], true);
+      if ((row.d[j] || '') === v) return false;
+      row.d[j] = v;
+      const c = apCa(v);
+      btn.className = 'ap-c ap-v-' + (c ? v : 'x') + (btn.classList.contains('req') ? ' req' : '');
+      btn.setAttribute('style', c ? apCellStyle(v) : '');
+      btn.textContent = c ? c.ngan : '—';
+      return true;
+    }
+    // kéo chuột để tô nhiều ô (điện thoại / cảm ứng: bấm từng ô)
+    $('ap-grid').addEventListener('pointerdown', e => {
+      const c = e.target.closest('button.ap-c');
+      if (!c || e.pointerType !== 'mouse' || e.button !== 0 || AP.brush === 'cycle') return;
+      e.preventDefault();
+      apSnap();
+      AP.drag = { n:apPaint(c) ? 1 : 0 };
+      AP.justPainted = true;
+    });
+    $('ap-grid').addEventListener('pointerover', e => {
+      if (!AP.drag) return;
+      const c = e.target.closest('button.ap-c');
+      if (c && apPaint(c)) AP.drag.n++;
+    });
+    document.addEventListener('pointerup', () => {
+      if (!AP.drag) return;
+      const n = AP.drag.n; AP.drag = null;
+      setTimeout(() => { AP.justPainted = false; }, 0);   // sau sự kiện click của lần bấm này
+      if (n) apDirty(); else AP.undo.pop();
+    });
     $('ap-grid').addEventListener('click', e => {
       const c = e.target.closest('button.ap-c');
       if (c){
-        const row = AP.rows[Number(c.dataset.r)], j = Number(c.dataset.j);
-        if (!row) return;
-        row.d[j] = AP.brush === 'cycle' ? AP_CYCLE[(AP_CYCLE.indexOf(row.d[j] || '') + 1) % AP_CYCLE.length] : AP.brush;
+        if (AP.justPainted){ AP.justPainted = false; return; }
+        const row = AP.rows[Number(c.dataset.r)]; if (!row) return;
+        apSnap();
+        row.d[Number(c.dataset.j)] = apBrushVal(row.d[Number(c.dataset.j)], true);
         apDirty(); return;
       }
-      const f = e.target.closest('button[data-fill]');
-      if (f){ const row = AP.rows[Number(f.dataset.fill)]; const v = AP.brush === 'cycle' ? 'cn' : AP.brush; row.d = row.d.map(() => v); apDirty(); return; }
+      const col = e.target.closest('button[data-col]');
+      if (col){
+        if (!AP.rows.length) return;
+        const j = Number(col.dataset.col), v = apBrushVal('', false);
+        apSnap(); AP.rows.forEach(x => { x.d[j] = v; }); apDirty();
+        toast('Đã tô cả cột ' + apThu(AP.d.ngay[j]) + ' ' + apDM(AP.d.ngay[j]) + ': ' + (apCa(v) ? apCa(v).ten : 'trống') + ' · Ctrl+Z để hoàn tác');
+        return;
+      }
+      const f = e.target.closest('button[data-fill],button[data-row]');
+      if (f){
+        const row = AP.rows[Number(f.dataset.fill !== undefined ? f.dataset.fill : f.dataset.row)]; if (!row) return;
+        const v = apBrushVal('', false);
+        apSnap(); row.d = row.d.map(() => v); apDirty(); return;
+      }
       const d = e.target.closest('button[data-del]');
       if (d){
         const i = Number(d.dataset.del), row = AP.rows[i];
-        if (row.d.some(Boolean)){ askConfirm('Bỏ ' + row.ten + ' khỏi lịch tuần này?', 'Ca đã xếp của người này trong tuần sẽ bị xóa khi bấm Lưu lịch.', 'Bỏ khỏi lịch').then(ok => { if (ok){ AP.rows.splice(i, 1); apDirty(); } }); }
-        else{ AP.rows.splice(i, 1); apDirty(); }
+        const bo = () => { apSnap(); AP.rows.splice(i, 1); apDirty(); };
+        if (row.d.some(Boolean)){ askConfirm('Bỏ ' + row.ten + ' khỏi lịch tuần này?', 'Ca đã xếp của người này trong tuần sẽ bị xóa khi bấm Lưu lịch.', 'Bỏ khỏi lịch').then(ok => { if (ok) bo(); }); }
+        else bo();
       }
     });
     $('ap-grid').addEventListener('input', e => { const g = e.target.closest('input.ap-gc'); if (g){ AP.rows[Number(g.dataset.r)].gc = g.value; AP.dirty = true; $('ap-dirty').hidden = false; $('ap-save').classList.add('pulse'); } });
+    document.addEventListener('keydown', e => {
+      if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z' || e.shiftKey) return;
+      if (!$('bt-lich') || $('bt-lich').hidden || AP.lv !== 'xep' || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
+      if (!AP.undo.length) return;
+      e.preventDefault(); apUndo();
+    });
     function apDirty(){ AP.dirty = true; apRenderGrid(); }
     function apAddRow(e){
       e.preventDefault();
       const v = $('ap-add-in').value.trim().replace(/\s+/g, ' ');
       if (!v) return;
       if (AP.rows.some(x => apNorm(x.ten) === apNorm(v))){ toast(v + ' đã có trong lịch tuần này'); return; }
+      apSnap();
       AP.rows.push({ ten:v.slice(0, 60), d:['','','','','','',''], gc:'' });
       $('ap-add-in').value = ''; apDirty();
     }
     async function apWeek(delta){
       if (!AP.d) return;
       if (AP.dirty && !(await askConfirm('Bỏ thay đổi chưa lưu?', 'Lịch tuần này có thay đổi chưa lưu.', 'Bỏ thay đổi'))) return;
+      AP.undo = [];
       apLoad(delta ? apAdd(AP.tuan, delta) : AP.d.homNay);
     }
     async function apSave(quiet){
@@ -7346,7 +7843,7 @@
       const rows = AP.rows.filter(x => x.d.some(Boolean) || x.gc.trim());
       try{
         await dpCall('apLichLuu', DP.pin, AP.tuan, rows);
-        AP.dirty = false;
+        AP.dirty = false; AP.undo = []; AP.cong = null;
         if (!quiet){ sfx('done'); toast('Đã lưu lịch tuần ' + apDM(AP.d.ngay[0]) + ' – ' + apDM(AP.d.ngay[6]) + (AP.d.pub ? ' · bưu tá thấy ngay' : ' · chưa công bố')); }
         await apLoad(AP.tuan, true);
         return true;
@@ -7365,16 +7862,24 @@
       }
       try{
         await dpCall('apLichCongBo', DP.pin, AP.tuan, ghiChu, !!an);
+        AP.cong = null;
         sfx('done'); toast(an ? 'Đã thôi công bố lịch tuần này' : 'Đã công bố — bưu tá nhận thông báo lịch mới');
         apLoad(AP.tuan, true);
       }catch(err){ sfx('err'); toast('Không công bố được: ' + err.message); }
+    }
+    async function apPrevWeek(){
+      const t = apAdd(AP.tuan, -7);
+      if (!AP.prev[t]) AP.prev[t] = await dpCall('apLichAdmin', DP.pin, t);
+      return AP.prev[t];
     }
     async function apCopyPrev(){
       if (!AP.d) return;
       if (AP.rows.some(x => x.d.some(Boolean)) && !(await askConfirm('Chép lịch tuần trước?', 'Ca của những người có trong lịch tuần trước sẽ ghi đè lên tuần này (chưa lưu cho tới khi bấm Lưu lịch).', 'Chép', false))) return;
       try{
-        const prev = await dpCall('apLichAdmin', DP.pin, apAdd(AP.tuan, -7));
+        delete AP.prev[apAdd(AP.tuan, -7)];
+        const prev = await apPrevWeek();
         if (!prev.rows || !prev.rows.length){ toast('Tuần trước chưa có lịch.'); return; }
+        apSnap();
         prev.rows.forEach(p => {
           const cur = AP.rows.find(x => apNorm(x.ten) === apNorm(p.ten));
           if (cur){ cur.d = p.d.slice(0, 7); cur.gc = p.gc || cur.gc; }
@@ -7383,12 +7888,217 @@
         apDirty(); toast('Đã chép ' + prev.rows.length + ' người từ tuần trước — kiểm tra rồi bấm Lưu lịch');
       }catch(err){ toast('Không chép được: ' + err.message); }
     }
-    async function apSaveRule(){
+
+    /* ---------- Tự xếp lịch tuần ---------- */
+    const AUTO = { off:1, mode:'trong' };
+    function apAutoOpen(){
+      if (!AP.d) return;
+      if (!AP.rows.length){ toast('Thêm người vào lịch tuần trước khi tự xếp'); $('ap-add-in').focus(); return; }
+      const lam = AP.ca.filter(c => c.loai !== 'nghi');
+      $('ap-auto-ca').innerHTML = lam.map(c => '<option value="' + esc(c.k) + '"' + (c.k === 'cn' ? ' selected' : '') + '>' + esc(c.ten + (apGioCa(c) ? ' (' + apGioCa(c) + ')' : '')) + '</option>').join('');
+      const M = AP.d.meta || {}, kn = (M.khongNghi || []).map(j => AP_THU7[j]);
+      $('ap-auto-rule').innerHTML = '<i class="fa-solid fa-scale-balanced"></i> Theo quy định: ' + [M.maxOff ? 'tối đa ' + M.maxOff + ' người nghỉ/ngày' : 'không giới hạn số người nghỉ/ngày', kn.length ? 'không xếp nghỉ ' + kn.join(', ') : '', M.minS ? 'ca sáng ≥ ' + M.minS : '', M.minC ? 'ca chiều ≥ ' + M.minC : ''].filter(Boolean).join(' · ') +
+        ' — sửa ở <a href="#" onclick="apAutoClose();apLv(\'ca\');return false">Ca làm &amp; quy định</a>.';
+      apAutoSeg('ap-auto-off', String(AUTO.off)); apAutoSeg('ap-auto-mode', AUTO.mode);
+      $('ap-auto').hidden = false;
+      setTimeout(() => $('ap-auto-go').focus(), 30);
+    }
+    function apAutoClose(){ $('ap-auto').hidden = true; }
+    function apAutoSeg(id, v){
+      $(id).querySelectorAll('[data-v]').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+      if (id === 'ap-auto-mode') $('ap-auto-mode-h').textContent = v === 'lai' ? 'Xóa các ô đã xếp rồi xếp lại (giữ ngày nghỉ đã duyệt).' : 'Giữ nguyên các ô bạn đã xếp.';
+    }
+    $('ap-auto-off').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b){ AUTO.off = Number(b.dataset.v); apAutoSeg('ap-auto-off', b.dataset.v); } });
+    $('ap-auto-mode').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b){ AUTO.mode = b.dataset.v; apAutoSeg('ap-auto-mode', b.dataset.v); } });
+    $('ap-auto').addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagation(); apAutoClose(); } });
+    async function apAutoRun(){
+      const btn = $('ap-auto-go'); btn.disabled = true;
       try{
-        const r = await dpCall('apLichCaiDat', DP.pin, { maxOff:Number($('ap-maxoff').value) || 0, ahead:Number($('ap-ahead').value) || 14 });
-        AP.d.meta = { maxOff:r.maxOff, ahead:r.ahead };
-        $('ap-maxoff').value = r.maxOff; $('ap-ahead').value = r.ahead;
-        apRenderGrid(); sfx('done'); toast('Đã lưu: ' + (r.maxOff ? 'tối đa ' + r.maxOff + ' người nghỉ/ngày' : 'không giới hạn số người nghỉ') + ' · đăng ký trước ' + r.ahead + ' ngày');
+        const ng = AP.d.ngay, M = AP.d.meta || {}, max = M.maxOff || 0, kn = M.khongNghi || [];
+        const caK = $('ap-auto-ca').value || 'cn', uuTien = $('ap-auto-dk').checked, xoay = $('ap-auto-xoay').checked;
+        // ngày nghỉ tuần trước của từng người → xoay sang ngày kế tiếp
+        const truoc = {};
+        if (xoay){ try{ ((await apPrevWeek()).rows || []).forEach(r => { const j = r.d.findIndex(v => apLaNghi(v)); if (j >= 0) truoc[apNorm(r.ten)] = j; }); }catch(e){ /* không có tuần trước vẫn xếp được */ } }
+        apSnap();
+        const xin = {}, duyet = {};
+        (AP.d.dk || []).forEach(x => {
+          const j = ng.indexOf(x.ngay); if (j < 0) return;
+          if (x.tt === 'cho' && x.loai === 'nghi') (xin[apNorm(x.ten)] = xin[apNorm(x.ten)] || []).push(j);
+          if (x.tt === 'duyet') duyet[apNorm(x.ten) + '|' + j] = x.loai;
+        });
+        if (AUTO.mode === 'lai') AP.rows.forEach(r => { r.d = r.d.map((v, j) => { const l = duyet[apNorm(r.ten) + '|' + j]; return l ? ({ nghi:'n', nghi_s:'c', nghi_c:'s' }[l] || v) : ''; }); });
+        const nghiDay = ng.map((s, j) => AP.rows.filter(r => apLaNghi(r.d[j])).length);
+        const lamDay = ng.map((s, j) => AP.rows.filter(r => apLaLam(r.d[j]) || !r.d[j]).length);
+        let soNghi = 0, soCa = 0, thieu = [];
+        const thuTu = AP.rows.map((r, i) => i).sort((a, b) => (xin[apNorm(AP.rows[b].ten)] ? 1 : 0) - (xin[apNorm(AP.rows[a].ten)] ? 1 : 0));
+        const can = Math.max(M.minS || 0, M.minC || 0);
+        thuTu.forEach(i => {
+          const r = AP.rows[i], k = apNorm(r.ten);
+          let need = AUTO.off - r.d.filter(v => apLaNghi(v)).length;
+          while (need > 0){
+            const cand = [0, 1, 2, 3, 4, 5, 6].filter(j => !r.d[j] && kn.indexOf(j) < 0 && (!max || nghiDay[j] < max));
+            if (!cand.length){ thieu.push(r.ten); break; }
+            const muon = uuTien && xin[k] ? xin[k].filter(j => cand.indexOf(j) >= 0) : [];
+            let j;
+            if (muon.length) j = muon[0];
+            else{
+              const pref = xoay && truoc[k] !== undefined ? (truoc[k] + 1) % 7 : -1;
+              const kc = x => pref < 0 ? 0 : Math.min((x - pref + 7) % 7, (pref - x + 7) % 7);
+              // ít người nghỉ trước · ngày còn đủ người làm · gần ngày xoay vòng
+              const diem = x => nghiDay[x] * 10 + (can && lamDay[x] - 1 < can ? 50 : 0) + kc(x);
+              j = cand.slice().sort((a, b) => diem(a) - diem(b) || a - b)[0];
+            }
+            r.d[j] = 'n'; nghiDay[j]++; lamDay[j]--; need--; soNghi++;
+          }
+        });
+        AP.rows.forEach(r => { r.d = r.d.map(v => { if (v) return v; soCa++; return caK; }); });
+        apAutoClose(); apDirty(); sfx('done');
+        toast('Đã xếp ' + soCa + ' ô đi làm, ' + soNghi + ' ngày nghỉ' + (thieu.length ? ' · ' + thieu.length + ' người chưa đủ ngày nghỉ (vướng quy định)' : '') + ' — xem lại rồi bấm Lưu lịch');
+      }catch(err){ toast('Không tự xếp được: ' + err.message); }
+      finally{ btn.disabled = false; }
+    }
+
+    /* ---------- Thống kê công theo tháng ---------- */
+    function apThangCong(t, n){ const m = t.split('-').map(Number), d = new Date(Date.UTC(m[0], m[1] - 1 + n, 1)); return d.getUTCFullYear() + '-' + apPad(d.getUTCMonth() + 1); }
+    function apCongThang(n){
+      const now = ((AP.d && AP.d.homNay) || new Date().toISOString().slice(0, 10)).slice(0, 7);
+      AP.congT = n ? apThangCong(AP.congT || now, n) : now;
+      apCongLoad(true);
+    }
+    async function apCongLoad(force){
+      if (!DP.ok) return;
+      if (!AP.congT) AP.congT = ((AP.d && AP.d.homNay) || new Date().toISOString().slice(0, 10)).slice(0, 7);
+      if (!force && AP.cong && AP.cong.thang === AP.congT){ apCongRender(); return; }
+      $('ap-cong-sum').innerHTML = '<tbody><tr><td><div class="dp-skel"><i></i><i></i></div></td></tr></tbody>';
+      try{
+        AP.cong = await dpCall('apLichThang', DP.pin, AP.congT);
+        apCongRender();
+      }catch(err){ $('ap-cong-sum').innerHTML = '<tbody><tr><td class="ap-empty">Không tải được: ' + esc(err.message) + '</td></tr></tbody>'; }
+    }
+    // tính công từng người: công, ngày làm, ngày nghỉ, số ô theo từng ca
+    function apCongTinh(d){
+      const M = {}; (d.ca || AP_CA_MD).forEach(c => { M[c.k] = c; });
+      return d.rows.map(r => {
+        const o = { ten:r.ten, cong:0, lam:0, nghi:0, ca:{} };
+        d.ngay.forEach(s => { const c = M[r.d[s]]; if (!c) return; o.ca[c.k] = (o.ca[c.k] || 0) + 1; o.cong += Number(c.cong) || 0; if (c.loai === 'nghi') o.nghi++; else o.lam++; });
+        return o;
+      });
+    }
+    function apCongRender(){
+      const d = AP.cong; if (!d) return;
+      const m = d.thang.split('-'), ca = d.ca || AP_CA_MD, T = apCongTinh(d), caDung = ca.filter(c => T.some(o => o.ca[c.k]));
+      $('ap-cong-t').textContent = 'Tháng ' + Number(m[1]) + '/' + m[0];
+      $('ap-cong-now').hidden = d.thang === (d.homNay || '').slice(0, 7);
+      const chua = Object.keys(d.tuan || {}).filter(t => !d.tuan[t]).sort();
+      $('ap-cong-st').innerHTML = chua.length ? '<i class="fa-solid fa-circle-exclamation" style="color:#C77700"></i> Có ' + chua.length + ' tuần chưa công bố (vẫn tính): ' + chua.map(t => apDM(t)).join(', ') : (Object.keys(d.tuan || {}).length ? 'Tính theo lịch đã xếp trong tháng' : '');
+      const tong = T.reduce((a, o) => a + o.cong, 0), ngayCo = d.ngay.filter(s => d.rows.some(r => r.d[s])).length;
+      $('ap-cong-kpi').innerHTML = [['Tổng công', apCongFmt(tong)], ['Số người', T.length], ['Ngày đã xếp lịch', ngayCo + '/' + d.ngay.length], ['Công TB / người', T.length ? apCongFmt(tong / T.length) : '0']]
+        .map(x => '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
+      $('ap-cong-xls').disabled = !T.length;
+      if (!T.length){
+        $('ap-cong-sum').innerHTML = '<tbody><tr><td class="ap-empty">Tháng này chưa có lịch nào. Xếp lịch ở mục <b>Xếp lịch tuần</b> — thống kê tự tính theo ca và công.</td></tr></tbody>';
+        $('ap-cong-grid').innerHTML = ''; $('ap-cong-legend').innerHTML = '';
+        return;
+      }
+      const maxC = Math.max(1, ...T.map(o => o.cong));
+      $('ap-cong-sum').innerHTML = '<thead><tr><th class="nm">Bưu tá</th><th class="num">Công</th><th class="bar"></th><th class="num">Ngày làm</th><th class="num">Nghỉ</th>' + caDung.map(c => '<th class="num"><i class="sw" style="--c:' + esc(c.mau) + '"></i>' + esc(c.ngan) + '</th>').join('') + '</tr></thead><tbody>' +
+        T.map(o => '<tr><td class="nm">' + esc(o.ten) + '</td><td class="num"><b>' + apCongFmt(o.cong) + '</b></td><td class="bar"><i style="width:' + Math.round(o.cong / maxC * 100) + '%"></i></td><td class="num">' + o.lam + '</td><td class="num">' + o.nghi + '</td>' +
+          caDung.map(c => '<td class="num">' + (o.ca[c.k] || '<span class="z">·</span>') + '</td>').join('') + '</tr>').join('') +
+        '</tbody><tfoot><tr><td class="nm">Tổng</td><td class="num"><b>' + apCongFmt(tong) + '</b></td><td></td><td class="num">' + T.reduce((a, o) => a + o.lam, 0) + '</td><td class="num">' + T.reduce((a, o) => a + o.nghi, 0) + '</td>' +
+        caDung.map(c => '<td class="num">' + T.reduce((a, o) => a + (o.ca[c.k] || 0), 0) + '</td>').join('') + '</tr></tfoot>';
+      // bảng chấm công theo ngày: 1 = cả công, ½ = nửa công, N = nghỉ
+      const M = {}; ca.forEach(c => { M[c.k] = c; });
+      const ky = c => c.loai === 'nghi' ? 'N' : (Number(c.cong) === 1 ? '1' : Number(c.cong) === 0.5 ? '½' : apCongFmt(Number(c.cong) || 0));
+      $('ap-cong-grid').innerHTML = '<thead><tr><th class="nm">Bưu tá</th>' + d.ngay.map(s => '<th class="' + (s === d.homNay ? 'td' : '') + (apThu(s) === 'CN' ? ' cn' : '') + '">' + Number(s.slice(8)) + '<small>' + apThu(s) + '</small></th>').join('') + '<th class="num">Công</th></tr></thead><tbody>' +
+        d.rows.map((r, i) => '<tr><td class="nm">' + esc(r.ten) + '</td>' + d.ngay.map(s => { const c = M[r.d[s]]; return c ? '<td><span class="ap-cgc" style="' + '--c:' + esc(c.mau) + ';background:' + apMix(c.mau, '#FFFFFF', .84) + ';color:' + apMix(c.mau, '#000000', .42) + '" title="' + esc(apDM(s) + ': ' + c.ten + (apGioCa(c) ? ' ' + apGioCa(c) : '')) + '">' + ky(c) + '</span></td>' : '<td class="z">·</td>'; }).join('') +
+          '<td class="num"><b>' + apCongFmt(T[i].cong) + '</b></td></tr>').join('') + '</tbody>';
+      $('ap-cong-legend').innerHTML = caDung.map(c => '<span class="ap-lg"><span class="ap-cgc" style="background:' + apMix(c.mau, '#FFFFFF', .84) + ';color:' + apMix(c.mau, '#000000', .42) + ';--c:' + esc(c.mau) + '">' + ky(c) + '</span>' + esc(c.ten) + '</span>').join('');
+    }
+    function apCongExcel(){
+      const d = AP.cong; if (!d || !d.rows.length) return;
+      if (typeof XLSX === 'undefined'){ toast('Chưa tải được thư viện Excel.'); return; }
+      const ca = d.ca || AP_CA_MD, T = apCongTinh(d), M = {}; ca.forEach(c => { M[c.k] = c; });
+      const h1 = ['Bưu tá', 'Công', 'Ngày làm', 'Nghỉ'].concat(ca.map(c => c.ten + (apGioCa(c) ? ' (' + apGioCa(c) + ')' : '')));
+      const a1 = [h1].concat(T.map(o => [o.ten, o.cong, o.lam, o.nghi].concat(ca.map(c => o.ca[c.k] || 0))));
+      const h2 = ['Bưu tá'].concat(d.ngay.map(s => apThu(s) + ' ' + apDM(s))).concat(['Công']);
+      const a2 = [h2].concat(d.rows.map((r, i) => [r.ten].concat(d.ngay.map(s => M[r.d[s]] ? M[r.d[s]].ten : '')).concat([T[i].cong])));
+      const wb = XLSX.utils.book_new();
+      const w1 = XLSX.utils.aoa_to_sheet(a1); w1['!cols'] = [{ wch:24 }].concat(h1.slice(1).map(() => ({ wch:12 })));
+      const w2 = XLSX.utils.aoa_to_sheet(a2); w2['!cols'] = [{ wch:24 }].concat(d.ngay.map(() => ({ wch:9 }))).concat([{ wch:8 }]);
+      XLSX.utils.book_append_sheet(wb, w1, 'Tổng hợp công');
+      XLSX.utils.book_append_sheet(wb, w2, 'Chấm công theo ngày');
+      XLSX.writeFile(wb, 'ThongKeCong_' + d.thang + '.xlsx');
+      sfx('done'); toast('Đã xuất Excel thống kê công tháng ' + d.thang.slice(5) + '/' + d.thang.slice(0, 4));
+    }
+
+    /* ---------- Ca làm & quy định ---------- */
+    function apRenderCa(){
+      if (!AP.d) return;
+      const M = AP.d.meta || {};
+      if (!AP.caDirty){
+        AP.caEd = AP.ca.map(c => Object.assign({}, c));
+        $('ap-maxoff').value = M.maxOff || 0; $('ap-ahead').value = M.ahead || 14;
+        $('ap-mins').value = M.minS || 0; $('ap-minc').value = M.minC || 0;
+        AP.knEd = (M.khongNghi || []).slice();
+      }
+      $('ap-kn').innerHTML = AP_THU7.map((t, j) => '<button type="button" class="ap-kn-d' + (AP.knEd.indexOf(j) >= 0 ? ' on' : '') + '" data-kn="' + j + '" aria-pressed="' + (AP.knEd.indexOf(j) >= 0) + '">' + t + '</button>').join('');
+      $('ap-ca-list').innerHTML = '<div class="ap-ca-h"><span></span><span>Tên ca</span><span>Loại</span><span>Bắt đầu</span><span>Kết thúc</span><span>Công</span><span></span></div>' + AP.caEd.map((c, i) => {
+        const nghi = c.loai === 'nghi';
+        return '<div class="ap-ca' + (c.md ? ' md' : '') + '" data-i="' + i + '">' +
+          '<input type="color" class="ap-ca-mau" data-f="mau" value="' + esc(c.mau) + '" aria-label="Màu ca ' + esc(c.ten || 'mới') + '">' +
+          (c.md ? '<b class="ap-ca-ten">' + esc(c.ten) + '<small>mặc định</small></b>' : '<input class="field" data-f="ten" maxlength="20" value="' + esc(c.ten) + '" placeholder="VD Ca tối" aria-label="Tên ca">') +
+          (c.md ? '<span class="hint">' + (nghi ? 'Nghỉ' : 'Đi làm') + '</span>' : '<select class="field" data-f="loai" aria-label="Loại ca"><option value="lam"' + (nghi ? '' : ' selected') + '>Đi làm</option><option value="nghi"' + (nghi ? ' selected' : '') + '>Nghỉ</option></select>') +
+          '<input type="time" class="field" data-f="bd" value="' + esc(c.bd || '') + '"' + (nghi ? ' disabled' : '') + ' aria-label="Giờ bắt đầu">' +
+          '<input type="time" class="field" data-f="kt" value="' + esc(c.kt || '') + '"' + (nghi ? ' disabled' : '') + ' aria-label="Giờ kết thúc">' +
+          '<input type="number" class="field" data-f="cong" min="0" max="2" step="0.25" value="' + (nghi ? 0 : (c.cong === undefined ? 1 : c.cong)) + '"' + (nghi ? ' disabled' : '') + ' aria-label="Số công">' +
+          (c.md ? '<span></span>' : '<button type="button" class="ap-ib" data-cax="' + i + '" title="Xóa ca này" aria-label="Xóa ca ' + esc(c.ten) + '"><i class="fa-solid fa-trash-can"></i></button>') + '</div>';
+      }).join('');
+      $('ap-ca-add').disabled = AP.caEd.length >= 10;
+    }
+    function apCaMark(){ AP.caDirty = true; $('ap-rule-save').classList.add('pulse'); }
+    $('ap-ca-list').addEventListener('input', e => {
+      const f = e.target.closest('[data-f]'), row = e.target.closest('.ap-ca'); if (!f || !row) return;
+      const c = AP.caEd[Number(row.dataset.i)]; if (!c) return;
+      c[f.dataset.f] = f.dataset.f === 'cong' ? Number(f.value) : f.value;
+      apCaMark();
+      if (f.dataset.f === 'loai') apRenderCa();
+    });
+    $('ap-ca-list').addEventListener('change', e => { if (e.target.closest('[data-f="loai"]')) apRenderCa(); });
+    $('ap-ca-list').addEventListener('click', async e => {
+      const b = e.target.closest('button[data-cax]'); if (!b) return;
+      const i = Number(b.dataset.cax), c = AP.caEd[i];
+      const dung = c.k && AP.rows.some(r => r.d.indexOf(c.k) >= 0);
+      if (dung && !(await askConfirm('Xóa ca “' + c.ten + '”?', 'Lịch tuần đang xem có ô dùng ca này — sau khi lưu, các ô đó sẽ thành trống.', 'Xóa ca'))) return;
+      AP.caEd.splice(i, 1); apCaMark(); apRenderCa();
+    });
+    $('ap-kn').addEventListener('click', e => {
+      const b = e.target.closest('[data-kn]'); if (!b) return;
+      const j = Number(b.dataset.kn), at = AP.knEd.indexOf(j);
+      if (at >= 0) AP.knEd.splice(at, 1); else AP.knEd.push(j);
+      apCaMark(); apRenderCa();
+    });
+    ['ap-maxoff', 'ap-ahead', 'ap-mins', 'ap-minc'].forEach(id => $(id).addEventListener('input', apCaMark));
+    function apCaAdd(){
+      if (AP.caEd.length >= 10){ toast('Tối đa 10 ca'); return; }
+      AP.caEd.push({ k:'', ten:'', loai:'lam', bd:'', kt:'', cong:1, mau:['#0E7490', '#15803D', '#B45309', '#BE185D', '#4338CA', '#0F766E'][AP.caEd.length % 6] });
+      apCaMark(); apRenderCa();
+      const l = $('ap-ca-list').querySelectorAll('input[data-f="ten"]'); if (l.length) l[l.length - 1].focus();
+    }
+    async function apSaveRule(){
+      if (!AP.d) return;
+      const bad = AP.caEd.find(c => !c.md && !String(c.ten || '').trim());
+      if (bad){ toast('Ca thêm riêng cần có tên'); return; }
+      const sai = AP.caEd.find(c => c.loai !== 'nghi' && c.bd && c.kt && c.kt <= c.bd);
+      if (sai){ toast('Ca “' + sai.ten + '”: giờ kết thúc phải sau giờ bắt đầu'); return; }
+      try{
+        const r = await dpCall('apLichCaiDat', DP.pin, { maxOff:Number($('ap-maxoff').value) || 0, ahead:Number($('ap-ahead').value) || 14, minS:Number($('ap-mins').value) || 0, minC:Number($('ap-minc').value) || 0,
+          khongNghi:AP.knEd.slice(), ca:AP.caEd.map(c => ({ k:c.k, ten:String(c.ten || '').trim(), loai:c.loai, bd:c.bd, kt:c.kt, cong:c.cong, mau:c.mau })) });
+        AP.d.meta = { maxOff:r.maxOff, ahead:r.ahead, minS:r.minS, minC:r.minC, khongNghi:r.khongNghi };
+        AP.d.ca = r.ca; apSetCa(r.ca); AP.caDirty = false; AP.cong = null;
+        $('ap-rule-save').classList.remove('pulse');
+        AP.rows.forEach(x => { x.d = x.d.map(v => v && !apCa(v) ? '' : v); });
+        apRenderBrush(); apRenderGrid(); apRenderCa();
+        sfx('done'); toast('Đã lưu ' + r.ca.length + ' ca · ' + (r.maxOff ? 'tối đa ' + r.maxOff + ' người nghỉ/ngày' : 'không giới hạn số người nghỉ') + ' · xin nghỉ trước ' + r.ahead + ' ngày');
       }catch(err){ toast('Không lưu được: ' + err.message); }
     }
 
@@ -7400,7 +8110,7 @@
       const list = AP.dkF === 'cho' ? cho : all.filter(x => x.tt !== 'cho');
       const box = $('ap-dk-list');
       if (!list.length){
-        box.innerHTML = '<div class="empty"><div class="eico"><i class="fa-regular fa-calendar-check"></i></div><b>' + (AP.dkF === 'cho' ? 'Không có đăng ký nào chờ duyệt' : 'Chưa có đăng ký đã xử lý') + '</b>Bưu tá xin nghỉ / đổi ca trong app; đăng ký mới hiện ở đây kèm âm báo.</div>';
+        box.innerHTML = '<div class="empty"><div class="eico"><i class="fa-regular fa-calendar-check"></i></div><b>' + (AP.dkF === 'cho' ? 'Không có đăng ký nào chờ duyệt' : 'Chưa có đăng ký đã xử lý') + '</b>Bưu tá xin nghỉ trong app; đăng ký mới hiện ở đây kèm âm báo. Duyệt là tự ghi vào lịch.</div>';
       }else{
         box.innerHTML = list.map(x => {
           const T = AP_TT[x.tt] || AP_TT.cho, sel = AP.sel.has(x.id);
@@ -8020,15 +8730,19 @@
 
     /* ============================================================
        BẢN ĐỒ & PHÂN VÙNG (trang admin)
-       - Vẽ / sửa ranh giới từng khu vực (chạm để thêm góc, kéo để chỉnh, góc tự hút vào góc vùng bên cạnh
-         để các vùng khít nhau, không hở / chồng).
+       - Vẽ / sửa ranh giới từng khu vực: vẽ tay (giữ chuột / ngón tay rê theo ranh giới), hoặc chạm từng góc,
+         hoặc lấy ranh giới phường / xã có sẵn (OpenStreetMap). Góc tự hút vào góc / cạnh vùng bên cạnh;
+         "Cắt phần chồng" làm 2 vùng khít tuyệt đối (vẽ lấn sang rồi cắt).
+       - Lớp "Yêu cầu hôm nay": yêu cầu điều phối có vị trí giao (bưu tá chọn trên app).
+       - Sổ địa chỉ: địa chỉ đã ghim đúng vị trí, tìm lần sau không tốn lượt Google.
        - Tô màu theo khu vực hoặc theo khối lượng điều phối hôm nay (số mã điều cho người trong vùng).
        - Tìm địa chỉ → thuộc vùng nào, ai phụ trách. Điểm hay giao nhận, vị trí bưu cục.
        - Xuất / nhập GeoJSON (sao lưu, hoặc vẽ ở công cụ khác rồi nhập vào).
        Lưu ở sheet "Khu vực" (cột Màu, Vùng trên bản đồ) + sheet "Điểm bản đồ"; app bưu tá tự cập nhật.
        ============================================================ */
-    const BDA = { L:null, map:null, nen:null, lop:'duong', d:null, at:0, busy:false, g:null, eg:null, sel:'', to:'kv', tab:'kv',
-                  ed:null, cho:'', pop:null, geo:null, res:[], diemEdit:'', diemPos:null, diemLoai:'khac', full:false, fit:false, zones:[] };
+    const BDA = { L:null, map:null, nen:null, nenC:null, lop:'ro', d:null, at:0, busy:false, g:null, eg:null, dg:null, sel:'', to:'kv', tab:'kv',
+                  ed:null, cho:'', pop:null, geo:null, res:[], diemEdit:'', diemPos:null, diemLoai:'khac', full:false, fit:false, zones:[],
+                  don:false, selM:null, nomi:null, nomiAt:0, soQ:'' };
     const bdaSua = () => !!(BDA.d && BDA.d.sua);
     function bdaMsg(h){ const m = $('bda-msg'); m.hidden = !h; m.innerHTML = h || ''; }
     async function bdaOnShow(){
@@ -8047,12 +8761,15 @@
       BDA.L = L;
       BDA.map = L.map('bda-map', { zoomControl:true, minZoom:5, maxZoom:19, boxZoom:false });
       BDA.map.attributionControl.setPrefix(false);
-      BDA.nen = MAPC.nen(L);
-      BDA.lop = storeGet('tienich_bd_nen') === 'vetinh' ? 'vetinh' : 'duong';
-      BDA.nen[BDA.lop].addTo(BDA.map);
-      $('bda-lop').classList.toggle('on', BDA.lop === 'vetinh');
+      BDA.nenC = MAPC.nenCtl(L, BDA.map, msg => toast(msg, 5000));
+      const nk = storeGet('tienich_bd_nen');
+      BDA.lop = MAPC.NEN.some(x => x.k === nk) ? nk : 'ro';
+      BDA.nenC.set(BDA.lop).then(k => { BDA.lop = k; $('bda-lop').classList.toggle('on', k !== 'ro'); });
       BDA.g = L.layerGroup().addTo(BDA.map);
+      BDA.dg = L.layerGroup().addTo(BDA.map);
       BDA.eg = L.layerGroup().addTo(BDA.map);
+      bdaTay(BDA.map.getContainer());
+      BDA.map.on('zoomend', () => { if (BDA.don) bdaDonVe(false); });
       BDA.map.setView(MAPC.MAC_DINH, 14);
       BDA.map.on('click', bdaMapClick);
       BDA.map.on('mousemove', bdaMapMove);
@@ -8127,12 +8844,17 @@
         m.on('click', e => { L.DomEvent.stopPropagation(e); if (BDA.ed || BDA.cho){ bdaMapClick({ latlng:L.latLng(bc.lat, bc.lng) }); return; } bdaPopup(bc.lat, bc.lng, { bc }); });
         b.push([bc.lat, bc.lng]);
       }
+      if (BDA.tab === 'so') (BDA.d.so || []).forEach(x => {
+        const m = L.marker([x.lat, x.lng], { icon:MAPC.ghim(L, 'fa-book-bookmark', '#0E7490', 'so'), title:x.dc }).addTo(g);
+        m.on('click', e => { L.DomEvent.stopPropagation(e); if (BDA.ed || BDA.cho){ bdaMapClick({ latlng:L.latLng(x.lat, x.lng) }); return; } bdaPopup(x.lat, x.lng, { so:x }); });
+      });
       if (!BDA.fit){
         BDA.fit = true;
         if (b.length > 1) BDA.map.fitBounds(L.latLngBounds(b).pad(0.1), { maxZoom:16 });
         else if (bc) BDA.map.setView([bc.lat, bc.lng], bc.z || 15);
       }
       bdaLegend(max);
+      bdaDonVe();
     }
     const bdaMauDiem = l => l === 'kho' ? '#0F2340' : l === 'khach' ? '#C2410C' : l === 'hen' ? '#7C3AED' : '#475569';
     function bdaLegend(max){
@@ -8149,13 +8871,29 @@
       const zs = BDA.zones.length || !(BDA.d.vung || []).length ? BDA.zones : bdaZones();
       $('bda-n-kv').textContent = zs.length || '';
       $('bda-n-d').textContent = (BDA.d.diem || []).length || '';
+      $('bda-n-so').textContent = BDA.d.soN || '';
       document.querySelectorAll('[data-bt2]').forEach(b => { const on = b.dataset.bt2 === BDA.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-      ['kv', 'diem', 'bc'].forEach(k => { $('bda-p-' + k).hidden = k !== BDA.tab; });
+      ['kv', 'diem', 'so', 'bc'].forEach(k => { $('bda-p-' + k).hidden = k !== BDA.tab; });
       if (BDA.tab === 'kv') bdaSideKv(zs);
       else if (BDA.tab === 'diem') bdaSideDiem();
+      else if (BDA.tab === 'so') bdaSideSo();
       else bdaSideBc();
     }
-    $('bda').addEventListener('click', e => { const b = e.target.closest('[data-bt2]'); if (b){ BDA.tab = b.dataset.bt2; bdaSide(); } });
+    $('bda').addEventListener('click', e => { const b = e.target.closest('[data-bt2]'); if (b){ const doi = (BDA.tab === 'so') !== (b.dataset.bt2 === 'so'); BDA.tab = b.dataset.bt2; bdaSide(); if (doi) bdaVe(); } });
+    // Sổ địa chỉ: địa chỉ bưu tá / admin đã ghim đúng vị trí (tìm lần sau ra ngay, không tốn lượt Google)
+    function bdaSideSo(){
+      const sua = bdaSua(), all = BDA.d.so || [], f = MAPC.fold(BDA.soQ), ds = f ? all.filter(x => MAPC.fold(x.dc + ' ' + (x.boi || '')).indexOf(f) >= 0) : all;
+      let h = '<p class="hint" style="margin:0 0 10px">Tìm địa chỉ trùng với Sổ sẽ ra ngay đúng chỗ đã ghim. Bưu tá ghim từ app (nút <b>Ghim đúng vị trí</b>), admin ghim từ ô tìm hoặc chạm bản đồ.</p>';
+      if (all.length > 6) h += '<input class="field bda-soq" id="bda-soq" type="search" placeholder="Lọc địa chỉ trong Sổ…" value="' + esc(BDA.soQ) + '" aria-label="Lọc Sổ địa chỉ">';
+      if (!all.length) h += '<div class="bda-empty"><i class="fa-solid fa-book-bookmark"></i><b>Sổ địa chỉ trống</b><span>Khi Google tìm sai chỗ, kéo ghim tới đúng vị trí rồi bấm “Ghim vào Sổ” — lần sau ai tìm cũng ra đúng.</span></div>';
+      h += ds.slice(0, 200).map(x => '<article class="bda-d bda-so" data-so="' + esc(x.id) + '"><span class="bda-di" style="--c:#0E7490"><i class="fa-solid fa-book-bookmark"></i></span>' +
+        '<div class="bda-dt"><b>' + esc(x.dc) + '</b><small>Ghim bởi ' + esc(x.boi || '—') + (x.sua ? ' · ' + esc(dpWhen(x.sua)) : '') + '</small></div>' +
+        (sua ? '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-bda="soxoa" data-id="' + esc(x.id) + '" aria-label="Xóa ' + esc(x.dc) + ' khỏi Sổ"><i class="fa-solid fa-trash-can"></i></button>' : '') + '</article>').join('');
+      if (ds.length > 200) h += '<p class="hint">Còn ' + (ds.length - 200) + ' địa chỉ — gõ để lọc.</p>';
+      $('bda-p-so').innerHTML = h;
+      const q = $('bda-soq');
+      if (q) q.addEventListener('input', () => { BDA.soQ = q.value; const pos = q.selectionStart; bdaSideSo(); const n = $('bda-soq'); if (n){ n.focus(); try{ n.setSelectionRange(pos, pos); }catch(e){} } });
+    }
     function bdaSideKv(zs){
       const sua = bdaSua(), per = bdaTai(), ve = zs.filter(z => z.pts.length >= 3).length;
       const co = new Set(); zs.forEach(z => z.ds.forEach(n => co.add(kvNorm(n))));
@@ -8213,6 +8951,8 @@
     $('bda').addEventListener('click', e => {
       const z = e.target.closest('.bda-z');
       const b = e.target.closest('[data-bda]');
+      const so = e.target.closest('.bda-so');
+      if (!b && so && !BDA.ed){ const x = (BDA.d.so || []).find(y => y.id === so.dataset.so); if (x){ BDA.map.setView([x.lat, x.lng], Math.max(BDA.map.getZoom(), 17)); bdaPopup(x.lat, x.lng, { so:x }); } return; }
       if (!b){ if (z && !BDA.ed) bdaChon(z.dataset.z, true); const d = e.target.closest('.bda-d'); if (d && !BDA.ed){ const p = (BDA.d.diem || []).find(x => x.id === d.dataset.d); if (p){ BDA.map.setView([p.lat, p.lng], Math.max(BDA.map.getZoom(), 17)); bdaPopup(p.lat, p.lng, { diem:p }); } } return; }
       const k = b.dataset.bda, id = b.dataset.id;
       if (BDA.ed && ['ve', 'sua', 'vel', 'bo', 'moi', 'nhap', 'themdiem', 'datbc'].indexOf(k) >= 0){ toast('Đang vẽ vùng — bấm Lưu hoặc Hủy trước'); return; }
@@ -8232,6 +8972,9 @@
       else if (k === 'bobc') bdaBoBc();
       else if (k === 'popdiem'){ bdaDongPop(); bdaDiemMo(null, { lat:Number(b.dataset.lat), lng:Number(b.dataset.lng), dc:b.dataset.dc || '' }); }
       else if (k === 'popbc'){ bdaDongPop(); bdaLuuBc(Number(b.dataset.lat), Number(b.dataset.lng), b.dataset.dc || ''); }
+      else if (k === 'ghim') bdaGhim(Number(b.dataset.lat), Number(b.dataset.lng), b.dataset.dc || '');
+      else if (k === 'soxoa') bdaSoXoa(id);
+      else if (k === 'donxl') bdaDonXl(id);
     });
     // hộp Khu vực (dùng chung với trang Khu vực) cần danh sách người dùng → tải trước nếu chưa có
     async function bdaKvMo(id){
@@ -8257,13 +9000,17 @@
     function bdaPopup(lat, lng, o){
       o = o || {};
       const r = MAPC.zoneAt(lat, lng, BDA.zones), bc = BDA.d && BDA.d.cfg, sua = bdaSua();
-      const ten = o.diem ? o.diem.ten : o.bc ? o.bc.ten : o.dc || 'Điểm đã chọn';
+      const ten = o.diem ? o.diem.ten : o.bc ? o.bc.ten : o.so ? o.so.dc : o.dc || 'Điểm đã chọn';
+      const DO = { so:['fa-book-bookmark', 'Từ Sổ địa chỉ'], chinh_xac:['fa-circle-check', 'Google: chính xác tới số nhà'], noi_suy:['fa-ruler', 'Google: ước theo dãy số nhà'], gan_dung:['fa-circle-exclamation', 'Google: gần đúng (đường / khu vực)'] };
       const nguoi = z => z.ds.length ? z.ds.map(n => { const u = (BDA.d.nd || []).find(x => kvNorm(x.ten) === kvNorm(n)); return '<li><span class="nd-av sm">' + esc(ndInit(n)) + '</span>' + esc(n) + (u && u.maDoan ? ' <span class="nd-doan">' + esc(u.maDoan) + '</span>' : '') + '</li>'; }).join('') : '<li class="nd-muted">Chưa có ai phụ trách</li>';
-      let h = '<div class="bda-pop"><b class="t">' + esc(ten) + '</b><small>' + esc([o.diem && o.diem.dc, bc && !o.bc ? 'cách bưu cục ' + MAPC.fmtDist(MAPC.dist([bc.lat, bc.lng], [lat, lng])) : '', lat.toFixed(5) + ', ' + lng.toFixed(5)].filter(Boolean).join(' · ')) + '</small>';
+      let h = '<div class="bda-pop"><b class="t">' + esc(ten) + '</b><small>' + esc([o.diem && o.diem.dc, o.so ? 'Sổ địa chỉ · ghim bởi ' + (o.so.boi || '—') : '', bc && !o.bc ? 'cách bưu cục ' + MAPC.fmtDist(MAPC.dist([bc.lat, bc.lng], [lat, lng])) : '', lat.toFixed(5) + ', ' + lng.toFixed(5)].filter(Boolean).join(' · ')) + '</small>';
+      if (o.do && DO[o.do]) h += '<span class="bda-do ' + esc(o.do) + '"><i class="fa-solid ' + DO[o.do][0] + '"></i> ' + DO[o.do][1] + (o.do !== 'so' && o.do !== 'chinh_xac' ? ' — sai chỗ thì kéo ghim đỏ tới đúng vị trí' : '') + '</span>';
       if (r.hit.length) h += r.hit.map(z => '<div class="z" style="--c:' + z.mau + '"><span><i class="bda-dot"></i>Thuộc <b>' + esc(z.ten) + '</b></span><ul>' + nguoi(z) + '</ul></div>').join('');
       else if (r.near) h += '<div class="z out" style="--c:' + r.near.z.mau + '"><span><i class="fa-solid fa-circle-exclamation"></i> Ngoài các vùng — gần nhất <b>' + esc(r.near.z.ten) + '</b> (' + MAPC.fmtDist(r.near.d) + ')</span><ul>' + nguoi(r.near.z) + '</ul></div>';
-      if (sua && !o.diem && !o.bc) h += '<div class="a"><button type="button" class="btn btn-secondary btn-sm" data-bda="popdiem" data-lat="' + lat + '" data-lng="' + lng + '" data-dc="' + esc(o.dc || '') + '"><i class="fa-solid fa-location-dot"></i> Thêm điểm ở đây</button>' +
-        '<button type="button" class="btn btn-secondary btn-sm" data-bda="popbc" data-lat="' + lat + '" data-lng="' + lng + '" data-dc="' + esc(o.dc || '') + '"><i class="fa-solid fa-house-flag"></i> Đặt làm bưu cục</button></div>';
+      if (sua && !o.diem && !o.bc) h += '<div class="a">' + (o.so ? '' : '<button type="button" class="btn btn-primary btn-sm" data-bda="ghim" data-lat="' + lat + '" data-lng="' + lng + '" data-dc="' + esc(o.dc || '') + '"><i class="fa-solid fa-book-bookmark"></i> Ghim vào Sổ địa chỉ</button>') +
+        '<button type="button" class="btn btn-secondary btn-sm" data-bda="popdiem" data-lat="' + lat + '" data-lng="' + lng + '" data-dc="' + esc(o.dc || (o.so && o.so.dc) || '') + '"><i class="fa-solid fa-location-dot"></i> Thêm điểm ở đây</button>' +
+        '<button type="button" class="btn btn-secondary btn-sm" data-bda="popbc" data-lat="' + lat + '" data-lng="' + lng + '" data-dc="' + esc(o.dc || '') + '"><i class="fa-solid fa-house-flag"></i> Đặt làm bưu cục</button>' +
+        (o.so ? '<button type="button" class="btn btn-secondary btn-sm" data-bda="soxoa" data-id="' + esc(o.so.id) + '"><i class="fa-solid fa-trash-can"></i> Xóa khỏi Sổ</button>' : '') + '</div>';
       if (o.diem && sua) h += '<div class="a"><button type="button" class="btn btn-secondary btn-sm" data-bda="suadiem" data-id="' + esc(o.diem.id) + '"><i class="fa-solid fa-pen"></i> Sửa điểm</button><span class="hint">Kéo ghim để dời vị trí</span></div>';
       h += '<a class="g" href="' + esc(MAPC.viewUrl(lat, lng)) + '" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> Mở trong Google Maps</a></div>';
       bdaDongPop();
@@ -8292,9 +9039,12 @@
       const z = BDA.zones.find(x => x.id === id); if (!z) return;
       bdaDongPop(); bdaChoXong();
       BDA.sel = id; BDA.paletteFor = '';
-      BDA.ed = { id, mode, pts:mode === 'sua' ? z.pts.map(p => p.slice()) : [], hist:[], sel:-1, cu:z.pts.map(p => p.slice()), mau:z.mau, ten:z.ten, guide:null };
+      BDA.ed = { id, mode, pts:mode === 'sua' ? z.pts.map(p => p.slice()) : [], hist:[], sel:-1, cu:z.pts.map(p => p.slice()), mau:z.mau, ten:z.ten, guide:null, tay:mode === 've' };
+      BDA.nomi = null;
       BDA.map.doubleClickZoom.disable();
       $('bda-mapw').classList.add('editing');
+      $('bda-mapw').classList.toggle('lasso', mode === 've');
+      if (mode === 've') BDA.map.dragging.disable();
       if (mode === 'sua' && z.pts.length >= 3) BDA.map.fitBounds(BDA.L.latLngBounds(z.pts).pad(0.25), { maxZoom:18 });
       bdaVe(); bdaSide(); bdaEdVe();
     }
@@ -8304,7 +9054,15 @@
       const m = BDA.map, p0 = m.latLngToContainerPoint(ll);
       let best = null, bd = 13;
       BDA.zones.forEach(z => { if (z.id === BDA.ed.id) return; z.pts.forEach(q => { const p = m.latLngToContainerPoint(q), d = p.distanceTo(p0); if (d < bd){ bd = d; best = q; } }); });
-      return best ? [best[0], best[1]] : [ll.lat, ll.lng];
+      if (best) return [best[0], best[1]];
+      // không gần góc nào → hút vào cạnh gần nhất (≤ 9 px) để 2 vùng chung đường ranh giới
+      let ce = null; bd = 9;
+      BDA.zones.forEach(z => { if (z.id === BDA.ed.id || z.pts.length < 3) return;
+        const q = z.pts.map(x => m.latLngToContainerPoint(x));
+        for (let i = 0, j = q.length - 1; i < q.length; j = i++){ const n = MAPC.nearSeg([p0.x, p0.y], [q[j].x, q[j].y], [q[i].x, q[i].y]), d = Math.hypot(n[0] - p0.x, n[1] - p0.y); if (d < bd){ bd = d; ce = n; } }
+      });
+      if (ce){ const h = m.containerPointToLatLng(BDA.L.point(ce[0], ce[1])); return [h.lat, h.lng]; }
+      return [ll.lat, ll.lng];
     }
     function bdaEdClick(ll){
       const e = BDA.ed;
@@ -8312,7 +9070,7 @@
       if (e.sel >= 0){ e.sel = -1; bdaEdVe(); }
     }
     function bdaMapMove(ev){
-      const e = BDA.ed; if (!e || e.mode !== 've' || !e.pts.length) return;
+      const e = BDA.ed; if (!e || e.mode !== 've' || e.tay || !e.pts.length) return;
       const last = e.pts[e.pts.length - 1];
       if (!e.guide) e.guide = BDA.L.polyline([last, ev.latlng], { color:e.mau, weight:2, dashArray:'6 6', interactive:false }).addTo(BDA.eg);
       else e.guide.setLatLngs([last, ev.latlng]);
@@ -8353,25 +9111,30 @@
       const e = BDA.ed; if (!e){ bdaBanner(''); return; }
       const n = e.pts.length;
       if (e.mode === 've'){
-        bdaBanner('<span class="sw" style="--c:' + e.mau + '"></span><span><b>Vẽ “' + esc(e.ten) + '”:</b> chạm lên bản đồ để thêm từng góc' + (n >= 3 ? ', chạm lại góc đầu hoặc bấm Khép vùng.' : ' (cần ít nhất 3 góc).') + ' Góc gần vùng bên cạnh tự hút vào để khít nhau.</span>' +
+        bdaBanner('<span class="sw" style="--c:' + e.mau + '"></span><span><b>Vẽ “' + esc(e.ten) + '”:</b> ' + (e.tay ? '<b>giữ chuột / ngón tay và rê</b> theo đường ranh giới, thả ra là khép vùng.' : 'chạm lên bản đồ để thêm từng góc' + (n >= 3 ? ', chạm lại góc đầu hoặc bấm Khép vùng.' : ' (cần ít nhất 3 góc).')) + ' Đường vẽ gần vùng bên cạnh tự hút vào để khít nhau.</span>' +
+          '<span class="bda-mode" role="group" aria-label="Cách vẽ"><button type="button" class="' + (e.tay ? 'on' : '') + '" onclick="bdaCheDo(true)" aria-pressed="' + e.tay + '"><i class="fa-solid fa-pencil"></i> Vẽ tay</button><button type="button" class="' + (e.tay ? '' : 'on') + '" onclick="bdaCheDo(false)" aria-pressed="' + !e.tay + '"><i class="fa-solid fa-hand-pointer"></i> Chạm góc / kéo bản đồ</button></span>' +
+          '<button type="button" class="btn btn-secondary btn-sm" onclick="bdaRanhGioi()" title="Lấy ranh giới phường / xã từ OpenStreetMap"><i class="fa-solid fa-map-location-dot"></i> Lấy ranh giới có sẵn</button>' +
           '<button type="button" class="btn btn-secondary btn-sm" onclick="bdaHoanTac()"' + (e.hist.length ? '' : ' disabled') + '><i class="fa-solid fa-rotate-left"></i> Hoàn tác</button>' +
-          '<button type="button" class="btn btn-primary btn-sm" onclick="bdaKhep()"' + (n >= 3 ? '' : ' disabled') + '><i class="fa-solid fa-check"></i> Khép vùng (' + n + ' góc)</button>' +
+          (e.tay && !n ? '' : '<button type="button" class="btn btn-primary btn-sm" onclick="bdaKhep()"' + (n >= 3 ? '' : ' disabled') + '><i class="fa-solid fa-check"></i> Khép vùng (' + n + ' góc)</button>') +
           '<button type="button" class="btn btn-secondary btn-sm" onclick="bdaHuy()">Hủy</button>');
       }else{
-        bdaBanner('<span class="sw" style="--c:' + e.mau + '"></span><span><b>Sửa “' + esc(e.ten) + '”:</b> kéo góc tròn để chỉnh, kéo / chạm chấm mờ giữa cạnh để thêm góc, chạm 1 góc rồi bấm Xóa góc.</span>' +
+        const chong = BDA.zones.some(z => z.id !== e.id && z.pts.length >= 3 && bdaChong([{ id:'a', ten:'', pts:e.pts }, { id:'b', ten:'', pts:z.pts }]).length);
+        bdaBanner('<span class="sw" style="--c:' + e.mau + '"></span><span><b>Sửa “' + esc(e.ten) + '”:</b> kéo góc tròn để chỉnh, kéo / chạm chấm mờ giữa cạnh để thêm góc, chạm 1 góc rồi bấm Xóa góc.' + (chong ? ' <b class="bda-chong">Đang chồng lên vùng khác</b> — bấm “Cắt phần chồng”.' : '') + '</span>' +
+          (BDA.nomi && BDA.nomi.ds.length > 1 ? '<button type="button" class="btn btn-secondary btn-sm" onclick="bdaNomiKhac()"><i class="fa-solid fa-shuffle"></i> Kết quả khác (' + (BDA.nomi.i + 1) + '/' + BDA.nomi.ds.length + ')</button>' : '') +
+          '<button type="button" class="btn btn-' + (chong ? 'primary' : 'secondary') + ' btn-sm" onclick="bdaCat()" title="Bỏ phần lấn sang vùng khác để 2 vùng khít nhau"><i class="fa-solid fa-scissors"></i> Cắt phần chồng</button>' +
           '<button type="button" class="btn btn-secondary btn-sm" onclick="bdaXoaGoc()"' + (e.sel >= 0 && n > 3 ? '' : ' disabled') + '><i class="fa-solid fa-trash-can"></i> Xóa góc</button>' +
           '<button type="button" class="btn btn-secondary btn-sm" onclick="bdaHoanTac()"' + (e.hist.length ? '' : ' disabled') + '><i class="fa-solid fa-rotate-left"></i> Hoàn tác</button>' +
           '<button type="button" class="btn btn-primary btn-sm" onclick="bdaLuuVung()"><i class="fa-solid fa-floppy-disk"></i> Lưu vùng</button>' +
           '<button type="button" class="btn btn-secondary btn-sm" onclick="bdaHuy()">Hủy</button>');
       }
     }
-    function bdaKhep(){ const e = BDA.ed; if (!e || e.pts.length < 3) return; e.mode = 'sua'; e.sel = -1; bdaEdVe(); toast('Đã khép vùng — chỉnh lại các góc nếu cần rồi bấm Lưu vùng', 3500); }
-    function bdaHoanTac(){ const e = BDA.ed; if (!e || !e.hist.length) return; e.pts = e.hist.pop(); e.sel = -1; if (e.mode === 'sua' && e.pts.length < 3) e.mode = 've'; bdaEdVe(); }
+    function bdaKhep(){ const e = BDA.ed; if (!e || e.pts.length < 3) return; e.mode = 'sua'; e.sel = -1; $('bda-mapw').classList.remove('lasso'); BDA.map.dragging.enable(); bdaEdVe(); if (!e.tay) toast('Đã khép vùng — chỉnh lại các góc nếu cần rồi bấm Lưu vùng', 3500); }
+    function bdaHoanTac(){ const e = BDA.ed; if (!e || !e.hist.length) return; e.pts = e.hist.pop(); e.sel = -1; if (e.mode === 'sua' && e.pts.length < 3){ e.mode = 've'; bdaCheDo(e.tay); } bdaEdVe(); }
     function bdaXoaGoc(){ const e = BDA.ed; if (!e || e.sel < 0 || e.pts.length <= 3) return; bdaEdLuuHist(); e.pts.splice(e.sel, 1); e.sel = -1; bdaEdVe(); }
     function bdaThoat(){
-      BDA.ed = null; BDA.eg.clearLayers();
-      BDA.map.doubleClickZoom.enable();
-      $('bda-mapw').classList.remove('editing');
+      BDA.ed = null; BDA.eg.clearLayers(); BDA.nomi = null;
+      BDA.map.doubleClickZoom.enable(); BDA.map.dragging.enable();
+      $('bda-mapw').classList.remove('editing', 'lasso');
       bdaBanner(''); bdaVe(); bdaSide();
     }
     function bdaHuy(){ bdaThoat(); }
@@ -8427,16 +9190,23 @@
       if (ve && DP.sub === 'bd'){ BDA.tab = 'kv'; bdaSide(); bdaBatDau(r.id, 've'); toast('Chạm lên bản đồ để vẽ ranh giới khu vực mới', 4000); }
     }
     // vùng chồng nhau (góc của vùng này nằm trong vùng kia, hoặc cạnh cắt nhau)
+    // (bỏ qua chênh lệch < 2 m ở đường ranh giới chung — do làm tròn toạ độ khi lưu)
     function bdaChong(zs){
       const out = [], v = zs.filter(z => z.pts.length >= 3);
-      const cat = (a, b, c, d) => { const o = (p, q, r) => (q[1] - p[1]) * (r[0] - q[0]) - (q[0] - p[0]) * (r[1] - q[1]); return o(a, b, c) * o(a, b, d) < -1e-18 && o(c, d, a) * o(c, d, b) < -1e-18; };
+      const sau = (p, B) => MAPC.inPoly(p[0], p[1], B) && bdaCachMep(p, B) > 2;
+      const doc = A => A.concat(A.map((p, i) => { const q = A[(i + 1) % A.length]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; }));
       for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++){
         const A = v[i].pts, B = v[j].pts;
-        let x = A.some(p => MAPC.inPoly(p[0], p[1], B) && !B.some(q => q[0] === p[0] && q[1] === p[1])) || B.some(p => MAPC.inPoly(p[0], p[1], A) && !A.some(q => q[0] === p[0] && q[1] === p[1]));
-        for (let a = 0; !x && a < A.length; a++) for (let b = 0; !x && b < B.length; b++) x = cat(A[a], A[(a + 1) % A.length], B[b], B[(b + 1) % B.length]);
-        if (x) out.push([v[i], v[j]]);
+        if (doc(A).some(p => sau(p, B)) || doc(B).some(p => sau(p, A))) out.push([v[i], v[j]]);
       }
       return out.slice(0, 8);
+    }
+    // khoảng cách (m) từ điểm tới đường ranh giới của vùng
+    function bdaCachMep(p, B){
+      const k = Math.cos(p[0] * Math.PI / 180), P = a => [a[1] * 111320 * k, a[0] * 110574], o = P(p), q = B.map(P);
+      let m = Infinity;
+      for (let i = 0, j = q.length - 1; i < q.length; j = i++){ const n = MAPC.nearSeg(o, q[j], q[i]); m = Math.min(m, Math.hypot(n[0] - o[0], n[1] - o[1])); }
+      return m;
     }
 
     /* ---------- điểm ---------- */
@@ -8523,8 +9293,9 @@
       let h = list.map((r, i) => r.k === 'z' ? '<button type="button" data-r="' + i + '"><span class="ic" style="--c:' + r.z.mau + '"><i class="fa-solid fa-draw-polygon"></i></span><span><b>' + esc(r.z.ten) + '</b><small>Khu vực · ' + r.z.ds.length + ' người' + (r.z.pts.length < 3 ? ' · chưa vẽ' : '') + '</small></span></button>'
         : r.k === 'p' ? '<button type="button" data-r="' + i + '"><span class="ic"><i class="fa-solid ' + (MAPC.ICON_DIEM[r.p.loai] || 'fa-location-dot') + '"></i></span><span><b>' + esc(r.p.ten) + '</b><small>' + esc(r.p.dc || 'Điểm') + '</small></span></button>'
         : '<button type="button" data-r="' + i + '"><span class="ic"><i class="fa-solid fa-user"></i></span><span><b>' + esc(r.u.ten) + '</b><small>' + (r.zs.length ? esc(r.zs.map(z => z.ten).join(', ')) : 'Chưa thuộc vùng nào') + '</small></span></button>').join('');
-      if (geo) h += geo.length ? geo.map((g, i) => '<button type="button" data-g="' + i + '"><span class="ic g"><i class="fa-solid fa-location-dot"></i></span><span><b>' + esc(g.dc) + '</b><small>' + (g.gan ? 'Khớp gần đúng' : 'Địa chỉ') + '</small></span></button>').join('')
-        : '<p class="hint" style="padding:10px 12px;margin:0">Google không tìm thấy “' + esc(q) + '”.</p>';
+      const DOT = { so:'Sổ địa chỉ · đã ghim đúng chỗ', chinh_xac:'Chính xác tới số nhà', noi_suy:'Ước theo dãy số nhà', gan_dung:'Gần đúng (đường / khu vực)' };
+      if (geo) h += geo.length ? geo.map((g, i) => '<button type="button" data-g="' + i + '"><span class="ic g' + (g.do === 'so' ? ' so' : '') + '"><i class="fa-solid ' + (g.do === 'so' ? 'fa-book-bookmark' : 'fa-location-dot') + '"></i></span><span><b>' + esc(g.dc) + '</b><small>' + esc(DOT[g.do] || (g.gan ? 'Khớp gần đúng' : 'Địa chỉ')) + (g.do === 'so' && g.boi ? ' · ' + esc(g.boi) : '') + '</small></span></button>').join('')
+        : '<p class="hint" style="padding:10px 12px;margin:0">Không tìm thấy “' + esc(q) + '” — thử ghi rõ số nhà, ngõ, phường.</p>';
       else if (q.length >= 3) h += '<button type="button" data-go class="go"><span class="ic g"><i class="fa-solid fa-magnifying-glass-location"></i></span><span><b>Tìm địa chỉ “' + esc(q) + '”</b><small>Google Maps · Enter</small></span></button>';
       box.innerHTML = h; box.hidden = !h;
       BDA.res = list; BDA.geo = geo || null;
@@ -8545,7 +9316,7 @@
       const a = e.target.closest('[data-r]'), g = e.target.closest('[data-g]');
       if (!a && !g) return;
       $('bda-res').hidden = true;
-      if (g){ const x = BDA.geo[Number(g.dataset.g)]; BDA.map.setView([x.lat, x.lng], Math.max(BDA.map.getZoom(), 17)); if (BDA.cho === 'bc'){ bdaChoXong(); bdaLuuBc(x.lat, x.lng, x.dc); } else if (BDA.cho === 'diem'){ bdaChoXong(); bdaDiemMo(null, { lat:x.lat, lng:x.lng, dc:x.dc }); } else bdaPopup(x.lat, x.lng, { dc:x.dc }); return; }
+      if (g){ const x = BDA.geo[Number(g.dataset.g)]; BDA.map.setView([x.lat, x.lng], Math.max(BDA.map.getZoom(), 17)); if (BDA.cho === 'bc'){ bdaChoXong(); bdaLuuBc(x.lat, x.lng, x.dc); } else if (BDA.cho === 'diem'){ bdaChoXong(); bdaDiemMo(null, { lat:x.lat, lng:x.lng, dc:x.dc }); } else bdaKetQua(x); return; }
       const r = BDA.res[Number(a.dataset.r)];
       if (r.k === 'z') bdaChon(r.z.id, true);
       else if (r.k === 'p'){ BDA.map.setView([r.p.lat, r.p.lng], Math.max(BDA.map.getZoom(), 17)); bdaPopup(r.p.lat, r.p.lng, { diem:r.p }); }
@@ -8557,9 +9328,15 @@
     $('bda-to').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (!b) return; BDA.to = b.dataset.to; document.querySelectorAll('#bda-to [data-to]').forEach(x => x.classList.toggle('on', x === b)); bdaVe(); });
     $('bda-lop').addEventListener('click', () => {
       if (!BDA.map) return;
-      BDA.nen[BDA.lop].remove(); BDA.lop = BDA.lop === 'duong' ? 'vetinh' : 'duong';
-      BDA.nen[BDA.lop].addTo(BDA.map); BDA.nen[BDA.lop].bringToBack();
-      storeSet('tienich_bd_nen', BDA.lop); $('bda-lop').classList.toggle('on', BDA.lop === 'vetinh');
+      MAPC.nenMenu($('bda-lop'), BDA.nenC, k => BDA.nenC.set(k).then(kk => {
+        BDA.lop = kk; storeSet('tienich_bd_nen', kk); $('bda-lop').classList.toggle('on', kk !== 'ro');
+        if (kk === k) toast('Nền bản đồ: ' + MAPC.nenTen(kk));
+      }));
+    });
+    $('bda-don').addEventListener('click', () => {
+      BDA.don = !BDA.don;
+      $('bda-don').classList.toggle('on', BDA.don); $('bda-don').setAttribute('aria-pressed', BDA.don);
+      bdaDonVe(true);
     });
     $('bda-fit').addEventListener('click', () => { BDA.fit = false; bdaVe(); });
     $('bda-full').addEventListener('click', () => {
@@ -8622,6 +9399,194 @@
       if (typeof NDA !== 'undefined') NDA.at = 0;
       await bdaLoad(false);
     });
+
+    /* ---------- kết quả tìm: ghim đỏ kéo được (sai chỗ → kéo đúng rồi Ghim vào Sổ) ---------- */
+    function bdaKetQua(x){
+      const L = BDA.L;
+      if (BDA.selM){ BDA.map.removeLayer(BDA.selM); BDA.selM = null; }
+      const m = L.marker([x.lat, x.lng], { icon:MAPC.ghim(L, 'fa-location-crosshairs', '#E0005A', 'sel'), draggable:bdaSua(), zIndexOffset:900, title:'Kéo tới đúng vị trí' }).addTo(BDA.map);
+      m.on('click', e => { L.DomEvent.stopPropagation(e); const ll = m.getLatLng(); bdaPopup(ll.lat, ll.lng, { dc:x.dc, do:x.do }); });
+      m.on('dragend', () => { const ll = m.getLatLng(); bdaPopup(ll.lat, ll.lng, { dc:x.dc, do:'' }); toast('Đã dời ghim — bấm “Ghim vào Sổ địa chỉ” để lần sau tìm ra đúng chỗ này', 4000); });
+      BDA.selM = m;
+      bdaPopup(x.lat, x.lng, { dc:x.dc, do:x.do });
+    }
+    async function bdaGhim(lat, lng, dc){
+      const v = await apAsk('<i class="fa-solid fa-book-bookmark" style="color:#0E7490"></i> Ghim vào Sổ địa chỉ', 'Ghi địa chỉ như bưu tá hay gõ khi tìm (VD “Ngõ 12 Quang Trung”). Lần sau tìm đúng địa chỉ này sẽ ra ngay vị trí đã ghim.', dc ? [dc] : [], '<i class="fa-solid fa-book-bookmark"></i> Ghim', 'btn-primary');
+      if (v === null) return;
+      const ten = String(v || dc).trim();
+      if (ten.length < 3){ toast('Nhập địa chỉ để ghim'); return; }
+      try{
+        const r = await dpCall('bdGhimAdmin', DP.pin, { dc:ten, lat, lng });
+        sfx('done'); toast(r.moi ? 'Đã ghim “' + ten + '” vào Sổ địa chỉ' : 'Đã cập nhật vị trí “' + ten + '” trong Sổ');
+        bdaDongPop();
+        if (BDA.selM){ BDA.map.removeLayer(BDA.selM); BDA.selM = null; }
+        BDA.tab = 'so'; await bdaLoad(false);
+      }catch(err){ sfx('err'); toast('Không ghim được: ' + err.message, 5000); }
+    }
+    async function bdaSoXoa(id){
+      const x = (BDA.d.so || []).find(y => y.id === id); if (!x) return;
+      if (!(await askConfirm('Xóa “' + x.dc + '” khỏi Sổ địa chỉ?', 'Lần sau tìm địa chỉ này sẽ hỏi lại Google.', 'Xóa'))) return;
+      try{ await dpCall('bdSoXoa', DP.pin, [id]); bdaDongPop(); toast('Đã xóa khỏi Sổ địa chỉ'); await bdaLoad(false); }
+      catch(err){ toast('Không xóa được: ' + err.message); }
+    }
+
+    /* ---------- lớp "Yêu cầu hôm nay" (yêu cầu điều phối có vị trí giao) ---------- */
+    const BDA_TT = { cho:['#D97706', 'Chờ xử lý'], xong:['#15803D', 'Đã xử lý'] };
+    function bdaDonDs(){
+      const d0 = dpDay0(dpNow());
+      return (DP.rows || []).filter(r => r.vt && (r.t || 0) >= d0 && r.tt !== 'tuchoi');
+    }
+    function bdaDonVe(fit){
+      const L = BDA.L, g = BDA.dg; if (!L || !g) return;
+      g.clearLayers();
+      const ds = bdaDonDs(), n = $('bda-don-n');
+      n.hidden = !ds.length; n.textContent = ds.length > 99 ? '99+' : ds.length;
+      if (!BDA.don) return;
+      if (!ds.length){ if (fit) toast('Hôm nay chưa có yêu cầu nào kèm vị trí giao (bưu tá chọn vị trí ở mục Điều cho trên app)', 4500); return; }
+      // gom điểm gần nhau (< 46 px) thành 1 cụm khi nhìn xa
+      const z = BDA.map.getZoom(), cum = [];
+      ds.forEach(r => {
+        const p = BDA.map.project([r.vt.lat, r.vt.lng], z);
+        const c = z < 17 ? cum.find(k => k.p.distanceTo(p) < 46) : null;
+        if (c) c.ds.push(r); else cum.push({ p, ds:[r] });
+      });
+      cum.forEach(c => {
+        const r0 = c.ds[0], ll = c.ds.length > 1 ? BDA.map.unproject(c.p, z) : L.latLng(r0.vt.lat, r0.vt.lng);
+        const cho = c.ds.filter(r => r.tt === 'cho').length, ma = c.ds.reduce((t, r) => t + (r.ma || []).length, 0);
+        const mau = cho ? BDA_TT.cho[0] : BDA_TT.xong[0];
+        const html = c.ds.length > 1 ? '<span class="mdon cum" style="--c:' + mau + '">' + c.ds.length + '</span>' : '<span class="mdon" style="--c:' + mau + '"><i class="fa-solid fa-box"></i>&nbsp;' + ma + '</span>';
+        const m = L.marker(ll, { icon:L.divIcon({ className:'mpin-w', html, iconSize:null }), zIndexOffset:700, title:c.ds.length > 1 ? c.ds.length + ' yêu cầu' : (r0.ten || '') }).addTo(g);
+        m.on('click', e => {
+          L.DomEvent.stopPropagation(e);
+          if (c.ds.length > 1 && z < 17){ BDA.map.setView(ll, Math.min(18, z + 2)); return; }
+          bdaDonPop(c.ds, ll);
+        });
+      });
+      if (fit){ const b = L.latLngBounds(ds.map(r => [r.vt.lat, r.vt.lng])); BDA.map.fitBounds(b.pad(0.25), { maxZoom:17 }); }
+    }
+    function bdaDonPop(ds, ll){
+      const h = '<div class="bda-pop">' + ds.map(r => {
+        const T = BDA_TT[r.tt] || BDA_TT.cho, rz = MAPC.zoneAt(r.vt.lat, r.vt.lng, BDA.zones).hit[0];
+        return '<div class="bda-donp"><b class="t"><span class="dot" style="--c:' + T[0] + '"></span>' + esc(r.ten || 'Bưu tá') + ' → ' + esc(r.cho || (r.phan || []).map(x => x.c).join(', ') || '—') + '</b>' +
+          '<small>' + esc([(r.ma || []).length + ' mã', T[1], dpWhen(r.t), r.vt.dc, rz ? 'vùng ' + rz.ten : 'ngoài các vùng'].filter(Boolean).join(' · ')) + '</small>' +
+          (r.tt === 'cho' ? '<div class="a"><button type="button" class="btn btn-success btn-sm" data-bda="donxl" data-id="' + esc(r.id) + '"><i class="fa-solid fa-check"></i> Đã xử lý</button>' +
+            '<a class="btn btn-secondary btn-sm" href="' + esc(MAPC.dirUrl(r.vt.lat, r.vt.lng)) + '" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Chỉ đường</a></div>' : '') + '</div>';
+      }).join('') + '</div>';
+      bdaDongPop();
+      BDA.pop = BDA.L.popup({ maxWidth:320, minWidth:240, autoPanPadding:[30, 30], className:'bda-popw' }).setLatLng(ll).setContent(h).openOn(BDA.map);
+    }
+    async function bdaDonXl(id){ bdaDongPop(); await dpAct([id], 'xong'); bdaDonVe(false); }
+
+    /* ---------- vẽ tay: giữ chuột / ngón tay rê theo ranh giới, thả ra là khép vùng ---------- */
+    function bdaTay(el){
+      let ve = null;
+      const toPt = ev => { const r = el.getBoundingClientRect(); return BDA.L.point(ev.clientX - r.left, ev.clientY - r.top); };
+      el.addEventListener('pointerdown', ev => {
+        const e = BDA.ed;
+        if (!e || e.mode !== 've' || !e.tay || ev.button > 0 || ev.target.closest('.leaflet-control, .leaflet-marker-icon, .bda-tl, .bda-tr, .bda-draw, .bda-seg')) return;
+        ev.preventDefault(); ev.stopPropagation();
+        try{ el.setPointerCapture(ev.pointerId); }catch(x){}
+        ve = { id:ev.pointerId, pts:[toPt(ev)], line:BDA.L.polyline([], { color:e.mau, weight:3.5, interactive:false }).addTo(BDA.eg) };
+      }, true);
+      el.addEventListener('pointermove', ev => {
+        if (!ve || ev.pointerId !== ve.id) return;
+        const p = toPt(ev), last = ve.pts[ve.pts.length - 1];
+        if (p.distanceTo(last) < 3) return;
+        ve.pts.push(p);
+        ve.line.setLatLngs(ve.pts.map(q => BDA.map.containerPointToLatLng(q)));
+      }, true);
+      const xong = ev => {
+        if (!ve || (ev && ev.pointerId !== ve.id)) return;
+        const net = ve; ve = null;
+        BDA.eg.removeLayer(net.line);
+        const e = BDA.ed; if (!e) return;
+        if (net.pts.length < 6) return;   // chạm nhẹ: sự kiện click của bản đồ sẽ thêm 1 góc
+        const gon = MAPC.simplify(net.pts.map(q => [q.x, q.y]), 5).map(q => BDA.map.containerPointToLatLng(BDA.L.point(q[0], q[1])));
+        bdaEdLuuHist();
+        gon.forEach(ll => { const h = bdaHut(ll); const lp = e.pts[e.pts.length - 1]; if (!lp || lp[0] !== h[0] || lp[1] !== h[1]) e.pts.push(h); });
+        const dau = BDA.map.latLngToContainerPoint(e.pts[0]), cuoi = BDA.map.latLngToContainerPoint(e.pts[e.pts.length - 1]);
+        if (e.pts.length > 3 && dau.distanceTo(cuoi) < 14) e.pts.pop();
+        if (e.pts.length >= 3){ bdaKhep(); toast('Đã khép vùng ' + e.pts.length + ' góc — kéo góc để chỉnh, hoặc “Cắt phần chồng” để khít vùng bên cạnh', 4500); }
+        else bdaEdVe();
+      };
+      el.addEventListener('pointerup', xong, true);
+      el.addEventListener('pointercancel', xong, true);
+    }
+    function bdaCheDo(tay){
+      const e = BDA.ed; if (!e) return;
+      e.tay = !!tay;
+      $('bda-mapw').classList.toggle('lasso', e.mode === 've' && e.tay);
+      if (e.mode === 've' && e.tay) BDA.map.dragging.disable(); else BDA.map.dragging.enable();
+      bdaEdBanner();
+    }
+
+    /* ---------- cắt phần chồng lên vùng khác ---------- */
+    async function bdaCat(){
+      const e = BDA.ed; if (!e || e.pts.length < 3) return;
+      const khac = BDA.zones.filter(z => z.id !== e.id && z.pts.length >= 3);
+      if (!khac.length){ toast('Chưa có vùng nào khác để cắt'); return; }
+      try{
+        const r = await MAPC.truVung(e.pts, khac.map(z => z.pts));
+        if (!r){ toast('Vùng này nằm trọn trong vùng khác — vẽ lại rộng hơn', 4500); return; }
+        let pts = r.pts;
+        const max = (BDA.d.maxDinh || 400) - 5;
+        for (let tol = 0.6; pts.length > max && tol < 20; tol *= 1.6) pts = bdaGon(r.pts, tol);
+        const truoc = MAPC.areaKm2(e.pts), sau = MAPC.areaKm2(pts);
+        if (Math.abs(truoc - sau) < 1e-6 && pts.length === e.pts.length){ toast('Vùng không chồng lên vùng nào'); return; }
+        bdaEdLuuHist(); e.pts = pts; e.sel = -1; bdaEdVe();
+        sfx('done'); toast('Đã cắt phần chồng (bớt ' + MAPC.fmtArea(Math.max(0, truoc - sau)) + ')' + (r.soManh > 1 ? ' · vùng bị chia ' + r.soManh + ' mảnh, giữ mảnh lớn nhất' : '') + ' — kiểm tra rồi Lưu vùng', 5000);
+      }catch(err){ toast('Không cắt được: ' + err.message, 5000); }
+    }
+    // giản lược vùng theo mét (giữ hình dạng, bớt góc)
+    function bdaGon(pts, m){
+      const k = Math.cos(pts[0][0] * Math.PI / 180), q = pts.map(p => [p[1] * 111320 * k, p[0] * 110574]);
+      const s = MAPC.simplify(q.concat([q[0]]), m).slice(0, -1);
+      return s.map(p => [p[1] / 110574, p[0] / (111320 * k)]);
+    }
+
+    /* ---------- lấy ranh giới phường / xã có sẵn (OpenStreetMap — Nominatim) ----------
+       Theo quy định dùng chung của Nominatim: chỉ hỏi khi admin bấm, tối đa 1 lần / giây, nhớ kết quả trong phiên. */
+    const BDA_NOMI = ['https:', '', 'nominatim.openstreetmap.org', 'search'].join(String.fromCharCode(47));
+    const bdaNomiNho = {};
+    async function bdaRanhGioi(){
+      const e = BDA.ed; if (!e) return;
+      const v = await apAsk('<i class="fa-solid fa-map-location-dot" style="color:var(--blue)"></i> Lấy ranh giới có sẵn', 'Nhập tên phường / xã / thôn / khu đô thị kèm quận (VD “Phường Yên Nghĩa, Hà Đông”). Ranh giới lấy từ OpenStreetMap, sau đó chỉnh lại được.', [], '<i class="fa-solid fa-magnifying-glass"></i> Tìm ranh giới', 'btn-primary');
+      if (v === null || !String(v).trim()) return;
+      const q = String(v).trim().slice(0, 120);
+      try{
+        let ds = bdaNomiNho[q];
+        if (!ds){
+          const cho = 1100 - (Date.now() - BDA.nomiAt);
+          if (cho > 0) await new Promise(r => setTimeout(r, cho));
+          BDA.nomiAt = Date.now();
+          toast('Đang tìm ranh giới “' + q + '”…', 2500);
+          const r = await fetch(BDA_NOMI + '?format=jsonv2&polygon_geojson=1&polygon_threshold=0.00002&countrycodes=vn&limit=6&accept-language=vi&q=' + encodeURIComponent(q));
+          if (!r.ok) throw new Error(r.status === 429 ? 'Đang tìm quá nhanh, chờ vài giây rồi thử lại' : 'Máy chủ OpenStreetMap báo lỗi ' + r.status);
+          ds = (await r.json()).filter(x => x.geojson && /Polygon/.test(x.geojson.type));
+          bdaNomiNho[q] = ds;
+        }
+        if (!ds.length){ toast('Không thấy ranh giới “' + q + '” trên OpenStreetMap — thử ghi khác (VD thêm “Phường”, tên quận) hoặc vẽ tay', 6000); return; }
+        BDA.nomi = { ds, i:0 };
+        bdaNomiDung();
+      }catch(err){ toast('Không lấy được ranh giới: ' + err.message, 5000); }
+    }
+    function bdaNomiDung(){
+      const e = BDA.ed, n = BDA.nomi; if (!e || !n) return;
+      const x = n.ds[n.i], g = x.geojson;
+      const rings = g.type === 'Polygon' ? [g.coordinates[0]] : g.coordinates.map(c => c[0]);
+      let pts = rings.map(r => r.map(c => [c[1], c[0]])).sort((a, b) => MAPC.areaKm2(b) - MAPC.areaKm2(a))[0] || [];
+      if (pts.length > 1 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1]) pts.pop();
+      const max = Math.min(300, (BDA.d.maxDinh || 400) - 20);
+      for (let tol = 2; pts.length > max && tol < 200; tol *= 1.5) pts = bdaGon(pts, tol);
+      if (pts.length < 3){ toast('Ranh giới không dùng được'); return; }
+      bdaEdLuuHist();
+      e.pts = pts; e.mode = 'sua'; e.sel = -1;
+      bdaCheDo(false);
+      BDA.map.fitBounds(BDA.L.latLngBounds(pts).pad(0.15), { maxZoom:17 });
+      bdaEdVe();
+      toast('Đã lấy ranh giới: ' + x.display_name.split(',').slice(0, 3).join(',') + ' (' + MAPC.fmtArea(MAPC.areaKm2(pts)) + ')' + (n.ds.length > 1 ? ' — chưa đúng? bấm “Kết quả khác”' : ''), 6000);
+    }
+    function bdaNomiKhac(){ const n = BDA.nomi; if (!n || n.ds.length < 2) return; n.i = (n.i + 1) % n.ds.length; bdaNomiDung(); }
 
     // Khởi tạo tab biên bản (bọc try/catch: nếu lỗi ở đây thì các tab khác vẫn chạy bình thường)
     try{ bbRestore(); bbRefresh(); }
