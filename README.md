@@ -15,12 +15,12 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 ## Cài lần đầu
 
-1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 3.12.3 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
+1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 3.13.0 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
    Giữ nguyên: Thực thi bằng **Tôi**, Ai có quyền truy cập **Bất kỳ ai**.
 2. **GitHub:** repository **Public** (ví dụ `tienich`) → Add file → Upload files → kéo **tất cả tệp trong gói** vào → Commit changes.
 3. **Bật Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, thư mục `/ (root)` → Save.
    Đợi 1–2 phút, địa chỉ trang là `https://<tên-tài-khoản>.github.io/tienich/`.
-4. **Nối 2 bên:** mở tiện ích bằng link Apps Script → **Quản lí bưu tá** → trang **Link & cài đặt** → mục **GitHub** → dán địa chỉ GitHub vào ô **Địa chỉ trang GitHub Pages** → **Lưu**.
+4. **Nối 2 bên:** mở tiện ích bằng link Apps Script → **Quản lí bưu tá** → trang **Cài đặt** → mục **GitHub** → dán địa chỉ GitHub vào ô **Địa chỉ trang GitHub Pages** → **Lưu**.
 5. **Tệp cauhinh.js:** cũng ở mục **GitHub**, bấm **Tải cauhinh.js** → đưa tệp lên repository (Add file → Upload files) → Commit → 1–2 phút sau bấm **Kiểm tra trên GitHub** (báo xanh là xong).
 6. Gửi cho bưu tá link `https://<tên-tài-khoản>.github.io/tienich/dieuphoi.html` (nút **Link & QR cho bưu tá** trên thanh công cụ). Mở link → chọn tên mình (không cần mật khẩu) → dùng.
 
@@ -35,21 +35,28 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 | Trang | Dùng để |
 |---|---|
-| **Điều phối** | Hàng chờ yêu cầu của bưu tá. Chỉ 2 thao tác: **Đã xử lý** và **Từ chối** (bắt buộc ghi lý do, bưu tá thấy lý do). Mọi yêu cầu hiện dạng bảng: mỗi người nhận 1 hàng (tên + mã đoạn 3 → điều đi đâu → số mã → các mã), sao chép riêng mã từng người. Lọc, xem ảnh, xuất Excel; Tổng hợp có bảng **Theo khu vực** |
-| **Lịch làm việc** | Xếp lịch, duyệt đăng ký của bưu tá |
+| **Điều phối** | Hàng chờ yêu cầu của bưu tá. Chỉ 2 thao tác: **Đã xử lý** và **Từ chối** (bắt buộc ghi lý do, bưu tá thấy lý do). Mỗi người nhận 1 hàng (tên + mã đoạn 3 → điều đi đâu → số mã → các mã). Lọc, xem ảnh, xuất Excel; Tổng hợp có bảng **Theo khu vực** |
+| **Bản đồ** | Vẽ ranh giới từng khu vực trên bản đồ (chạm để thêm góc, kéo để chỉnh, góc gần vùng bên cạnh tự hút vào để khít nhau), đổi màu, tô màu theo **khối lượng điều phối hôm nay**, tìm địa chỉ → thuộc vùng nào / ai phụ trách, điểm hay giao nhận (kho, shop, điểm hẹn), vị trí bưu cục, cảnh báo vùng chồng nhau / bưu tá chưa có vùng, **xuất / nhập GeoJSON** |
+| **Lịch làm** | Xếp lịch, duyệt đăng ký của bưu tá |
 | **Biên bản** | Bản sao biên bản bưu tá gửi về |
-| **Người dùng** | Họ tên, vị trí, mã đoạn 3, mã NV, khu vực, tuyến đường của từng người; ai đang dùng app; thêm / sửa / xóa; **Đăng xuất máy**; xuất Excel |
-| **Khu vực** | Khu vực phụ trách do admin phân: tên, mã đoạn 3, các bưu tá phụ trách (1 khu vực nhiều người, 1 người nhiều khu vực); nhắc bưu tá chưa thuộc khu vực nào |
+| **Người dùng** | Chỉ admin thêm người. Họ tên, vị trí, mã đoạn 3, mã NV, khu vực, tuyến; **vai trò & quyền từng người**, **PIN riêng** cho tài khoản quản lý; ai đang dùng app; **Đăng xuất máy**; xuất Excel |
+| **Khu vực** | Tên, mã đoạn 3, các bưu tá phụ trách (1 khu vực nhiều người, 1 người nhiều khu vực); đã vẽ vùng chưa; nhắc bưu tá chưa thuộc khu vực nào |
 | **Thông báo** | Soạn thông báo gửi tới app bưu tá |
-| **Link & cài đặt** | Link + QR cho bưu tá, gợi ý trên app (danh sách tên, điểm đến), bật/tắt chức năng, mẫu biên bản, GitHub, dữ liệu |
+| **Cài đặt** | Link + QR cho bưu tá, gợi ý trên app, bật/tắt chức năng cho mọi người (kể cả Bản đồ), mẫu biên bản, GitHub, dữ liệu |
 
-Bưu tá đăng nhập bằng cách chọn tên (không mật khẩu); tên đó tự có trong sheet **Người dùng** (tự tạo). Đã đăng nhập thì **không sửa được thông tin nào** — vị trí, mã đoạn 3, mã NV, khu vực, tuyến chỉ admin cập nhật. Chọn nhầm tên: bưu tá bấm **Thông tin của tôi → Đăng xuất** rồi chọn lại (hoặc admin mở người đó → **Đăng xuất máy**). Mã đoạn 3 gửi kèm yêu cầu điều phối, đăng ký lịch, biên bản lấy theo hồ sơ này.
+### Phân quyền
 
-Mục **Điều cho ai** trên app:
-- Có hàng lọc **Khu vực** (theo trang Khu vực của admin): bấm khu vực → chỉ hiện bưu tá phụ trách khu vực đó.
-- Danh sách tên chỉ gồm người đang có trong trang **Người dùng** — người đã xóa và tên gõ tay cũ không hiện (chưa có ai trong Người dùng thì dùng danh sách ở Link & cài đặt như cũ).
-- Bấm tên → ô **Điều đi đâu** tự điền **tuyến đường** của người đó (nhập ở trang Người dùng); chưa có tuyến thì điền khu vực. Sửa được.
-- Chọn từ 2 người: hiện **bảng chia** — mỗi người 1 thẻ (điểm đến riêng + các mã của họ). Mã đã nhập trước thuộc người đầu; mã quét / dán sau vào nhóm **Chưa chia**. Bấm mã để chọn → thanh dưới hiện tên từng người → bấm tên để giao. Có **Chia đều**, **Quét cho …** / **Dán mã** ở từng thẻ (mã mới vào thẳng người đó). Còn mã chưa chia hoặc có người chưa có mã thì chưa gửi được (tối đa 10 người / yêu cầu).
+- **Vai trò:** Bưu tá (dùng app) · Trưởng nhóm (+ xử lý điều phối) · Điều phối viên (+ xếp lịch, duyệt đăng ký, xem biên bản) · Quản lý (toàn bộ trang quản lý). Mở **Quyền chi tiết** để bật/tắt riêng từng quyền cho 1 người (VD: tắt *Điều cho nhiều người* hoặc *Bản đồ*).
+- **PIN riêng:** người có quyền quản lý đăng nhập trang admin bằng PIN riêng (4–8 số) admin đặt trong hộp sửa người dùng — chỉ thấy đúng các mục được giao; đầu trang ghi ai đang đăng nhập, nút **Khóa** để đổi người. PIN lưu dạng mã hóa trong Script Properties (admin cũng không xem lại được).
+- **Admin chính** (PIN trong Code.gs, biến `MA_PIN_QUAN_TRI`) có toàn quyền và là người duy nhất đổi được vai trò / quyền / PIN. Chưa đặt PIN trong Code.gs thì ai mở trang admin cũng là admin chính.
+- Máy chủ kiểm tra quyền ở mọi thao tác (không chỉ ẩn nút).
+
+### App bưu tá
+
+- **Đăng nhập:** chọn tên trong danh sách (tìm theo tên / mã đoạn 3), không mật khẩu. **Chỉ admin thêm người** — tên không có trong trang Người dùng thì không đăng nhập được (app nói rõ "nhờ admin thêm"). Chọn nhầm: **Thông tin của tôi → Đăng xuất** (hoặc admin **Đăng xuất máy**).
+- **Gửi nhanh:** bấm Gửi là xong ngay — app gửi nền; mất mạng / tắt app thì lần mở sau tự gửi nốt (không tạo 2 bản). Máy chủ từ chối thì yêu cầu ở mục Đã gửi với nút **Sửa lại**.
+- **Điều cho ai:** nút **Chọn người nhận** mở bảng tìm (tên, mã đoạn 3, tuyến, khu vực), lọc / nhóm theo khu vực, chọn nhiều người; hàng **Gần đây** 1 chạm. Chọn từ 2 người → **bảng chia**: chọn cùng lúc thì mã đã nhập nằm ở **Chưa chia** (có **Chia đều**); trong màn quét có hàng tên — chạm tên rồi quét, mã vào thẳng người đó.
+- **Bản đồ** (hiện khi admin đã vẽ vùng): chạm vùng / tìm địa chỉ / **Vị trí của tôi** → thuộc vùng nào, ai phụ trách → **Điều cho** (tự chọn người nhận, ghi địa chỉ vào ghi chú) · **Chỉ đường** (Google Maps) · nền đường phố / vệ tinh.
 
 **Khu vực:** sheet **Khu vực** tự tạo khi admin thêm khu vực đầu tiên (Quản lí bưu tá → Khu vực, hoặc chọn khu vực ngay trong hộp sửa người dùng). Đổi tên / xóa người dùng thì khu vực tự cập nhật theo.
 
@@ -66,3 +73,6 @@ Mục **Điều cho ai** trên app:
 - Bưu tá mở link trong **Zalo / Messenger** mà camera không chạy: bấm ⋯ → *Mở bằng trình duyệt* (Chrome / Safari). App tự hiện hướng dẫn này.
 - Thêm vào màn hình chính: Android (Chrome) menu ⋮ → *Thêm vào màn hình chính*; iPhone (Safari) nút Chia sẻ → *Thêm vào MH chính*.
 - Báo **"Chưa tải được dữ liệu / Không nối được máy chủ"**: kiểm tra đã triển khai *Phiên bản mới*, quyền truy cập *Bất kỳ ai*, và `cauhinh.js` đúng link (nút *Kiểm tra trên GitHub*).
+- **Bản đồ:** nền bản đồ lấy từ OpenStreetMap (đường phố) và Esri (vệ tinh) — miễn phí, không cần khóa API, trình duyệt tải trực tiếp nên cần mạng. Tìm địa chỉ dùng dịch vụ Maps có sẵn của Apps Script (Google giới hạn khoảng 1.000 lượt/ngày với tài khoản Gmail thường; kết quả được nhớ 6 giờ, khu vực / điểm / người tìm ngay trên máy không tốn lượt). Hết lượt thì vẫn chạm trực tiếp lên bản đồ được. Vùng lưu ở sheet **Khu vực** (cột *Màu*, *Vùng trên bản đồ*), điểm ở sheet **Điểm bản đồ** — nên **Xuất GeoJSON** để sao lưu sau khi vẽ xong.
+- **Vị trí của tôi** trên app: trình duyệt sẽ hỏi quyền vị trí; trong khung Apps Script có thể bị chặn — dùng link GitHub.
+- Lần đầu dán Code.gs bản này, Apps Script có thể hỏi cấp thêm quyền (do dùng dịch vụ Maps để tìm địa chỉ) — bấm cho phép.
