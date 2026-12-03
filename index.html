@@ -150,7 +150,7 @@
       if (!cur && !noBar) bar('setup');
     })();
   </script>
-  <title>Tiện ích công việc - Phiên bản 3.12.2</title>
+  <title>Tiện ích công việc - Phiên bản 3.12.3</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#EEF5FC">
   <link rel="preconnect" href="https://script.google.com">
@@ -1285,10 +1285,15 @@
     .dp-cr-den > i{ color:var(--c); }
     .dp-cr-den b{ color:var(--navy); }
     .dp-cr-no{ color:#B45309; font-weight:700; font-size:12.5px; }
+    .dp-cr-tu{ color:var(--navy); font-weight:600; }
+    .dp-cr-tu > i{ color:var(--c); }
+    .dp-cr-tu small{ color:var(--muted); font-weight:600; }
+    .dp-cr.none .dp-cr-t b{ color:var(--muted-strong); font-weight:700; }
+    .dp-cr-codes.dp-nocode{ font-size:12.5px; color:var(--muted-strong); }
     .dp-cr-n{ display:flex; align-items:center; gap:8px; justify-content:flex-end; font-size:13px; color:var(--muted-strong); white-space:nowrap; }
     .dp-cr-n b{ font-size:16px; color:var(--navy); font-variant-numeric:tabular-nums; }
     .dp-cr-codes{ grid-column:1 / -1; padding-left:42px; }
-    @media (min-width:1100px){
+    @media (min-width:721px){
       .dp-chia-k{ display:grid; grid-template-columns:minmax(200px, 1.1fr) minmax(160px, 1fr) auto; gap:14px; flex:1 1 100%; font-size:11.5px; font-weight:700; color:var(--muted); padding-left:2px; }
       .dp-chia-k span:last-child{ text-align:right; padding-right:44px; }
     }
@@ -1643,7 +1648,7 @@
       <div class="side-foot">
         <button type="button" class="btn btn-secondary side-theme" onclick="openTheme()" title="Tùy chỉnh giao diện"><i class="fa-solid fa-palette"></i><span>Tùy chỉnh giao diện</span></button>
         <div class="support">
-          <div><b>Phiên bản 3.12.2</b></div>
+          <div><b>Phiên bản 3.12.3</b></div>
           <div class="row"><span id="side-mode" class="badge b-ok"><i class="fa-solid fa-circle-check"></i> Apps Script</span></div>
           <div class="row" style="justify-content:flex-start">Tìm nhanh: <kbd>Ctrl</kbd><kbd>K</kbd></div>
         </div>
@@ -1664,7 +1669,7 @@
           <div class="tb-chips">
             <span class="chip"><i class="fa-regular fa-clock" style="color:var(--blue)"></i><span id="clock-text" class="mono">--:--:--</span></span>
             <span class="chip"><span class="dot" id="mode-dot"></span><span id="mode-text">Apps Script</span></span>
-            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 3.12.2</span>
+            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 3.12.3</span>
           </div>
         </div>
 
@@ -2133,9 +2138,7 @@
                   <div class="dp-fx" id="dp-fx">
                     <label class="dp-sel"><span>Trạng thái</span>
                       <select id="dp-f-st" onchange="dpSetF('st', this.value)">
-                        <option value="act" title="Chờ duyệt + Đã duyệt">Cần xử lý</option>
-                        <option value="cho">Chờ duyệt</option>
-                        <option value="duyet">Đã duyệt</option>
+                        <option value="act">Chờ xử lý</option>
                         <option value="xong">Đã xử lý</option>
                         <option value="tuchoi">Từ chối</option>
                         <option value="all">Tất cả</option>
@@ -2193,8 +2196,7 @@
 
               <div class="dp-bulk" id="dp-bulk" hidden>
                 <b id="dp-bulk-t">0 yêu cầu</b>
-                <button type="button" class="btn btn-primary btn-sm" onclick="dpBulk('duyet')"><i class="fa-solid fa-thumbs-up"></i> Duyệt</button>
-                <button type="button" class="btn btn-success btn-sm" onclick="dpBulk('xong')"><i class="fa-solid fa-check-double"></i> Xử lý xong</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="dpBulk('xong')"><i class="fa-solid fa-check-double"></i> Đã xử lý</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="dpBulk('tuchoi')"><i class="fa-solid fa-ban"></i> Từ chối</button>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="dpBulk('copy')"><i class="fa-solid fa-copy"></i> Sao chép mã</button>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="dpBulk('tobb')"><i class="fa-solid fa-file-signature"></i> Đưa vào biên bản</button>
@@ -2394,7 +2396,7 @@
                   <div class="cd-sec-h"><h3>Gợi ý trên app bưu tá</h3></div>
                   <div class="dp-cfg-grid">
                     <div>
-                      <label class="label" for="dp-l-buuta">Danh sách bưu tá <span class="sub">(mỗi dòng 1 tên — thành nút chọn nhanh “Điều cho ai”; người dùng đã đăng ký tự có sẵn)</span></label>
+                      <label class="label" for="dp-l-buuta">Danh sách bưu tá <span class="sub">(chỉ dùng khi trang Người dùng chưa có ai — đã có người dùng thì app chỉ hiện tên trong trang Người dùng, người đã xóa không hiện)</span></label>
                       <textarea id="dp-l-buuta" class="field" rows="5" placeholder="Nguyễn Văn A&#10;Trần Văn B"></textarea>
                     </div>
                     <div>
@@ -2630,7 +2632,7 @@
       <div class="modal-body" style="gap:12px">
         <p class="hint" id="dp-ask-p"></p>
         <div class="dp-reasons" id="dp-ask-quick"></div>
-        <textarea id="dp-ask-in" class="field" rows="3" maxlength="300" placeholder="Lý do (không bắt buộc) — bưu tá sẽ thấy trong mục Yêu cầu của tôi" style="min-height:90px"></textarea>
+        <textarea id="dp-ask-in" class="field" rows="3" maxlength="300" placeholder="Lý do từ chối (bắt buộc) — bưu tá sẽ thấy trong mục Đã gửi" style="min-height:90px"></textarea>
       </div>
       <div class="modal-foot">
         <button onclick="dpAskDone(null)" class="btn btn-secondary">Hủy</button>
@@ -3276,7 +3278,7 @@
     /* ============================================================
        TIỆN ÍCH CHUNG
        ============================================================ */
-    const APP_VERSION = "3.12.2";
+    const APP_VERSION = "3.12.3";
     const HAS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
 
     // Thoát ký tự HTML để mã/tên không phá vỡ giao diện
@@ -5843,11 +5845,11 @@
       dieu: { n:'Điều app', ic:'fa-right-left' },
       phat: { n:'Phát app', ic:'fa-file-circle-plus', sub:'đơn chưa trên app' }
     };
+    // Chỉ 2 thao tác: Đã xử lý / Từ chối (kèm lý do). Bỏ bước "Duyệt" — yêu cầu "Đã duyệt" bản cũ coi như Chờ xử lý.
     const DP_TT = {
-      cho:    { n:'Chờ duyệt', c:'b-warn',    ic:'fa-hourglass-half', o:0 },
-      duyet:  { n:'Đã duyệt',  c:'b-info',    ic:'fa-thumbs-up',      o:1 },
-      xong:   { n:'Đã xử lý',  c:'b-ok',      ic:'fa-circle-check',   o:2 },
-      tuchoi: { n:'Từ chối',   c:'b-err',     ic:'fa-ban',            o:3 }
+      cho:    { n:'Chờ xử lý', c:'b-warn',    ic:'fa-hourglass-half', o:0 },
+      xong:   { n:'Đã xử lý',  c:'b-ok',      ic:'fa-circle-check',   o:1 },
+      tuchoi: { n:'Từ chối',   c:'b-err',     ic:'fa-ban',            o:2 }
     };
     const DP_PIN_KEY = 'tienich_dp_pin', DP_PREF_KEY = 'tienich_dp_pref_v1', DP_SEEN_KEY = 'tienich_dp_seen_v1';
     const DP_F0 = { st:'act', loai:'', app:'', time:'all', who:'', sort:'pri' };
@@ -5856,7 +5858,7 @@
       rows:[], ver:'', lastSync:0, skew:0, timer:null, busy:false, polls:0, keepHours:5, keepDays:0, lastClean:0,
       seen:null, fresh:new Set(), sel:new Set(), open:new Set(), img:{}, imgQ:[], imgBusy:0,
       f:Object.assign({}, DP_F0), view:'list', sub:'dp', notify:true, lb:{ ids:[], i:0, rot:0 }, askRes:null,
-      ng:{ doan:{}, kv:[] }, sv:null   // người nhận (mã đoạn 3, khu vực) + phiên bản Code.gs trên máy chủ
+      ng:{ doan:{}, tuyen:{}, kv:[] }, sv:null   // người nhận (mã đoạn 3, tuyến, khu vực) + phiên bản Code.gs trên máy chủ
     };
     (function(){
       try{
@@ -5942,7 +5944,7 @@
         const full = force === true || DP.polls % 6 === 0;
         const r = await dpCall('dpDongBo', DP.pin, full ? '' : DP.ver);
         if (r.now) DP.skew = r.now - Date.now();
-        if (r.changed){ if (r.ng) DP.ng = { doan:r.ng.doan || {}, kv:r.ng.kv || [] }; dpSvCheck(r.sv); DP.ver = r.ver; dpMerge(r.rows || []); apSyncCounts(r.lichCho, r.bbMoi); }
+        if (r.changed){ if (r.ng) DP.ng = { doan:r.ng.doan || {}, tuyen:r.ng.tuyen || {}, kv:r.ng.kv || [] }; dpSvCheck(r.sv); DP.ver = r.ver; dpMerge(r.rows || []); apSyncCounts(r.lichCho, r.bbMoi); }
         DP.lastSync = Date.now();
         dpSyncUI('ok');
       }catch(err){
@@ -6001,6 +6003,7 @@
         firstEver = !Array.isArray(saved);
         DP.seen = new Set(Array.isArray(saved) ? saved : []);
       }
+      rows.forEach(r => { if (r.tt === 'duyet') r.tt = 'cho'; });   // bỏ bước Duyệt: "Đã duyệt" bản cũ = Chờ xử lý
       const fresh = rows.filter(r => r.tt === 'cho' && !DP.seen.has(r.id));
       rows.forEach(r => { r.ma = Array.isArray(r.ma) ? r.ma : []; r.anh = Array.isArray(r.anh) ? r.anh : []; r.appN = DP_APP[r.app] ? DP_APP[r.app].n : '';
                           r.phan = Array.isArray(r.phan) && r.phan.length > 1 ? r.phan : []; DP.seen.add(r.id); });
@@ -6015,7 +6018,7 @@
     }
     function dpNotify(fresh, first, firstEver){
       const n = fresh.length, n8 = fresh.filter(r => r.loai === 'lay8541').length;
-      const head = firstEver ? 'Đang có ' + n + ' yêu cầu chờ duyệt' : (first ? 'Có ' + n + ' yêu cầu mới từ lúc bạn mở lần trước' : 'Có ' + n + ' yêu cầu điều phối mới');
+      const head = firstEver ? 'Đang có ' + n + ' yêu cầu chờ xử lý' : (first ? 'Có ' + n + ' yêu cầu mới từ lúc bạn mở lần trước' : 'Có ' + n + ' yêu cầu điều phối mới');
       const msg = head + (n8 ? ' · ' + n8 + ' Hàng lấy 8541' : '');
       if (DP.notify && !firstEver) sfx('ping');
       toast(msg);
@@ -6036,7 +6039,7 @@
       }
       if (kind === 'pin'){
         g.innerHTML = '<div class="card dp-gate"><div class="eico"><i class="fa-solid fa-lock"></i></div><h3>Nhập mã PIN quản trị</h3>' +
-          '<p>Phần duyệt điều phối được khóa bằng PIN (đặt trong Code.gs, biến MA_PIN_QUAN_TRI).</p>' +
+          '<p>Phần điều phối được khóa bằng PIN (đặt trong Code.gs, biến MA_PIN_QUAN_TRI).</p>' +
           (msg ? '<div class="err">' + esc(msg) + '</div>' : '') +
           '<form onsubmit="dpUnlock(event)"><input id="dp-pin-in" class="field" type="password" inputmode="text" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="••••••••" ' + (khoa ? 'disabled' : '') + '>' +
           '<label class="check"><input type="checkbox" id="dp-pin-keep" checked> Ghi nhớ trên máy này</label>' +
@@ -6252,7 +6255,7 @@
       const tile = (cls, st, l, ic, k, n, s) => '<button type="button" class="dp-tile ' + cls + on(st, l) + '" onclick="dpTileFilter(\'' + st + '\',\'' + l + '\')" aria-pressed="' + (on(st, l) ? 'true' : 'false') + '"><span class="k"><i class="fa-solid ' + ic + '"></i>' + k + '</span><span class="v"><span class="n">' + fmt(n) + '</span><span class="s">' + s + '</span></span></button>';
       const b8 = by('lay8541'), bl = by('lay'), bp = by('phat');
       $('dp-stats').innerHTML =
-        tile('pall', 'cho', '', 'fa-hourglass-half', 'Chờ duyệt', cho.length, fmt(sum(cho)) + ' mã') +
+        tile('pall', 'act', '', 'fa-hourglass-half', 'Chờ xử lý', cho.length, fmt(sum(cho)) + ' mã') +
         tile('p8541', 'act', 'lay8541', 'fa-stopwatch', 'Hàng lấy 8541', b8.length, fmt(sum(b8)) + ' mã <span class="dp-dl sm ' + dl.c + '" title="' + dl.t + '"><i class="fa-regular fa-clock"></i> ' + dl.s + '</span>') +
         tile('play', 'act', 'lay', 'fa-box-open', 'Hàng lấy', bl.length, fmt(sum(bl)) + ' mã') +
         tile('pphat', 'act', 'phat', 'fa-truck-fast', 'Hàng phát', bp.length, fmt(sum(bp)) + ' mã') +
@@ -6300,7 +6303,6 @@
     function dpCardHTML(r, dup){
       const L = DP_LOAI[r.loai] || DP_LOAI.phat, T = DP_TT[r.tt] || DP_TT.cho;
       const open = DP.open.has(r.id), sel = DP.sel.has(r.id), act = r.tt === 'cho' || r.tt === 'duyet';
-      const shown = open ? r.ma : r.ma.slice(0, 8), more = r.ma.length - shown.length;
       const dupCodes = act ? r.ma.filter(c => (dup[c] || []).length > 1) : [];
       const dupIds = [...new Set([].concat(...dupCodes.map(c => dup[c].filter(x => x !== r.id))))];
       const E = esc, A = DP_APP[r.app];
@@ -6312,39 +6314,40 @@
            (A ? '<span class="dp-app a-' + r.app + '" title="Hình thức bưu tá chọn"><i class="fa-solid ' + A.ic + '"></i> ' + A.n + (A.sub ? ' <small>(' + A.sub + ')</small>' : '') + '</span>' : '') +
            (dupCodes.length ? '<span class="dp-dup"><i class="fa-solid fa-clone"></i> ' + dupCodes.length + ' mã trùng với ' + dupIds.map(x => '#' + E(dpShort(x))).join(', ') + '</span>' : '') + '</div>';
       const doan = dpDoan(r.sdt), nh = r.phan.length > 1;
-      const nd1 = !nh && r.cho ? dpNguoi(r.cho) : null;
       h += '<div class="dp-l2"><span class="who"><i class="fa-solid fa-user"></i> <b>' + E(r.ten) + '</b>' + (doan ? ' · <span title="Mã đoạn 3 của người gửi">Đoạn 3 <b class="mono">' + E(doan) + '</b></span>' : '') + '</span>' +
            '<span><i class="fa-solid fa-barcode"></i> <b>' + fmt(r.so) + '</b> mã</span>' +
-           (r.anh.length ? '<span><i class="fa-regular fa-image"></i> ' + r.anh.length + ' ảnh</span>' : '') +
-           (nh ? '' :
-             (r.cho ? '<span class="dp-to"><i class="fa-solid fa-user-check"></i> Cho: <b>' + E(r.cho) + '</b>' + (nd1 && nd1.doan ? ' <span class="dp-doan" title="Mã đoạn 3 của người nhận">' + E(nd1.doan) + '</span>' : '') + '</span>' : '') +
-             (r.den ? '<span class="dp-to"><i class="fa-solid fa-location-dot"></i> Đi: <b>' + E(r.den) + '</b>' + (dpLaKv(r.den) ? ' <span class="dp-kvtag">khu vực</span>' : '') + '</span>' : '')) + '</div>';
-      if (nh){
-        // điều cho nhiều người: bảng chia — mỗi người 1 hàng: ai (đoạn 3, khu vực) · đi đâu · bao nhiêu mã · mã nào
-        h += '<div class="dp-chia"><div class="dp-chia-h"><i class="fa-solid fa-people-arrows"></i> Chia cho <b>' + r.phan.length + ' người</b> · ' + fmt(r.so) + ' mã' +
-             '<span class="dp-chia-k"><span>Người nhận</span><span>Điều đi đâu</span><span>Số mã</span></span></div>' + r.phan.map((g, gi) => {
-          const gs = open ? g.m : g.m.slice(0, 10), gm = g.m.length - gs.length, nd = dpNguoi(g.c);
-          const sub = [nd.doan ? 'Đoạn 3 ' + nd.doan : '', nd.kv.length ? 'KV ' + nd.kv.join(', ') : ''].filter(Boolean).join(' · ');
-          return '<div class="dp-cr" style="--c:' + DP_MAU[gi % DP_MAU.length] + '">' +
-            '<div class="dp-cr-who"><span class="dp-cr-av">' + E(dpInit(g.c)) + '</span><span class="dp-cr-t"><b>' + E(g.c) + '</b>' + (sub ? '<small>' + E(sub) + '</small>' : '') + '</span></div>' +
-            '<div class="dp-cr-den">' + (g.d ? '<i class="fa-solid fa-location-dot"></i> <b>' + E(g.d) + '</b>' + (dpLaKv(g.d) ? ' <span class="dp-kvtag">khu vực</span>' : '') : '<span class="dp-cr-no"><i class="fa-solid fa-circle-exclamation"></i> Chưa ghi điểm đến</span>') + '</div>' +
-            '<div class="dp-cr-n"><b>' + fmt(g.m.length) + '</b> mã' + (g.m.length ? '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-act="copyg" data-g="' + gi + '" title="Sao chép ' + fmt(g.m.length) + ' mã của ' + E(g.c) + '" aria-label="Sao chép mã của ' + E(g.c) + '"><i class="fa-solid fa-copy"></i></button>' : '') + '</div>' +
-            (gs.length ? '<div class="dp-codes dp-cr-codes">' + gs.map(c => '<button type="button" class="dp-code' + ((dup[c] || []).length > 1 && act ? ' dup' : '') + '" data-act="copy1" data-c="' + E(c) + '" title="Bấm để sao chép">' + E(c) + '</button>').join('') +
-              (gm > 0 ? '<button type="button" class="dp-more" data-act="open">+' + fmt(gm) + ' mã</button>' : '') + '</div>' : '') + '</div>';
+           (r.anh.length ? '<span><i class="fa-regular fa-image"></i> ' + r.anh.length + ' ảnh</span>' : '') + '</div>';
+      // bảng điều phối (mọi yêu cầu): mỗi người nhận 1 hàng — ai · điều đi đâu · bao nhiêu mã, rồi các mã của họ
+      const nhom = nh ? r.phan : [{ c:r.cho, d:r.den, m:r.ma }];
+      if (r.ma.length || r.cho || r.den){
+        const tde = nh ? 'Chia cho <b>' + r.phan.length + ' người</b> · ' + fmt(r.so) + ' mã' : (r.cho ? 'Điều cho <b>1 người</b> · ' + fmt(r.so) + ' mã' : 'Chưa chọn người nhận · ' + fmt(r.so) + ' mã');
+        h += '<div class="dp-chia"><div class="dp-chia-h"><i class="fa-solid fa-people-arrows"></i> ' + tde +
+             '<span class="dp-chia-k"><span>Người nhận</span><span>Điều đi đâu</span><span>Số mã</span></span></div>' + nhom.map((g, gi) => {
+          const lim = open ? g.m.length : (nh ? 10 : 12), gs = g.m.slice(0, lim), gm = g.m.length - gs.length, nd = g.c ? dpNguoi(g.c) : { doan:'', kv:[], tuyen:'' };
+          const den = String(g.d || '').trim();
+          // phụ đề: mã đoạn 3 + tuyến (khi khác điểm đến) — không lặp lại thông tin đã có
+          const sub = [nd.doan ? 'Đoạn 3 ' + nd.doan : '', den && nd.tuyen && dpNorm(nd.tuyen) !== dpNorm(den) ? 'Tuyến ' + nd.tuyen : ''].filter(Boolean).join(' · ');
+          const denH = den ? '<i class="fa-solid fa-location-dot"></i> <b>' + E(den) + '</b>'
+            : (nd.tuyen ? '<span class="dp-cr-tu" title="Bưu tá không ghi điểm đến — đây là tuyến của người nhận"><i class="fa-solid fa-route"></i> ' + E(nd.tuyen) + ' <small>(tuyến)</small></span>'
+              : (g.c ? '<span class="dp-cr-no"><i class="fa-solid fa-circle-exclamation"></i> Chưa ghi điểm đến</span>' : '<span class="nd-muted">—</span>'));
+          const codeBtn = c => '<button type="button" class="dp-code' + ((dup[c] || []).length > 1 && act ? ' dup' : '') + '" data-act="copy1" data-c="' + E(c) + '" title="Bấm để sao chép">' + E(c) + '</button>';
+          return '<div class="dp-cr' + (g.c ? '' : ' none') + '" style="--c:' + (g.c ? DP_MAU[gi % DP_MAU.length] : '#94A3B8') + '">' +
+            '<div class="dp-cr-who"><span class="dp-cr-av">' + (g.c ? E(dpInit(g.c)) : '?') + '</span><span class="dp-cr-t"><b>' + (g.c ? E(g.c) : 'Chưa chọn người nhận') + '</b>' + (sub ? '<small>' + E(sub) + '</small>' : '') + '</span></div>' +
+            '<div class="dp-cr-den">' + denH + '</div>' +
+            '<div class="dp-cr-n"><b>' + fmt(g.m.length) + '</b> mã' + (g.m.length ? '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-act="' + (nh ? 'copyg' : 'copy') + '" data-g="' + gi + '" title="Sao chép ' + fmt(g.m.length) + ' mã' + (g.c ? ' của ' + E(g.c) : '') + '" aria-label="Sao chép mã' + (g.c ? ' của ' + E(g.c) : '') + '"><i class="fa-solid fa-copy"></i></button>' : '') + '</div>' +
+            (gs.length ? '<div class="dp-codes dp-cr-codes">' + gs.map(codeBtn).join('') + (gm > 0 ? '<button type="button" class="dp-more" data-act="open">+' + fmt(gm) + ' mã</button>' : '') + '</div>'
+              : (r.anh.length ? '<div class="dp-cr-codes dp-nocode"><i class="fa-regular fa-image"></i> Bưu tá chỉ gửi ảnh — mở chi tiết để xem ảnh và đọc mã</div>' : '')) + '</div>';
         }).join('') + '</div>';
-      }else if (r.ma.length){
-        h += '<div class="dp-codes">' + shown.map(c => '<button type="button" class="dp-code' + ((dup[c] || []).length > 1 && act ? ' dup' : '') + '" data-act="copy1" data-c="' + E(c) + '" title="Bấm để sao chép">' + E(c) + '</button>').join('') +
-             (more > 0 ? '<button type="button" class="dp-more" data-act="open">+' + fmt(more) + ' mã</button>' : '') + '</div>';
       }else h += '<div class="dp-nocode"><i class="fa-regular fa-image"></i> Bưu tá chỉ gửi ảnh — mở chi tiết để xem ảnh và đọc mã</div>';
       if (r.gc) h += '<div class="dp-gc"><i class="fa-regular fa-note-sticky"></i>' + E(r.gc) + '</div>';
       if (r.gcxl) h += '<div class="dp-xl' + (r.tt === 'tuchoi' ? ' err' : '') + '"><i class="fa-solid fa-reply"></i> ' + E(r.gcxl) + '</div>';
       if (open) h += dpExtraHTML(r, act);
       h += '</div><div class="dp-acts">' +
-        (r.tt === 'cho' ? '<button type="button" class="btn btn-primary btn-sm" data-act="duyet"><i class="fa-solid fa-thumbs-up"></i> Duyệt</button>' : '') +
-        (act ? '<button type="button" class="btn btn-success btn-sm" data-act="xong"><i class="fa-solid fa-check-double"></i> Xử lý xong</button>' : '') +
-        (!act ? '<button type="button" class="btn btn-secondary btn-sm" data-act="cho"><i class="fa-solid fa-rotate-left"></i> Về chờ duyệt</button>' : '') +
+        (act ? '<button type="button" class="btn btn-success btn-sm" data-act="xong"><i class="fa-solid fa-check-double"></i> Đã xử lý</button>' +
+               '<button type="button" class="btn btn-danger btn-sm" data-act="tuchoi"><i class="fa-solid fa-ban"></i> Từ chối</button>' : '') +
+        (!act ? '<button type="button" class="btn btn-secondary btn-sm" data-act="cho"><i class="fa-solid fa-rotate-left"></i> Về chờ xử lý</button>' : '') +
         (r.ma.length ? '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-act="copy" title="Sao chép ' + fmt(r.so) + ' mã" aria-label="Sao chép ' + fmt(r.so) + ' mã"><i class="fa-solid fa-copy"></i></button>' : '') +
-        '<button type="button" class="btn btn-secondary btn-sm btn-icon' + (open ? ' on' : '') + '" data-act="open" title="' + (open ? 'Thu gọn' : 'Chi tiết' + (r.anh.length ? ', ảnh' : '') + ', từ chối, ghi chú') + '" aria-label="' + (open ? 'Thu gọn' : 'Chi tiết') + '" aria-expanded="' + open + '"><i class="fa-solid fa-' + (open ? 'chevron-up' : 'ellipsis') + '"></i></button>' +
+        '<button type="button" class="btn btn-secondary btn-sm btn-icon' + (open ? ' on' : '') + '" data-act="open" title="' + (open ? 'Thu gọn' : 'Chi tiết' + (r.anh.length ? ', ảnh' : '') + ', ghi chú, đưa vào biên bản') + '" aria-label="' + (open ? 'Thu gọn' : 'Chi tiết') + '" aria-expanded="' + open + '"><i class="fa-solid fa-' + (open ? 'chevron-up' : 'ellipsis') + '"></i></button>' +
         '</div></article>';
       return h;
     }
@@ -6356,11 +6359,9 @@
     const dpNorm = s => String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
     // Người nhận: mã đoạn 3 + các khu vực phụ trách (theo trang Người dùng / Khu vực)
     function dpNguoi(ten){
-      const k = dpNorm(ten), D = DP.ng.doan || {};
-      let doan = D[ten] || '';
-      if (!doan) for (const n in D) if (dpNorm(n) === k){ doan = D[n]; break; }
+      const k = dpNorm(ten), tim = M => { M = M || {}; if (M[ten]) return M[ten]; for (const n in M) if (dpNorm(n) === k) return M[n]; return ''; };
       const kv = (DP.ng.kv || []).filter(a => (a.ds || []).some(n => dpNorm(n) === k)).map(a => a.ten);
-      return { doan, kv };
+      return { doan:tim(DP.ng.doan), tuyen:tim(DP.ng.tuyen), kv };
     }
     const dpLaKv = den => !!den && (DP.ng.kv || []).some(a => dpNorm(a.ten) === dpNorm(den));
     // Khu vực của 1 phần việc: điểm đến đúng tên khu vực → khu vực đó; không thì khu vực của người nhận
@@ -6384,8 +6385,6 @@
       if (r.anh.length) h += '<div class="dp-imgs">' + r.anh.map((id, i) => '<button type="button" class="dp-thumb' + (DP.img[id] ? ' ok' : '') + '" data-act="img" data-i="' + i + '" id="dpt-' + esc(id) + '"' + (DP.img[id] ? ' style="background-image:url(' + DP.img[id] + ')"' : '') + ' aria-label="Xem ảnh ' + (i + 1) + '"><span class="ld"><i class="fa-solid fa-spinner fa-spin"></i></span></button>').join('') + '</div>';
       h += '<div class="dp-note"><input class="field" data-note="' + esc(r.id) + '" maxlength="300" placeholder="Ghi chú xử lý (bưu tá sẽ thấy)" value="' + esc(r.gcxl) + '"><button type="button" class="btn btn-secondary btn-sm" data-act="note"><i class="fa-solid fa-floppy-disk"></i> Lưu ghi chú</button></div>';
       h += '<div class="dp-extra-acts">' +
-        (act ? '<button type="button" class="btn btn-danger btn-sm" data-act="tuchoi"><i class="fa-solid fa-ban"></i> Từ chối</button>' : '') +
-        (r.tt === 'duyet' ? '<button type="button" class="btn btn-secondary btn-sm" data-act="cho"><i class="fa-solid fa-rotate-left"></i> Về chờ duyệt</button>' : '') +
         (r.ma.length ? '<button type="button" class="btn btn-secondary btn-sm" data-act="tobb"><i class="fa-solid fa-file-signature"></i> Đưa ' + fmt(r.so) + ' mã vào biên bản</button>' : '') +
         '<button type="button" class="btn btn-secondary btn-sm" data-act="xoa"><i class="fa-solid fa-trash-can"></i> Xóa yêu cầu</button>' +
         '<span class="hint">Gửi lúc ' + esc(new Date(r.t).toLocaleString('vi-VN')) + ' · mã yêu cầu ' + esc(r.id) + '</span></div>';
@@ -6422,7 +6421,7 @@
       // 4. Theo bưu tá gửi
       const g4 = {};
       rows.forEach(r => { (g4[r.ten] = g4[r.ten] || []).push(r); });
-      const t4 = '<table class="dp-tbl"><thead><tr><th>Bưu tá</th><th class="num">Yêu cầu</th><th class="num">Số mã</th><th class="num">Chờ duyệt</th><th class="num">Đã xử lý</th></tr></thead><tbody>' +
+      const t4 = '<table class="dp-tbl"><thead><tr><th>Bưu tá</th><th class="num">Yêu cầu</th><th class="num">Số mã</th><th class="num">Chờ xử lý</th><th class="num">Đã xử lý</th></tr></thead><tbody>' +
         Object.keys(g4).sort((a, b) => g4[b].length - g4[a].length).map(n => '<tr><td class="who">' + esc(n) + '</td><td class="num">' + fmt(g4[n].length) + '</td><td class="num">' + fmt(sum(g4[n])) + '</td><td class="num">' + cell(g4[n].filter(r => r.tt === 'cho').length) + '</td><td class="num">' + cell(g4[n].filter(r => r.tt === 'xong').length) + '</td></tr>').join('') +
         '</tbody></table>';
       box.innerHTML = '<div class="dp-sumgrid">' +
@@ -6510,10 +6509,10 @@
       });
       ids.forEach(id => DP.sel.delete(id));
       dpRender();
-      const label = { duyet:'Đã duyệt', xong:'Đã đánh dấu xử lý xong', tuchoi:'Đã từ chối', cho:'Đã chuyển về chờ duyệt', xoa:'Đã xóa' }[act] || 'Đã lưu';
+      const label = { xong:'Đã đánh dấu đã xử lý', tuchoi:'Đã từ chối', cho:'Đã chuyển về chờ xử lý', xoa:'Đã xóa' }[act] || 'Đã lưu';
       try{
         await dpCall('dpCapNhat', DP.pin, ids, act, note === undefined ? null : note);
-        sfx(act === 'xong' || act === 'duyet' ? 'done' : 'tap');
+        sfx(act === 'xong' ? 'done' : 'tap');
         toast(note !== undefined && act !== 'tuchoi' ? 'Đã lưu ghi chú' : label + ' ' + ids.length + ' yêu cầu');
       }catch(err){
         sfx('err');
@@ -6530,14 +6529,18 @@
     }
     function dpAskReason(ids){
       $('dp-ask-title').innerHTML = '<i class="fa-solid fa-ban" style="color:var(--err)"></i> Từ chối ' + ids.length + ' yêu cầu';
-      $('dp-ask-p').textContent = 'Bưu tá sẽ thấy trạng thái “Từ chối” và lý do bạn nhập.';
+      $('dp-ask-p').textContent = 'Bắt buộc ghi lý do — bưu tá sẽ thấy trạng thái “Từ chối” kèm lý do này.';
       $('dp-ask-in').value = '';
       $('dp-ask-quick').innerHTML = ['Sai phân loại', 'Mã không đúng', 'Đã quá giờ chốt 15h30', 'Trùng yêu cầu khác', 'Liên hệ admin để trao đổi'].map(t => '<button type="button" onclick="$(\'dp-ask-in\').value=this.textContent">' + t + '</button>').join('');
       $('dp-ask').hidden = false;
       setTimeout(() => $('dp-ask-in').focus(), 50);
       DP.askRes = v => { if (v !== null) dpAct(ids, 'tuchoi', String(v).trim()); };
     }
-    function dpAskDone(v){ $('dp-ask').hidden = true; const f = DP.askRes; DP.askRes = null; if (f) f(v); }
+    // Từ chối bắt buộc có lý do (bưu tá thấy lý do trong app)
+    function dpAskDone(v){
+      if (v !== null && !String(v).trim()){ toast('Nhập lý do từ chối (hoặc bấm 1 lý do có sẵn)'); $('dp-ask-in').focus(); return; }
+      $('dp-ask').hidden = true; const f = DP.askRes; DP.askRes = null; if (f) f(v);
+    }
     function dpToBB(codes){
       codes = [...new Set(codes)];
       if (!codes.length) return;
@@ -6697,7 +6700,7 @@
     const AP_DK = { nghi:'Xin nghỉ cả ngày', nghi_s:'Xin nghỉ buổi sáng', nghi_c:'Xin nghỉ buổi chiều', ca_cn:'Đổi sang làm cả ngày', ca_s:'Đổi sang ca sáng', ca_c:'Đổi sang ca chiều' };
     const AP_TT = { cho:{ n:'Chờ duyệt', c:'b-warn' }, duyet:{ n:'Đã duyệt', c:'b-ok' }, tuchoi:{ n:'Từ chối', c:'b-err' } };
     const AP_QUYEN = [
-      { k:'dp',       n:'Điều phối',              d:'Bưu tá gửi mã đơn / ảnh để admin duyệt và điều phối.', ic:'fa-paper-plane' },
+      { k:'dp',       n:'Điều phối',              d:'Bưu tá gửi mã đơn / ảnh để admin xử lý và điều phối.', ic:'fa-paper-plane' },
       { k:'bb',       n:'Tạo biên bản',           d:'Bưu tá quét mã, xuất PDF biên bản trên điện thoại; bản sao gửi về admin.', ic:'fa-file-signature' },
       { k:'lich_dk',  n:'Đăng ký lịch làm',       d:'Bưu tá xin nghỉ / đổi ca — admin duyệt mới vào lịch.', ic:'fa-calendar-plus' },
       { k:'lich_xem', n:'Xem lịch & thông báo lịch', d:'Bưu tá xem lịch tuần đã công bố và nhận thông báo khi công bố lịch.', ic:'fa-calendar-days' }
