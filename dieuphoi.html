@@ -402,6 +402,60 @@
     .den-tip i{ color:var(--c-dp); margin-right:3px; }
     .chip .as{ width:auto; min-width:32px; height:26px; padding:0 7px; border-radius:7px; background:var(--c); color:#fff; font-size:11.5px; font-weight:800; letter-spacing:.03em; }
     .chip .as:active{ background:var(--c); color:#fff; filter:brightness(.88); }
+    .chip .as.q{ background:#fff; color:#64748B; border:1.5px dashed #94A3B8; }
+    .chip.sel{ background:var(--sig-soft); border-color:var(--sig-dk); box-shadow:0 0 0 2px var(--sig-soft); }
+    /* bảng chia nhiều người */
+    .chia-h{ display:flex; align-items:center; gap:10px; padding:2px 2px 0; }
+    .chia-ht{ flex:1; min-width:0; line-height:1.35; }
+    .chia-ht b{ display:block; font-size:15.5px; }
+    .chia-ht small{ display:block; font-size:13px; color:var(--muted); }
+    .chia-h .btn-sm{ flex:none; min-height:40px; padding:0 12px; font-size:14px; }
+    .ng{ position:relative; overflow:hidden; padding:6px 6px 10px 10px; }
+    .ng::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--c, #94A3B8); }
+    .ng-top .lnk{ flex:none; font-size:13px; padding:6px; }
+    .ng-t small em{ font-style:normal; color:#B45309; font-weight:800; }
+    .ng.on{ background:#FFFDF3; }
+    .ng-free{ background:#F8FAFC; border-style:dashed; border-color:#94A3B8; }
+    .ng-free::before{ display:none; }
+    .ng-av.q{ background:#fff; color:#64748B; border:2px dashed #94A3B8; font-size:16px; }
+    .ng-kv{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 6px 0 34px; }
+    .ng-kv button{ min-height:34px; padding:0 11px; border-radius:99px; border:1.5px solid #A7D7C1; background:#F0FBF5; color:#05694A; font-size:13px; font-weight:700; }
+    .ng-codes{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 4px 0 6px; }
+    .mc{ min-height:36px; padding:0 10px; border-radius:9px; border:1.5px solid var(--line); background:#fff; font-family:var(--num); font-size:15px; font-weight:600; letter-spacing:.02em; color:var(--ink); }
+    .mc.on{ background:var(--sig); border-color:var(--sig-dk); color:var(--ink); box-shadow:0 0 0 2px var(--sig-soft); }
+    .mc.more{ font-family:inherit; font-size:13px; font-weight:700; color:var(--c-dp); border-style:dashed; border-color:#A9BFE8; background:#F6F9FF; }
+    .ng-empty{ margin:8px 6px 0; font-size:13px; color:var(--muted); }
+    .ng-acts{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 4px 0 6px; }
+    .ng-acts .btn-sm{ min-height:40px; padding:0 12px; font-size:14px; }
+    .ng-acts .btn-sm i{ color:var(--c); }
+    /* mục 2: mã mới sẽ vào đâu */
+    .giao-ban{ display:flex; align-items:center; gap:10px; margin:0 0 10px; padding:8px 10px; border-radius:12px; background:var(--canvas); border:1px dashed #94A3B8; font-size:13.5px; color:var(--muted); }
+    .giao-ban > i{ color:#64748B; }
+    .giao-ban span:not(.gb-av){ flex:1; min-width:0; }
+    .giao-ban b{ color:var(--ink); }
+    .giao-ban.on{ background:#FFFDF3; border:1.5px solid var(--sig-dk); color:var(--ink); }
+    .giao-ban .gb-av{ flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--c); color:#fff; font-size:11.5px; font-weight:800; }
+    /* lọc người theo khu vực */
+    .kvloc{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:10px 0 0; }
+    .kvl-t{ flex:none; font-size:13px; font-weight:700; color:#05694A; margin-right:2px; }
+    .kvloc button{ flex:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; min-height:36px; padding:0 12px; border-radius:99px; border:1.5px solid #A7D7C1; background:#fff; color:#05694A; font-size:13.5px; font-weight:700; white-space:nowrap; }
+    .kvloc button small{ font-family:var(--num); opacity:.7; margin-left:2px; }
+    .kvloc button.on{ background:#047857; border-color:#047857; color:#fff; }
+    .cho-warn{ margin:8px 0 0; padding:8px 10px; border-radius:10px; background:#FFF4DB; color:#6B4A00; font-size:13px; line-height:1.4; }
+    .cho-warn i{ color:#C27C00; margin-right:4px; }
+    /* thanh giao mã (thay thanh Gửi khi đang chọn mã) */
+    .giaobar{ gap:8px; padding:8px 10px; background:#1B3358; border-top:3px solid var(--sig); }
+    .gb-t{ flex:none; line-height:1.25; padding-right:2px; }
+    .gb-t b{ display:block; font-size:15px; color:var(--sig); white-space:nowrap; }
+    .gb-t small{ display:block; font-size:12px; color:#B7C3D6; }
+    .gb-ps{ flex:1; min-width:0; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+    .gb-ps::-webkit-scrollbar{ display:none; }
+    .gb-p{ flex:none; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:56px; padding:5px 6px; border:0; border-radius:12px; background:rgba(255,255,255,.08); color:#fff; }
+    .gb-p:active{ background:rgba(255,255,255,.18); }
+    .gb-av{ width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--c); color:#fff; font-size:12px; font-weight:800; box-shadow:0 0 0 2px rgba(255,255,255,.85); }
+    .gb-n{ max-width:64px; font-size:11.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .gb-x{ flex:none; width:40px; height:40px; border:0; border-radius:10px; background:rgba(255,255,255,.1); color:#fff; font-size:16px; }
+    .me-out{ margin-top:14px; color:var(--err); border-color:#F3C2C2; }
     .pg-list{ display:grid; gap:4px; margin:8px 0 2px; }
     .pg-list .pg{ display:flex; justify-content:space-between; gap:10px; padding:6px 10px; border-radius:9px; background:var(--canvas); font-size:13.5px; }
     .pg-list .pg .num{ flex:none; font-weight:700; }
@@ -823,6 +877,7 @@
 
         <section class="pn" id="sec-ma">
           <h2><span class="no">2</span> Mã đơn <span class="pill" id="ma-cnt">0</span></h2>
+          <div class="giao-ban" id="giao-ban" hidden></div>
           <button type="button" class="scanbig" id="src-live" onclick="openScan()"><i class="fa-solid fa-barcode"></i><span><b id="src-live-t">Quét mã bằng camera</b><small id="src-live-s">Quét liên tục · bíp khi thêm · báo mã trùng</small></span></button>
           <div class="srcs" id="srcs">
             <label class="src" id="src-cap" for="f-cap"><i class="fa-solid fa-camera"></i> Chụp ảnh</label>
@@ -846,7 +901,7 @@
 
         <section class="pn" id="sec-dp">
           <h2><span class="no">3</span> Điều phối <span class="opt">không bắt buộc</span></h2>
-          <p class="sec-tip">Chọn nhanh bằng nút bên dưới, bấm lại để bỏ. Chọn nhiều người để chia mã cho từng người.</p>
+          <p class="sec-tip">Chọn nhanh bằng nút bên dưới, bấm lại để bỏ. Chọn từ 2 người trở lên để chia mã cho từng người.</p>
           <div class="lbrow"><span class="lb" id="lb-app"><i class="fa-solid fa-mobile-screen-button"></i> Hình thức</span><button type="button" class="lnk" id="app-clr" onclick="setApp('')" hidden><i class="fa-solid fa-xmark"></i> Bỏ chọn</button></div>
           <div class="hts" role="group" aria-labelledby="lb-app">
             <button type="button" class="ht" data-app="dieu" aria-pressed="false" onclick="setApp('dieu')"><span class="hi"><i class="fa-solid fa-right-left"></i></span><span class="tx"><b>Điều app</b><small>Điều đơn trên app</small></span><i class="fa-solid fa-circle-check tick"></i></button>
@@ -854,7 +909,9 @@
           </div>
           <label class="lb" for="f-cho"><i class="fa-solid fa-user-group"></i> Điều cho ai <span class="opt-t">· chọn được nhiều người</span> <span class="pill" id="cho-n" hidden></span></label>
           <div class="fw"><input id="f-cho" class="field" list="dl-cho" placeholder="Chọn tên bên dưới hoặc gõ tên rồi bấm Enter" maxlength="80" autocomplete="off" enterkeyhint="done"><button type="button" class="fx" data-clr="f-cho" aria-label="Xóa chữ đang gõ" hidden><i class="fa-solid fa-xmark"></i></button></div>
+          <div class="kvloc" id="kv-loc" hidden></div>
           <div class="quick" id="q-cho" hidden></div>
+          <p class="cho-warn" id="cho-warn" hidden></p>
           <div class="chia" id="chia" hidden></div>
           <div id="den-one">
             <label class="lb" for="f-den"><i class="fa-solid fa-location-dot"></i> Điều đi đâu</label>
@@ -1006,6 +1063,8 @@
   </div>
 
   <!-- Thanh gửi (điều phối) / xuất (biên bản) -->
+  <!-- Thanh giao mã: hiện khi đang chọn mã ở bảng chia (thay cho thanh Gửi) -->
+  <div class="actbar giaobar" id="giaobar" hidden role="toolbar" aria-label="Giao mã đang chọn"></div>
   <div class="actbar wait" id="sendbar" hidden>
     <div class="ab-info"><b id="sb-t">Chưa đủ thông tin</b><small id="sb-s">Chọn phân loại và thêm mã đơn</small></div>
     <button type="button" class="btn btn-go" id="send-btn" onclick="submitReq()"><i class="fa-solid fa-paper-plane"></i> Gửi</button>
@@ -1036,12 +1095,13 @@
       <h3 id="me-t">Thông tin của tôi <button type="button" class="x" onclick="closeSheet('me')" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button></h3>
       <div class="pf-card" id="me-card"></div>
       <div class="pf-ro" id="me-ro" aria-label="Thông tin do admin cập nhật"></div>
-      <p class="pf-note"><i class="fa-solid fa-lock"></i> Thông tin do admin cập nhật, bạn không sửa được trên app. Cần sửa hoặc chọn nhầm tên, báo admin.</p>
+      <p class="pf-note"><i class="fa-solid fa-lock"></i> Thông tin do admin cập nhật, bạn không sửa được trên app. Chọn nhầm tên thì bấm Đăng xuất rồi chọn lại.</p>
       <div style="margin-top:14px">
         <label class="set"><i class="fa-solid fa-volume-high"></i><span>Âm báo khi quét<small>Bíp khi thêm mã, báo mã trùng</small></span><input type="checkbox" id="me-snd" onchange="setSound(this.checked)"></label>
         <div class="set" id="me-install"><i class="fa-solid fa-mobile-screen"></i><span>Thêm vào màn hình chính<small id="me-install-t"></small></span></div>
-        <div class="set"><i class="fa-solid fa-circle-info"></i><span>Phiên bản 3.12.1<small id="me-mode"></small></span></div>
+        <div class="set"><i class="fa-solid fa-circle-info"></i><span>Phiên bản 3.12.2<small id="me-mode"></small></span></div>
       </div>
+      <button type="button" class="btn btn-line btn-block me-out" id="me-out" onclick="meDangXuat()" hidden><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</button>
     </div>
   </div>
 
@@ -1800,14 +1860,31 @@
       reload(true);
     }
     // admin đăng xuất máy này / xóa người dùng → bỏ tên trên máy, hỏi lại "Bạn là ai?"
-    function meOut(){
+    function meOut(msg){
       if (!APP.me.ten) return;
       closeSheet('me');
       APP.me = { ten:'', viTri:'', maDoan:'', maNv:'', tuyen:'', at:0, sync:true };
       sdel(K.me); renderMe(); bbFillSender(true);
       APP.v = '';
-      toast('Admin đã đăng xuất máy này. Chọn tên của bạn để đăng nhập lại.', 6000);
+      toast(msg || 'Admin đã đăng xuất máy này. Chọn tên của bạn để đăng nhập lại.', 6000);
       needHello();
+    }
+    // Bưu tá tự đăng xuất (chọn nhầm tên, đưa máy cho người khác): máy bỏ tên, hỏi lại "Bạn là ai?"
+    const coTinhNang = k => !APP.loaded || (APP.f || []).indexOf(k) >= 0;
+    async function meDangXuat(){
+      if (!APP.me.ten) return;
+      if (!coTinhNang('dx')){ toast('Máy chủ chưa cập nhật bản mới nên chưa đăng xuất được. Nhờ admin đăng xuất máy ở trang Người dùng.', 6000); return; }
+      if (!(await ask('Đăng xuất ' + APP.me.ten + '?', 'Máy này sẽ bỏ tên đang đăng nhập. Mở app lần sau chọn lại tên của bạn. Yêu cầu đã gửi vẫn giữ nguyên.', 'Đăng xuất'))) return;
+      const b = $('me-out'); b.disabled = true;
+      try{
+        if (HAS_GAS) await runR('ndDangXuatToi', { dev:APP.dev });
+        ND.at = Date.now();
+        meOut('Đã đăng xuất. Chọn tên của bạn để đăng nhập lại.');
+        sfx('done');
+      }catch(e){
+        sfx('bad');
+        toast(notFound(e) ? 'Máy chủ chưa cập nhật bản mới nên chưa đăng xuất được. Nhờ admin đăng xuất máy ở trang Người dùng.' : 'Chưa đăng xuất được: ' + e.message, 6000);
+      }finally{ b.disabled = false; }
     }
     function openMe(){
       renderMeCard(); renderMeRo();
@@ -1816,6 +1893,7 @@
       $('me-install-t').innerHTML = standalone ? 'Đã cài trên máy này' : (APP.prompt ? '<button type="button" class="btn btn-go btn-sm" style="margin-top:6px" onclick="installApp()"><i class="fa-solid fa-download"></i> Cài đặt ngay</button>'
         : (isIOS() ? 'Safari: bấm nút Chia sẻ <i class="fa-solid fa-arrow-up-from-bracket"></i> → “Thêm vào MH chính”' : 'Chrome: bấm menu ⋮ → “Thêm vào màn hình chính”'));
       $('me-mode').textContent = EXT ? 'Bản GitHub · quét camera trực tiếp' : (HAS_GAS ? 'Bản Apps Script' : 'Chế độ xem trước');
+      $('me-out').hidden = !APP.me.ten;
       $('me').hidden = false;
     }
     function renderMeCard(){
@@ -1826,7 +1904,8 @@
     // bảng chỉ xem: thông tin admin cập nhật
     function renderMeRo(){
       const m = APP.me, v = x => x ? esc(x) : '<span class="ro-none">Chưa có</span>';
-      $('me-ro').innerHTML = [['Vị trí', m.viTri], ['Mã đoạn 3', m.maDoan], ['Mã nhân viên', m.maNv], ['Tuyến đường / khu vực', m.tuyen]]
+      const kv = m.ten && typeof kvCua === 'function' ? kvCua(m.ten).map(a => a.ten).join(', ') : '';
+      $('me-ro').innerHTML = [['Vị trí', m.viTri], ['Mã đoạn 3', m.maDoan], ['Mã nhân viên', m.maNv], ['Khu vực phụ trách', kv], ['Tuyến đường', m.tuyen]]
         .map(r => '<div class="ro-r"><span class="ro-k">' + r[0] + '</span><span class="ro-v">' + v(r[1]) + '</span></div>').join('');
     }
     // Gửi tên lên máy chủ khi đăng nhập (gắn máy với hồ sơ trong sheet "Người dùng"). Lỗi mạng → lần tải sau tự gửi lại.
@@ -1961,7 +2040,11 @@
       const c = d.cfg || {};
       APP.cfg = { buuTa:c.buuTa || [], diemDen:c.diemDen || [], thongBao:c.thongBao || '', cutoff:c.cutoff || '15:30', ghLink:c.ghLink || '',
                   quyen:Object.assign({}, QUYEN0, c.quyen || {}), lich:c.lich || { maxOff:2, ahead:14 }, bb:c.bb || null,
-                  keepHours:Number(c.keepHours) || 0, keepDays:Number(c.keepDays) || 0, tuyen:c.tuyen && typeof c.tuyen === 'object' ? c.tuyen : {} };
+                  keepHours:Number(c.keepHours) || 0, keepDays:Number(c.keepDays) || 0, tuyen:c.tuyen && typeof c.tuyen === 'object' ? c.tuyen : {},
+                  kv:kvLoc(c.kv) };
+      // tính năng máy chủ: Code.gs bản 3.12.1 chưa báo nhưng đã có chia nhiều người (nhận ra nhờ "tuyen"); bản cũ hơn → tắt
+      APP.f = Array.isArray(d.f) ? d.f.map(String) : (c.tuyen && typeof c.tuyen === 'object' ? ['phan'] : []);
+      APP.sv = d.sv || '';
       cfgKeep();
       $('v-gate').hidden = true; $('tabbar').hidden = false;
       // thông tin chung
@@ -1987,14 +2070,20 @@
     function cfgKeep(){
       const c = APP.cfg, b = c.bb || {};
       sset(K.cfg, JSON.stringify({ buuTa:c.buuTa.slice(0, 200), diemDen:c.diemDen.slice(0, 100), cutoff:c.cutoff, quyen:c.quyen, lich:c.lich, keepHours:c.keepHours, keepDays:c.keepDays,
-        bb:{ bcCode:b.bcCode || '', bcName:b.bcName || '', place:b.place || '' }, tuyen:c.tuyen || {}, at:Date.now() }));
+        bb:{ bcCode:b.bcCode || '', bcName:b.bcName || '', place:b.place || '' }, tuyen:c.tuyen || {}, kv:c.kv || [], f:APP.f || [], at:Date.now() }));
+    }
+    // khu vực phụ trách (admin phân): [{ ten, ma, ds:[tên bưu tá] }]
+    function kvLoc(x){
+      return Array.isArray(x) ? x.filter(a => a && typeof a.ten === 'string' && a.ten.trim()).slice(0, 100)
+        .map(a => ({ ten:String(a.ten).slice(0, 80), ma:String(a.ma || '').slice(0, 20), ds:Array.isArray(a.ds) ? a.ds.map(String).slice(0, 40) : [] })) : [];
     }
     function cfgWarm(){
       const c = sjson(K.cfg, null);
       if (!c || typeof c !== 'object' || Date.now() - (Number(c.at) || 0) > 30 * 86400000) return false;
       APP.cfg = Object.assign({}, APP.cfg, { buuTa:Array.isArray(c.buuTa) ? c.buuTa : [], diemDen:Array.isArray(c.diemDen) ? c.diemDen : [], cutoff:c.cutoff || '15:30',
         quyen:Object.assign({}, QUYEN0, c.quyen || {}), lich:c.lich || APP.cfg.lich, keepHours:Number(c.keepHours) || 0, keepDays:Number(c.keepDays) || 0,
-        bb:c.bb && c.bb.bcName ? { bcCode:c.bb.bcCode, bcName:c.bb.bcName, place:c.bb.place, mau:[] } : null, tuyen:c.tuyen && typeof c.tuyen === 'object' ? c.tuyen : {} });
+        bb:c.bb && c.bb.bcName ? { bcCode:c.bb.bcCode, bcName:c.bb.bcName, place:c.bb.place, mau:[] } : null, tuyen:c.tuyen && typeof c.tuyen === 'object' ? c.tuyen : {}, kv:kvLoc(c.kv) });
+      if (Array.isArray(c.f)) APP.f = c.f.map(String);
       if (APP.cfg.bb) $('top-bc').textContent = 'Bưu cục ' + APP.cfg.bb.bcName;
       return true;
     }
@@ -2067,7 +2156,7 @@
     // S: trạng thái điều phối (giữ tên cũ)
     const S = { loai:'', app:'', codes:[], imgs:[], mine:[], mineLoaded:false, view:'form', sending:false, decoding:false, imgSeq:0,
                 scanStack:[], newFrom:-1, showAll:false, last:null, upRun:0, qAll:{},
-                nguoi:[], dang:0, giao:{}, denAuto:'' };   // điều cho ai (1 hoặc nhiều người) — xem mục 3
+                nguoi:[], dang:-1, giao:{}, denAuto:'', chon:new Set(), mo:{}, kvLoc:'' };   // điều cho ai (1 hoặc nhiều người) — xem mục 3
 
     /* ---------------- Nháp (giữ lại khi lỡ tải lại trang) ---------------- */
     function saveDraft(){
@@ -2087,7 +2176,7 @@
       if (Array.isArray(d.nguoi)){
         S.nguoi = d.nguoi.filter(x => x && typeof x.ten === 'string' && x.ten.trim()).slice(0, MAX_NGUOI)
                    .map(x => ({ ten:String(x.ten).slice(0, 80), den:String(x.den || '').slice(0, 120), auto:!!x.auto }));
-        S.dang = Math.min(Math.max(0, Number(d.dang) || 0), Math.max(0, S.nguoi.length - 1));
+        S.dang = Number.isInteger(d.dang) && d.dang >= 0 && d.dang < S.nguoi.length ? d.dang : -1;
         S.giao = d.giao && typeof d.giao === 'object' ? d.giao : {};
         $('f-cho').value = d.cho || '';
       }else if (d.cho && !appOf(d.cho)) S.nguoi = [{ ten:String(d.cho).slice(0, 80), den:'', auto:false }];   // nháp bản cũ: 1 người
@@ -2129,9 +2218,9 @@
         if (have.has(c)){ dup++; return; }
         if (S.codes.length >= MAX_MA){ over++; return; }
         have.add(c); S.codes.push(c); added++;
-        if (nhieu()) S.giao[c] = S.nguoi[S.dang].ten;   // điều cho nhiều người: mã mới giao cho người đang chọn
+        giaoMoi(c);   // điều cho nhiều người: mã mới → người đang nhận mã (hoặc "Chưa chia")
       });
-      if (added) S.newFrom = S.codes.length - added;
+      if (added){ S.newFrom = S.codes.length - added; if (nhieu()) renderNguoi(); }
       if (over) toast('Mỗi yêu cầu tối đa ' + MAX_MA + ' mã. Hãy gửi phần còn lại ở yêu cầu khác.', 4000);
       renderCodes(); saveDraft();
       if (added) $('sec-ma').classList.remove('need');
@@ -2139,14 +2228,14 @@
     }
     function removeCode(i){
       if (i < 0 || i >= S.codes.length) return;
-      delete S.giao[S.codes[i]];
+      delete S.giao[S.codes[i]]; S.chon.delete(S.codes[i]);
       S.codes.splice(i, 1); S.newFrom = -1;
-      renderCodes(); saveDraft();
+      renderCodes(); if (nhieu()) renderNguoi(); saveDraft();
     }
     async function clearCodes(){
       if (!S.codes.length) return;
       if (!(await ask('Xóa hết ' + fmt(S.codes.length) + ' mã?', 'Danh sách mã đang nhập sẽ bị xóa khỏi yêu cầu này.', 'Xóa hết'))) return;
-      S.codes = []; S.giao = {}; S.newFrom = -1; renderCodes(); saveDraft();
+      S.codes = []; S.giao = {}; S.chon.clear(); S.newFrom = -1; renderCodes(); renderNguoi(); saveDraft();
     }
     function copyCodes(){
       if (!S.codes.length) return;
@@ -2182,26 +2271,19 @@
       let h = '';
       const nh = nhieu();
       for (let i = 0; i < show; i++){
-        const c = S.codes[i], ai = nh ? nguoiIdx(nguoiCuaMa(c)) : -1;
-        h += '<span class="chip' + (S.newFrom >= 0 && i >= S.newFrom ? ' new' : '') + (nh ? ' has-as' : '') + '"><span class="n">' + (i + 1) + '</span>' +
-             (nh ? '<button type="button" class="as" data-as="' + i + '" style="--c:' + mauNguoi(ai) + '" title="Giao cho ' + esc(S.nguoi[ai].ten) + ' — bấm để đổi người" aria-label="Mã ' + esc(c) + ' giao cho ' + esc(S.nguoi[ai].ten) + ', bấm để đổi người">' + esc(initials(S.nguoi[ai].ten)) + '</button>' : '') +
+        const c = S.codes[i], ai = nh ? nguoiIdx(nguoiCuaMa(c)) : -1, p = ai >= 0 ? S.nguoi[ai] : null, sel = S.chon.has(c);
+        h += '<span class="chip' + (S.newFrom >= 0 && i >= S.newFrom ? ' new' : '') + (nh ? ' has-as' : '') + (sel ? ' sel' : '') + '"><span class="n">' + (i + 1) + '</span>' +
+             (nh ? '<button type="button" class="as' + (p ? '' : ' q') + '" data-as="' + i + '" style="--c:' + mauNguoi(ai) + '" aria-pressed="' + sel + '" title="' + (p ? 'Giao cho ' + esc(p.ten) : 'Chưa chia') + ' — bấm để chọn mã này" aria-label="Mã ' + esc(c) + (p ? ' giao cho ' + esc(p.ten) : ' chưa chia') + ', bấm để chọn">' + (p ? esc(initials(p.ten)) : '?') + '</button>' : '') +
              '<span class="c">' + esc(c) + '</span><button type="button" data-rm="' + i + '" aria-label="Xóa mã ' + esc(c) + '"><i class="fa-solid fa-xmark"></i></button></span>';
       }
       if (n > show) h += '<button type="button" class="lnk" onclick="S.showAll=true;renderCodes()">Xem tất cả ' + fmt(n) + ' mã</button>';
       $('chips').innerHTML = h;
-      renderNguoiDem();
+      renderGiaoBan();
       renderSendbar();
     }
     $('chips').addEventListener('click', e => {
       const a = e.target.closest('button[data-as]');
-      if (a){   // đổi người nhận của 1 mã: lần lượt qua từng người đã chọn
-        const c = S.codes[Number(a.dataset.as)], i = nguoiIdx(nguoiCuaMa(c));
-        if (!c || !nhieu()) return;
-        const p = S.nguoi[(i + 1) % S.nguoi.length];
-        S.giao[c] = p.ten; renderCodes(); saveDraft(); sfx('tap');
-        toast('Mã ' + c + ' → ' + p.ten, 1600);
-        return;
-      }
+      if (a){ const c = S.codes[Number(a.dataset.as)]; if (c && nhieu()) chonMa([c]); return; }   // chọn mã → thanh dưới để giao cho ai
       const b = e.target.closest('button[data-rm]'); if (b) removeCode(Number(b.dataset.rm));
     });
     $('f-paste').addEventListener('input', updPaste);
@@ -2225,15 +2307,15 @@
           if (i >= 0) return { k:'dup', code:c, msg:'Đã có ở vị trí số ' + (i + 1) + ' — bỏ qua' };
           if (S.codes.length >= MAX_MA) return { k:'bad', code:c, msg:'Đã đủ ' + MAX_MA + ' mã cho 1 yêu cầu' };
           S.codes.push(c); S.scanStack.push(c); S.newFrom = S.codes.length - 1;
-          if (nhieu()) S.giao[c] = S.nguoi[S.dang].ten;
+          giaoMoi(c);
           saveDraft();
-          return { k:'ok', code:c, msg:'Đã thêm · mã thứ ' + S.codes.length + (nhieu() ? ' · cho ' + S.nguoi[S.dang].ten : '') };
+          return { k:'ok', code:c, msg:'Đã thêm · mã thứ ' + S.codes.length + (nhieu() ? ' · ' + nhanMoi() : '') };
         },
-        stat:() => ({ n:S.codes.length, sub:(S.loai ? LOAI[S.loai].n + ' · ' : '') + fmt(S.codes.length) + ' mã trong yêu cầu' + (nhieu() ? ' · đang giao cho ' + S.nguoi[S.dang].ten : ''), l:S.scanStack.length ? 'Lần quét này: ' + S.scanStack.length + ' mã' : '', r:'' }),
-        onUndo:() => { const c = S.scanStack.pop(); if (!c) return null; const i = S.codes.lastIndexOf(c); if (i >= 0) S.codes.splice(i, 1); delete S.giao[c]; saveDraft(); return c; },
+        stat:() => ({ n:S.codes.length, sub:(S.loai ? LOAI[S.loai].n + ' · ' : '') + fmt(S.codes.length) + ' mã trong yêu cầu' + (nhieu() ? ' · mã mới: ' + nhanMoi() : ''), l:S.scanStack.length ? 'Lần quét này: ' + S.scanStack.length + ' mã' : '', r:'' }),
+        onUndo:() => { const c = S.scanStack.pop(); if (!c) return null; const i = S.codes.lastIndexOf(c); if (i >= 0) S.codes.splice(i, 1); delete S.giao[c]; S.chon.delete(c); saveDraft(); return c; },
         canUndo:() => S.scanStack.length > 0,
         onClose:() => {
-          renderCodes();
+          renderCodes(); renderNguoi();
           if (S.scanStack.length){ toast('Đã quét thêm ' + fmt(S.scanStack.length) + ' mã'); $('sec-ma').classList.remove('need'); }
           S.scanStack = [];
         }
@@ -2424,17 +2506,21 @@
       $('app-clr').hidden = !S.app;
     }
 
-    // Người nhận: S.nguoi = [{ ten, den, auto }] (auto: điểm đến đang là tuyến tự điền của người đó)
-    //  - 0–1 người: 1 ô "Điều đi đâu"; chọn người → ô này tự hiện tuyến người đó phụ trách
-    //  - từ 2 người: mỗi người 1 điểm đến; mỗi mã giao cho 1 người (S.giao: mã → tên),
-    //    mã mới quét / dán / đọc từ ảnh giao cho người đang chọn (S.dang)
+    // Người nhận: S.nguoi = [{ ten, den, auto }] (auto: điểm đến đang là khu vực / tuyến tự điền của người đó)
+    //  - 0–1 người: 1 ô "Điều đi đâu"; chọn người → tự điền khu vực (admin phân) hoặc tuyến người đó phụ trách
+    //  - từ 2 người: bảng chia — mỗi người 1 nhóm: điểm đến + các mã của họ (S.giao: mã → tên).
+    //    Mã chưa giao nằm ở nhóm "Chưa chia". Chọn mã (S.chon) rồi bấm tên ở thanh dưới để giao; "Chia đều" chia nhanh.
+    //    Mã mới quét / dán: vào người đang nhận mã (S.dang, bấm "Quét cho…" / "Dán mã" ở thẻ người) hoặc "Chưa chia" (S.dang = -1)
     const MAX_NGUOI = 10;
     const MAU_NG = ['#2563EB', '#C2410C', '#0E9F6E', '#9333EA', '#BE185D', '#0E7490', '#A16207', '#4D7C0F', '#B91C1C', '#475569'];
-    const mauNguoi = i => MAU_NG[Math.max(0, i) % MAU_NG.length];
+    const mauNguoi = i => i < 0 ? '#94A3B8' : MAU_NG[i % MAU_NG.length];
     const nhieu = () => S.nguoi.length > 1;
     function nguoiIdx(ten){ const k = norm(ten); return S.nguoi.findIndex(p => norm(p.ten) === k); }
-    function nguoiCuaMa(c){ return nhieu() ? (S.giao[c] && nguoiIdx(S.giao[c]) >= 0 ? S.giao[c] : S.nguoi[0].ten) : ''; }
+    function nguoiCuaMa(c){ if (!nhieu()) return ''; const i = S.giao[c] ? nguoiIdx(S.giao[c]) : -1; return i >= 0 ? S.nguoi[i].ten : ''; }
     function maCua(i){ const p = S.nguoi[i]; return p ? S.codes.filter(c => norm(nguoiCuaMa(c)) === norm(p.ten)) : []; }
+    const chuaChia = () => nhieu() ? S.codes.filter(c => !nguoiCuaMa(c)) : [];
+    function giaoMoi(c){ if (nhieu() && S.nguoi[S.dang]) S.giao[c] = S.nguoi[S.dang].ten; }
+    const nhanMoi = () => S.nguoi[S.dang] ? 'cho ' + S.nguoi[S.dang].ten : 'vào “Chưa chia”';
     // tuyến người đó phụ trách (admin nhập ở trang Người dùng)
     function tuyenCua(ten){
       const t = APP.cfg.tuyen || {}, k = norm(ten);
@@ -2442,7 +2528,15 @@
       for (const n in t) if (norm(n) === k) return t[n];
       return '';
     }
-    // 1 người: "Điều đi đâu" hiện tuyến của người đó (không đè lên điểm đến bưu tá tự gõ)
+    // khu vực người đó phụ trách (admin phân ở trang Khu vực)
+    function kvCua(ten){ const k = norm(ten); return (APP.cfg.kv || []).filter(a => a.ds.some(n => norm(n) === k)); }
+    // điểm đến tự điền: khu vực đang lọc (nếu người đó thuộc) → khu vực đầu tiên → tuyến
+    function denCua(ten){
+      const kk = kvCua(ten);
+      const a = (S.kvLoc && kk.find(x => norm(x.ten) === norm(S.kvLoc))) || kk[0];
+      return a ? { v:a.ten, kv:true } : { v:tuyenCua(ten), kv:false };
+    }
+    // 1 người: "Điều đi đâu" hiện khu vực / tuyến của người đó (không đè lên điểm đến bưu tá tự gõ)
     function denTuDong(route){
       const inp = $('f-den'), cur = inp.value.trim();
       if (!cur || cur === S.denAuto){ inp.value = route || ''; S.denAuto = route || ''; }
@@ -2450,44 +2544,52 @@
     function themNguoi(ten){
       ten = String(ten || '').trim().replace(/\s+/g, ' ').slice(0, 80);
       if (!ten || nguoiIdx(ten) >= 0) return false;
+      if (S.nguoi.length >= 1 && !coTinhNang('phan')){ toast('Máy chủ chưa cập nhật bản mới nên tạm chỉ điều cho 1 người. Báo admin cập nhật Code.gs.', 5000); return false; }
       if (S.nguoi.length >= MAX_NGUOI){ toast('Tối đa ' + MAX_NGUOI + ' người cho 1 yêu cầu'); return false; }
-      const route = tuyenCua(ten);
+      const route = denCua(ten).v;
       if (S.nguoi.length === 1){
-        // 1 → nhiều người: người đầu giữ điểm đến đang có và nhận hết mã đã nhập
+        // 1 → nhiều người: người đầu giữ điểm đến đang có và các mã đã nhập; mã mới vào "Chưa chia"
         const p0 = S.nguoi[0], den = $('f-den').value.trim();
         p0.den = den; p0.auto = !!den && den === S.denAuto;
         S.giao = {}; S.codes.forEach(c => { S.giao[c] = p0.ten; });
+        S.dang = -1; S.chon.clear();
       }
       S.nguoi.push({ ten, den:route, auto:!!route });
       if (S.nguoi.length === 1) denTuDong(route);
-      else S.dang = S.nguoi.length - 1;   // người vừa thêm nhận các mã quét / dán tiếp theo
       return true;
     }
     function boNguoi(i){
       const p = S.nguoi[i]; if (!p) return;
       S.nguoi.splice(i, 1);
-      if (S.dang > i) S.dang--;
-      S.dang = Math.max(0, Math.min(S.dang, S.nguoi.length - 1));
+      if (S.dang === i) S.dang = -1; else if (S.dang > i) S.dang--;
       if (S.nguoi.length > 1){
-        const nhan = S.nguoi[S.dang].ten;   // mã của người bị bỏ → người đang chọn
-        Object.keys(S.giao).forEach(c => { if (norm(S.giao[c]) === norm(p.ten)) S.giao[c] = nhan; });
+        Object.keys(S.giao).forEach(c => { if (norm(S.giao[c]) === norm(p.ten)) delete S.giao[c]; });   // mã của người bị bỏ → "Chưa chia" (không mất)
         return;
       }
-      // còn 0–1 người: quay về 1 ô "Điều đi đâu"
+      // còn 0–1 người: quay về 1 ô "Điều đi đâu", mọi mã của người còn lại
       const q = S.nguoi[0], cur = $('f-den').value.trim();
       if (q){ $('f-den').value = q.den || ''; S.denAuto = q.auto ? q.den : ''; }
       else if (S.denAuto && cur === S.denAuto){ $('f-den').value = ''; S.denAuto = ''; }
-      S.giao = {}; S.dang = 0;
+      S.giao = {}; S.dang = -1; S.chon.clear();
     }
-    // tuyến vừa tải về: người đã chọn mà chưa có điểm đến thì điền tuyến (vd mở lại nháp trước khi tải xong)
+    // khu vực / tuyến vừa tải về: người đã chọn mà chưa có điểm đến thì điền (vd mở lại nháp trước khi tải xong)
     function tuyenBoSung(){
-      if (S.nguoi.length === 1){ if (!$('f-den').value.trim()) denTuDong(tuyenCua(S.nguoi[0].ten)); return; }
-      S.nguoi.forEach(p => { if (!String(p.den || '').trim()){ const r = tuyenCua(p.ten); if (r){ p.den = r; p.auto = true; } } });
+      if (S.nguoi.length === 1){ if (!$('f-den').value.trim()) denTuDong(denCua(S.nguoi[0].ten).v); return; }
+      S.nguoi.forEach(p => { if (!String(p.den || '').trim()){ const r = denCua(p.ten).v; if (r){ p.den = r; p.auto = true; } } });
     }
     function chonNguoi(ten){
       const i = nguoiIdx(ten);
       if (i >= 0) boNguoi(i); else themNguoi(ten);
       renderNguoi(); renderQuick(); renderCodes(); saveDraft(); sfx('tap');
+    }
+
+    /* ----- bảng chia (từ 2 người) ----- */
+    const maChip = c => '<button type="button" class="mc' + (S.chon.has(c) ? ' on' : '') + '" data-mc="' + esc(c) + '" aria-pressed="' + S.chon.has(c) + '">' + esc(c) + '</button>';
+    function maList(list, key){
+      const LIM = 8, mo = S.mo[key] || list.length <= LIM + 2, show = mo ? list : list.slice(0, LIM);
+      return '<div class="ng-codes">' + show.map(maChip).join('') +
+        (list.length > show.length ? '<button type="button" class="mc more" data-mo="' + key + '">+' + fmt(list.length - show.length) + ' mã</button>' : '') +
+        (mo && list.length > LIM + 2 ? '<button type="button" class="mc more" data-mo="' + key + '">Thu gọn</button>' : '') + '</div>';
     }
     function renderNguoi(){
       const m = nhieu(), box = $('chia');
@@ -2495,39 +2597,146 @@
       box.hidden = !m;
       $('cho-n').textContent = S.nguoi.length > 1 ? S.nguoi.length + ' người' : '';
       $('cho-n').hidden = S.nguoi.length < 2;
+      const w = $('cho-warn'), cu = APP.loaded && !coTinhNang('phan') && S.nguoi.length > 0;
+      w.hidden = !cu;
+      if (cu) w.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Máy chủ chưa cập nhật bản mới nên tạm chỉ điều cho 1 người. Báo admin cập nhật Code.gs.';
       denTip();
-      if (!m){ box.innerHTML = ''; return; }
-      box.innerHTML = '<p class="chia-tip"><i class="fa-solid fa-circle-info"></i> Mã mới quét / dán giao cho người đang chọn (viền vàng). Bấm nhãn tên ở từng mã (mục 2) để đổi người.</p>' +
-        S.nguoi.map((p, i) => '<div class="ng' + (i === S.dang ? ' on' : '') + '" style="--c:' + mauNguoi(i) + '">' +
-          '<div class="ng-top"><button type="button" class="ng-h" data-ngon="' + i + '" aria-pressed="' + (i === S.dang) + '"><span class="ng-av">' + esc(initials(p.ten)) + '</span>' +
-            '<span class="ng-t"><b>' + esc(p.ten) + '</b><small data-ngdem="' + i + '"></small></span></button>' +
+      if (!m){ box.innerHTML = ''; S.chon.clear(); renderGiaoBar(); return; }
+      const free = chuaChia(), n = S.codes.length;
+      let h = '<div class="chia-h"><div class="chia-ht"><b>Chia ' + fmt(n) + ' mã cho ' + S.nguoi.length + ' người</b><small>' +
+        (n ? 'Bấm mã để chọn, rồi bấm tên người ở thanh dưới để giao.' : 'Bấm “Quét cho…” ở từng người để quét mã cho người đó.') + '</small></div>' +
+        (n > 1 ? '<button type="button" class="btn btn-line btn-sm" data-chiadeu><i class="fa-solid fa-scale-balanced"></i> Chia đều</button>' : '') + '</div>';
+      if (free.length){
+        h += '<div class="ng ng-free"><div class="ng-top"><span class="ng-av q">?</span><span class="ng-t"><b>Chưa chia · ' + fmt(free.length) + ' mã</b><small>' + (S.dang < 0 ? 'Mã mới quét / dán vào đây' : 'Chọn mã rồi bấm tên người để giao') + '</small></span>' +
+          '<button type="button" class="lnk" data-chonnhom="-1">' + (free.every(c => S.chon.has(c)) ? 'Bỏ chọn' : 'Chọn hết') + '</button></div>' + maList(free, 'free') + '</div>';
+      }
+      h += S.nguoi.map((p, i) => {
+        const ma = maCua(i), on = i === S.dang, kk = kvCua(p.ten), den = String(p.den || '').trim();
+        const kvBtn = kk.filter(a => norm(a.ten) !== norm(den));
+        return '<div class="ng' + (on ? ' on' : '') + '" style="--c:' + mauNguoi(i) + '" data-ng="' + i + '">' +
+          '<div class="ng-top"><button type="button" class="ng-h" data-ngon="' + i + '" aria-pressed="' + on + '" title="' + (on ? 'Đang nhận mã mới — bấm để thôi' : 'Bấm để mã mới quét / dán giao cho người này') + '"><span class="ng-av">' + esc(initials(p.ten)) + '</span>' +
+            '<span class="ng-t"><b>' + esc(p.ten) + '</b><small>' + fmt(ma.length) + ' mã' + (on ? ' · <em>Đang nhận mã mới</em>' : '') + '</small></span></button>' +
+            (ma.length ? '<button type="button" class="lnk" data-chonnhom="' + i + '">' + (ma.every(c => S.chon.has(c)) ? 'Bỏ chọn' : 'Chọn hết') + '</button>' : '') +
             '<button type="button" class="ng-x" data-ngx="' + i + '" aria-label="Bỏ ' + esc(p.ten) + '"><i class="fa-solid fa-xmark"></i></button></div>' +
-          '<label class="ng-den"><i class="fa-solid fa-location-dot"></i><input class="field" data-ngden="' + i + '" list="dl-den" maxlength="120" placeholder="Điều đi đâu (bưu cục / khu vực)" value="' + esc(p.den) + '" aria-label="Điều đi đâu cho ' + esc(p.ten) + '"></label>' +
-          '</div>').join('');
-      renderNguoiDem();
+          '<label class="ng-den"><i class="fa-solid fa-location-dot"></i><input class="field" data-ngden="' + i + '" list="dl-den" maxlength="120" placeholder="Điều đi đâu (khu vực / bưu cục)" value="' + esc(p.den) + '" aria-label="Điều đi đâu cho ' + esc(p.ten) + '"></label>' +
+          (kvBtn.length ? '<div class="ng-kv">' + kvBtn.map(a => '<button type="button" data-ngkv="' + i + '" data-v="' + esc(a.ten) + '"><i class="fa-solid fa-map-location-dot"></i> ' + esc(a.ten) + '</button>').join('') + '</div>' : '') +
+          (ma.length ? maList(ma, 'p' + i) : '<p class="ng-empty">Chưa có mã nào — chọn mã ở trên rồi bấm tên người này, hoặc quét cho người này.</p>') +
+          '<div class="ng-acts"><button type="button" class="btn btn-line btn-sm" data-ngscan="' + i + '"><i class="fa-solid fa-barcode"></i> Quét cho ' + esc(tenNgan(p.ten)) + '</button>' +
+            '<button type="button" class="btn btn-line btn-sm" data-ngdan="' + i + '"><i class="fa-solid fa-keyboard"></i> Dán mã</button></div>' +
+          '</div>';
+      }).join('');
+      box.innerHTML = h;
+      renderGiaoBar();
     }
-    // số mã của từng người (cập nhật chữ, không vẽ lại ô đang gõ)
-    function renderNguoiDem(){
-      if (!nhieu()) return;
-      S.nguoi.forEach((p, i) => { const el = document.querySelector('[data-ngdem="' + i + '"]'); if (el) el.textContent = (i === S.dang ? 'Đang nhận mã mới · ' : '') + maCua(i).length + ' mã'; });
-    }
-    // 1 người: ghi rõ điểm đến đang là tuyến tự điền
+    const tenNgan = t => { const p = String(t || '').replace(/[-–(].*$/, '').trim().split(/\s+/); return p.length > 1 ? p.slice(-1)[0] : (p[0] || t); };
+    // số mã của từng người (giữ tên hàm cũ)
+    function renderNguoiDem(){ if (nhieu()) renderNguoi(); }
+    // 1 người: ghi rõ điểm đến đang là khu vực / tuyến tự điền
     function denTip(){
       const el = $('den-tip'), p = S.nguoi.length === 1 ? S.nguoi[0] : null, v = $('f-den').value.trim();
       const on = !!(p && S.denAuto && v === S.denAuto);
       el.hidden = !on;
-      if (on) el.innerHTML = '<i class="fa-solid fa-route"></i> Tuyến phụ trách của <b>' + esc(p.ten) + '</b> · sửa được';
+      if (on) el.innerHTML = denCua(p.ten).kv ? '<i class="fa-solid fa-map-location-dot"></i> Khu vực của <b>' + esc(p.ten) + '</b> (admin phân) · sửa được'
+                                             : '<i class="fa-solid fa-route"></i> Tuyến phụ trách của <b>' + esc(p.ten) + '</b> · sửa được';
     }
+    // chọn / bỏ chọn mã (bấm lại mã đang chọn = bỏ)
+    function chonMa(list, ep){
+      const all = list.every(c => S.chon.has(c));
+      list.forEach(c => { if (all && ep !== true) S.chon.delete(c); else S.chon.add(c); });
+      renderNguoi(); renderCodes(); sfx('tap');
+    }
+    function giaoCho(i){
+      const p = S.nguoi[i], list = [...S.chon].filter(c => S.codes.indexOf(c) >= 0);
+      if (!p || !list.length) return;
+      list.forEach(c => { S.giao[c] = p.ten; });
+      S.chon.clear();
+      renderNguoi(); renderCodes(); saveDraft(); sfx('ok');
+      toast('Đã giao ' + fmt(list.length) + ' mã cho ' + p.ten, 1800);
+    }
+    // Chia đều: còn mã chưa chia → chia phần đó; không còn → chia lại toàn bộ (hỏi trước). Chia theo thứ tự, mỗi người 1 đoạn liền nhau.
+    async function chiaDeu(){
+      if (!nhieu() || !S.codes.length) return;
+      let list = chuaChia();
+      if (!list.length){
+        if (!(await ask('Chia đều lại ' + fmt(S.codes.length) + ' mã?', 'Phần chia hiện tại sẽ được thay bằng chia đều cho ' + S.nguoi.length + ' người theo thứ tự mã.', 'Chia đều'))) return;
+        list = S.codes.slice();
+      }
+      const k = S.nguoi.length, base = Math.floor(list.length / k), du = list.length % k;
+      let at = 0;
+      S.nguoi.forEach((p, i) => { const n = base + (i < du ? 1 : 0); list.slice(at, at + n).forEach(c => { S.giao[c] = p.ten; }); at += n; });
+      S.chon.clear();
+      renderNguoi(); renderCodes(); saveDraft(); sfx('ok');
+      toast('Đã chia đều ' + fmt(list.length) + ' mã cho ' + k + ' người');
+    }
+    // thanh dưới khi đang chọn mã: giao cho ai (thay chỗ thanh Gửi)
+    const giaoBarOn = () => S.chon.size > 0 && nhieu() && APP.tab === 'dp' && S.view === 'form' && !APP.gate;
+    function renderGiaoBar(){
+      const bar = $('giaobar'), n = S.chon.size, show = giaoBarOn();
+      if (show){
+        bar.innerHTML = '<div class="gb-t"><b>Đã chọn ' + fmt(n) + ' mã</b><small>Bấm tên để giao</small></div><div class="gb-ps">' +
+          S.nguoi.map((p, i) => '<button type="button" class="gb-p" data-gb="' + i + '" style="--c:' + mauNguoi(i) + '"><span class="gb-av">' + esc(initials(p.ten)) + '</span><span class="gb-n">' + esc(tenNgan(p.ten)) + '</span></button>').join('') +
+          '</div><button type="button" class="gb-x" data-gbx aria-label="Bỏ chọn"><i class="fa-solid fa-xmark"></i></button>';
+      }
+      renderSendbar();
+    }
+    $('giaobar').addEventListener('click', e => {
+      const p = e.target.closest('[data-gb]'); if (p){ giaoCho(Number(p.dataset.gb)); return; }
+      if (e.target.closest('[data-gbx]')){ S.chon.clear(); renderNguoi(); renderCodes(); }
+    });
+    // banner mục 2: mã mới quét / dán sẽ vào đâu
+    function renderGiaoBan(){
+      const el = $('giao-ban'), m = nhieu();
+      el.hidden = !m;
+      if (!m) return;
+      const p = S.nguoi[S.dang];
+      el.className = 'giao-ban' + (p ? ' on' : '');
+      el.style.setProperty('--c', mauNguoi(p ? S.dang : -1));
+      el.innerHTML = p ? '<span class="gb-av">' + esc(initials(p.ten)) + '</span><span>Mã mới quét / dán sẽ giao cho <b>' + esc(p.ten) + '</b></span><button type="button" class="lnk" data-banxong>Xong</button>'
+                       : '<i class="fa-solid fa-inbox"></i><span>Mã mới quét / dán vào mục <b>Chưa chia</b> (mục 3)</span>';
+    }
+    $('giao-ban').addEventListener('click', e => { if (e.target.closest('[data-banxong]')){ S.dang = -1; renderNguoi(); renderCodes(); saveDraft(); $('sec-dp').scrollIntoView({ behavior:'smooth', block:'start' }); } });
     $('chia').addEventListener('click', e => {
-      const x = e.target.closest('[data-ngx]');
+      const t = e.target;
+      const x = t.closest('[data-ngx]');
       if (x){ boNguoi(Number(x.dataset.ngx)); renderNguoi(); renderQuick(); renderCodes(); saveDraft(); sfx('tap'); return; }
-      const h = e.target.closest('[data-ngon]');
-      if (h){ S.dang = Number(h.dataset.ngon); renderNguoi(); saveDraft(); sfx('tap'); }
+      const mc = t.closest('[data-mc]'); if (mc){ chonMa([mc.dataset.mc]); return; }
+      const mo = t.closest('[data-mo]'); if (mo){ S.mo[mo.dataset.mo] = !S.mo[mo.dataset.mo]; renderNguoi(); return; }
+      const cn = t.closest('[data-chonnhom]');
+      if (cn){ const i = Number(cn.dataset.chonnhom); chonMa(i < 0 ? chuaChia() : maCua(i)); return; }
+      if (t.closest('[data-chiadeu]')){ chiaDeu(); return; }
+      const kv = t.closest('[data-ngkv]');
+      if (kv){ const p = S.nguoi[Number(kv.dataset.ngkv)]; if (p){ p.den = kv.dataset.v; p.auto = false; renderNguoi(); saveDraft(); sfx('tap'); } return; }
+      const sc = t.closest('[data-ngscan]');
+      if (sc){ S.dang = Number(sc.dataset.ngscan); renderNguoi(); renderCodes(); saveDraft(); openScan(); return; }
+      const dn = t.closest('[data-ngdan]');
+      if (dn){
+        S.dang = Number(dn.dataset.ngdan); renderNguoi(); renderCodes(); saveDraft();
+        $('sec-ma').scrollIntoView({ behavior:'smooth', block:'start' }); setTimeout(() => $('f-paste').focus(), 350);
+        return;
+      }
+      const h = t.closest('[data-ngon]');
+      if (h){ const i = Number(h.dataset.ngon); S.dang = S.dang === i ? -1 : i; renderNguoi(); renderCodes(); saveDraft(); sfx('tap'); }
     });
     $('chia').addEventListener('input', e => {
       const inp = e.target.closest('[data-ngden]'); if (!inp) return;
       const p = S.nguoi[Number(inp.dataset.ngden)]; if (!p) return;
       p.den = inp.value; p.auto = false; saveDraft();
+    });
+
+    /* ----- lọc người theo khu vực (admin phân) ----- */
+    function renderKvLoc(){
+      const kv = APP.cfg.kv || [], box = $('kv-loc');
+      if (S.kvLoc && !kv.some(a => norm(a.ten) === norm(S.kvLoc))) S.kvLoc = '';
+      box.hidden = !kv.length;
+      if (!kv.length){ box.innerHTML = ''; return; }
+      box.innerHTML = '<span class="kvl-t"><i class="fa-solid fa-map-location-dot"></i> Khu vực</span>' +
+        '<button type="button" class="' + (!S.kvLoc ? 'on' : '') + '" data-kvl="">Tất cả</button>' +
+        kv.map(a => '<button type="button" class="' + (norm(a.ten) === norm(S.kvLoc) ? 'on' : '') + '" data-kvl="' + esc(a.ten) + '">' + esc(a.ten) + ' <small>' + a.ds.length + '</small></button>').join('');
+    }
+    $('kv-loc').addEventListener('click', e => {
+      const b = e.target.closest('[data-kvl]'); if (!b) return;
+      S.kvLoc = norm(b.dataset.kvl) === norm(S.kvLoc) ? '' : b.dataset.kvl;
+      renderQuick(); sfx('tap');
     });
 
     function recents(){ const r = sjson(K.recent, {}) || {}; return { cho:r.cho || [], den:r.den || [], gc:r.gc || [] }; }
@@ -2539,9 +2748,15 @@
       sset(K.recent, JSON.stringify(r));
     }
     function quickList(kind){
-      const base = kind === 'cho' ? APP.cfg.buuTa : kind === 'den' ? APP.cfg.diemDen : [], seen = new Set(), out = [];
+      let base = kind === 'cho' ? APP.cfg.buuTa : kind === 'den' ? (APP.cfg.kv || []).map(a => a.ten).concat(APP.cfg.diemDen || []) : [];
+      const seen = new Set(), out = [];
       const sau = kind === 'cho' ? S.nguoi.map(p => p.ten) : [];   // tên tự gõ đang chọn cũng có nút (giữ nguyên thứ tự các nút khác)
-      recents()[kind].concat(base || [], sau).forEach(v => {
+      let gan = recents()[kind];
+      if (kind === 'cho' && S.kvLoc){   // đang lọc khu vực: chỉ người phụ trách khu vực đó (+ người đang chọn)
+        const a = (APP.cfg.kv || []).find(x => norm(x.ten) === norm(S.kvLoc));
+        base = a ? a.ds : []; gan = [];
+      }
+      gan.concat(base || [], sau).forEach(v => {
         const k = String(v || '').toLowerCase();
         if (!v || seen.has(k)) return;
         if (kind === 'cho' && appOf(v)) return;   // "Điều app" / "Phát app" đã có ô Hình thức riêng
@@ -2554,7 +2769,7 @@
       ['cho','den','gc'].forEach(kind => {
         const list = quickList(kind), inp = $('f-' + kind), cur = inp.value.trim().toLowerCase();
         const isOn = kind === 'cho' ? (v => nguoiIdx(v) >= 0) : (v => v.toLowerCase() === cur);
-        const lim = S.qAll[kind] ? list.length : Q_LIM[kind];
+        const lim = S.qAll[kind] || (kind === 'cho' && S.kvLoc) ? list.length : Q_LIM[kind];
         const sel = list.filter(isOn);   // mục đang chọn luôn hiện
         let show = list.slice(0, lim);
         sel.forEach(v => { if (show.indexOf(v) < 0) show.push(v); });
@@ -2571,6 +2786,7 @@
         if (kind !== 'gc') $('dl-' + kind).innerHTML = list.map(v => '<option value="' + esc(v) + '">').join('');
         const x = document.querySelector('[data-clr="f-' + kind + '"]'); if (x) x.hidden = !inp.value;
       });
+      renderKvLoc();
       denTip();
     }
     ['q-cho','q-den','q-gc'].forEach(id => $(id).addEventListener('click', e => {
@@ -2612,11 +2828,17 @@
       const m = [];
       if (!S.loai) m.push({ sec:'sec-loai', t:'chọn phân loại hàng' });
       if (!S.codes.length && !S.imgs.length && !tokens($('f-paste').value).length) m.push({ sec:'sec-ma', t:'thêm mã đơn hoặc ảnh' });
+      if (nhieu() && S.codes.length){
+        const free = chuaChia().length, thieu = S.nguoi.filter((p, i) => !maCua(i).length);
+        if (free) m.push({ sec:'sec-dp', t:'giao ' + fmt(free) + ' mã chưa chia' });
+        if (thieu.length) m.push({ sec:'sec-dp', t:'giao mã cho ' + thieu.map(p => tenNgan(p.ten)).join(', ') });
+      }
       return m;
     }
     function renderSendbar(){
-      const bar = $('sendbar'), m = missing(), btn = $('send-btn');
-      bar.hidden = APP.tab !== 'dp' || S.view !== 'form' || !!APP.gate;
+      const bar = $('sendbar'), m = missing(), btn = $('send-btn'), gb = giaoBarOn();
+      $('giaobar').hidden = !gb;
+      bar.hidden = APP.tab !== 'dp' || S.view !== 'form' || !!APP.gate || gb;
       bar.classList.toggle('wait', !!m.length || S.sending || S.decoding);
       btn.disabled = S.sending;
       if (S.sending){ $('sb-t').textContent = 'Đang gửi...'; $('sb-s').textContent = 'Vui lòng chờ'; return; }
@@ -2647,24 +2869,16 @@
         sec.scrollIntoView({ behavior:'smooth', block:'center' });
         sec.classList.remove('shake'); void sec.offsetWidth; sec.classList.add('shake');
         sfx('bad'); vib(120);
-        toast('Vui lòng ' + m[0].t);
+        toast('Vui lòng ' + m[0].t + (m[0].sec === 'sec-dp' ? ' — chọn mã rồi bấm tên người, hoặc bấm “Chia đều”' : ''), m[0].sec === 'sec-dp' ? 5000 : undefined);
         return;
       }
       if (S.decoding){ toast('Đang đọc mã trong ảnh, chờ vài giây rồi gửi nhé.'); return; }
       if (!HAS_GAS){ toast('Trang chưa nối máy chủ nên chưa gửi được.'); return; }
       // tên / "Điều app" còn gõ dở trong ô Điều cho ai → tính luôn
       choGo();
-      // điều cho nhiều người: ai cũng phải có ít nhất 1 mã (yêu cầu chỉ có ảnh thì không chia mã)
+      // điều cho nhiều người: mọi mã đã giao, ai cũng có ít nhất 1 mã (đã kiểm ở missing); yêu cầu chỉ có ảnh thì không chia mã
       let phan = null;
-      if (nhieu()){
-        const thieu = S.codes.length ? S.nguoi.filter((p, i) => !maCua(i).length) : [];
-        if (thieu.length){
-          $('sec-dp').scrollIntoView({ behavior:'smooth', block:'center' });
-          sfx('bad'); toast('Chưa giao mã nào cho ' + thieu.map(p => p.ten).join(', ') + '. Chọn người đó (viền vàng) rồi quét / dán mã, hoặc bấm nhãn tên ở mã để đổi người.', 6000);
-          return;
-        }
-        phan = S.nguoi.map((p, i) => ({ cho:p.ten, den:String(p.den || '').trim(), ma:maCua(i) }));
-      }
+      if (nhieu()) phan = S.nguoi.map((p, i) => ({ cho:p.ten, den:String(p.den || '').trim(), ma:maCua(i) }));
       S.sending = true; renderSendbar();
       const attach = $('f-attach').checked ? S.imgs.slice() : [];
       // mã chống gửi trùng theo nội dung: bấm gửi lại đúng yêu cầu đó (sau lỗi mạng) không tạo 2 bản
@@ -2690,7 +2904,7 @@
         S.last = { id:res.id, loai:payload.loai, app:payload.app, so:res.so, anh:res.anh, cho:payload.cho, den:payload.den, gc:payload.gc, t:res.t, phan };
         S.imgs.forEach(x => URL.revokeObjectURL(x.url));
         S.codes = []; S.imgs = []; S.newFrom = -1; S.showAll = false; S.app = ''; S.qAll = {};
-        S.nguoi = []; S.giao = {}; S.dang = 0; S.denAuto = '';
+        S.nguoi = []; S.giao = {}; S.dang = -1; S.denAuto = ''; S.chon.clear(); S.mo = {};
         $('f-cho').value = ''; $('f-den').value = ''; $('f-gc').value = ''; $('bad-note').hidden = true;
         renderCodes(); renderImgs(); renderApp(); renderNguoi(); renderQuick(); saveDraft();
         sfx('done'); vib([60, 40, 120]);

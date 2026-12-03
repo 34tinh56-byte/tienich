@@ -150,7 +150,7 @@
       if (!cur && !noBar) bar('setup');
     })();
   </script>
-  <title>Tiện ích công việc - Phiên bản 3.12.1</title>
+  <title>Tiện ích công việc - Phiên bản 3.12.2</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#EEF5FC">
   <link rel="preconnect" href="https://script.google.com">
@@ -1259,6 +1259,80 @@
       .cd-nav{ flex-direction:row; overflow-x:auto; scrollbar-width:none; padding:6px; }
       .cd-nav::-webkit-scrollbar{ display:none; }
     }
+    /* ---- Code.gs trên máy chủ khác bản trang ---- */
+    .dp-svw{ display:flex; gap:12px; align-items:flex-start; margin:0 0 12px; padding:12px 14px; border-radius:var(--r-sm); background:#FFF4DB; border:1px solid #F3C66B; color:#6B4A00; font-size:13px; line-height:1.45; }
+    .dp-svw > i{ font-size:18px; color:#C27C00; margin-top:2px; }
+    .dp-svw b{ display:block; font-size:14px; color:#5A3D00; }
+    /* ---- thẻ yêu cầu: người nhận ---- */
+    .dp-to b{ color:var(--navy); }
+    .dp-doan{ display:inline-block; font-family:var(--mono); font-size:11.5px; font-weight:800; padding:1px 6px; border-radius:6px; background:#EAF0F8; color:var(--navy); }
+    .dp-kvtag{ display:inline-block; font-size:10.5px; font-weight:800; padding:1px 6px; border-radius:99px; background:#E3F4EC; color:#05694A; vertical-align:1px; }
+    /* bảng chia: mỗi người 1 hàng — ai · đi đâu · bao nhiêu mã, rồi mã của họ */
+    .dp-chia{ border:1px solid #D3DFEC; border-radius:12px; overflow:hidden; background:#fff; }
+    .dp-chia-h{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 12px; background:#F1F5FA; font-size:13px; color:var(--muted-strong); border-bottom:1px solid #D3DFEC; }
+    .dp-chia-h > i{ color:var(--blue); }
+    .dp-chia-h b{ color:var(--navy); }
+    .dp-chia-k{ display:none; }
+    .dp-cr{ display:grid; grid-template-columns:minmax(200px, 1.1fr) minmax(160px, 1fr) auto; gap:6px 14px; align-items:center; padding:9px 12px 10px 14px; border-top:1px solid #E7EEF7; position:relative; }
+    .dp-chia-h + .dp-cr{ border-top:0; }
+    .dp-cr::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c); }
+    .dp-cr-who{ display:flex; align-items:center; gap:10px; min-width:0; }
+    .dp-cr-av{ flex:none; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--c); color:#fff; font-size:12px; font-weight:800; }
+    .dp-cr-t{ min-width:0; line-height:1.25; }
+    .dp-cr-t b{ display:block; color:var(--navy); font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .dp-cr-t small{ display:block; font-size:12px; color:var(--muted-strong); }
+    .dp-cr-den{ font-size:13.5px; color:var(--muted-strong); min-width:0; }
+    .dp-cr-den > i{ color:var(--c); }
+    .dp-cr-den b{ color:var(--navy); }
+    .dp-cr-no{ color:#B45309; font-weight:700; font-size:12.5px; }
+    .dp-cr-n{ display:flex; align-items:center; gap:8px; justify-content:flex-end; font-size:13px; color:var(--muted-strong); white-space:nowrap; }
+    .dp-cr-n b{ font-size:16px; color:var(--navy); font-variant-numeric:tabular-nums; }
+    .dp-cr-codes{ grid-column:1 / -1; padding-left:42px; }
+    @media (min-width:1100px){
+      .dp-chia-k{ display:grid; grid-template-columns:minmax(200px, 1.1fr) minmax(160px, 1fr) auto; gap:14px; flex:1 1 100%; font-size:11.5px; font-weight:700; color:var(--muted); padding-left:2px; }
+      .dp-chia-k span:last-child{ text-align:right; padding-right:44px; }
+    }
+    @media (max-width:720px){
+      .dp-cr{ grid-template-columns:1fr auto; }
+      .dp-cr-den{ grid-column:1 / -1; grid-row:2; padding-left:42px; }
+      .dp-cr-codes{ padding-left:0; }
+    }
+    /* ---- Khu vực ---- */
+    .kv-tag{ display:inline-block; margin:1px 0; font-size:12px; font-weight:700; padding:2px 8px; border-radius:99px; background:#E3F4EC; color:#05694A; white-space:nowrap; }
+    .kv-free{ display:flex; gap:10px; align-items:flex-start; margin:12px 0; padding:10px 12px; border-radius:var(--r-sm); background:#FFF7E6; border:1px solid #F5D9A3; font-size:13px; color:#6B4A00; }
+    .kv-free > i{ margin-top:3px; color:#C27C00; }
+    .kv-fr{ display:inline-block; margin:2px 4px 2px 0; padding:2px 9px; border-radius:99px; border:1px solid #EBC98A; background:#fff; font-size:12.5px; font-weight:700; color:#6B4A00; cursor:pointer; }
+    .kv-fr:hover{ border-color:#C27C00; }
+    .kv-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; margin-top:14px; }
+    .kv-card{ border:1px solid var(--line); border-radius:var(--r-sm); background:#fff; padding:12px 12px 10px; display:flex; flex-direction:column; gap:8px; box-shadow:var(--shadow-sm); }
+    .kv-h{ display:flex; align-items:center; gap:10px; }
+    .kv-ic{ flex:none; width:38px; height:38px; border-radius:11px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg,#10B981,#047857); font-size:15px; }
+    .kv-t{ flex:1; min-width:0; line-height:1.3; }
+    .kv-t b{ display:block; font-size:15px; color:var(--navy); }
+    .kv-t small{ display:block; font-size:12.5px; color:var(--muted-strong); }
+    .kv-warn{ color:#B45309; font-weight:700; font-size:12px; }
+    .kv-ds{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+    .kv-ds li{ display:flex; align-items:center; gap:8px; padding:4px 2px; font-size:13.5px; color:#2A3F5E; border-top:1px dashed #E7EEF7; }
+    .kv-ds li:first-child{ border-top:0; }
+    .kv-n{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .kv-gc{ margin:0; font-size:12.5px; color:var(--muted); }
+    .nd-av.sm{ width:26px; height:26px; font-size:10.5px; }
+    .nd-av.sm.on::after{ width:8px; height:8px; }
+    .nd-kv-q{ display:flex; flex-wrap:wrap; gap:6px; }
+    .nd-kv-q button{ min-height:32px; padding:0 12px; border-radius:99px; border:1px solid var(--line); background:#fff; font-size:13px; font-weight:700; color:var(--muted-strong); }
+    .nd-kv-q button small{ font-family:var(--mono); opacity:.75; }
+    .nd-kv-q button.on{ background:#047857; border-color:#047857; color:#fff; }
+    .kv-pick-h{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+    .kv-pick{ margin-top:8px; max-height:300px; overflow:auto; border:1px solid var(--line); border-radius:12px; display:flex; flex-direction:column; scrollbar-width:thin; }
+    .kv-pick::-webkit-scrollbar{ display:block; width:6px; }
+    .kv-p{ display:flex; align-items:center; gap:10px; width:100%; padding:8px 12px; text-align:left; border-top:1px solid #EEF3F9; background:#fff; }
+    .kv-p:first-child{ border-top:0; }
+    .kv-p:hover{ background:#F6FAFF; }
+    .kv-box{ flex:none; width:22px; height:22px; border-radius:7px; border:2px solid #B6C5D8; display:grid; place-items:center; font-size:12px; color:#fff; }
+    .kv-p.on .kv-box{ background:#047857; border-color:#047857; }
+    .kv-pt{ min-width:0; line-height:1.3; }
+    .kv-pt b{ display:block; font-size:14px; color:var(--navy); }
+    .kv-pt small{ display:block; font-size:12px; color:var(--muted); }
     @media (max-width:900px){ .dp-sumgrid{ grid-template-columns:1fr; } .dp-cfg-grid{ grid-template-columns:1fr; } .nd-form{ grid-template-columns:1fr; } }
     @media (max-width:720px){
       .bt-head{ flex-direction:column; align-items:stretch; padding:4px 4px 0; gap:0; }
@@ -1448,18 +1522,88 @@
     .snd-grid button i{ width:16px; text-align:center; color:var(--blue); }
     .snd-grid button:hover{ background:var(--blue-soft); }
     @media (max-width:640px){ .snd-grid{ grid-template-columns:1fr; } }
+
+    /* =====================================================================
+       Giao diện admin đậm hơn (bản 3.12.2): thanh bên mực đậm, chữ đậm hơn,
+       viền / bóng rõ hơn, biểu tượng tiêu đề thẻ đặc màu. Màu nhấn vẫn theo
+       "Tùy chỉnh giao diện" (--accent-*).
+       ===================================================================== */
+    :root{
+      --bg:#E6EDF6;
+      --text:#0F2A48;
+      --muted:#62778F;
+      --muted-strong:#465C77;
+      --line:#D2DEEC;
+      --ink-side:#0E2340;
+      --ink-side-2:#091830;
+      --shadow:0 1px 2px rgba(12,34,62,.06), 0 10px 28px rgba(12,34,62,.09);
+      --shadow-sm:0 1px 2px rgba(12,34,62,.06), 0 4px 14px rgba(12,34,62,.06);
+    }
+    body{
+      background:
+        radial-gradient(1000px 520px at 0% 0%, rgba(var(--accent-rgb),.16) 0%, transparent 60%),
+        radial-gradient(800px 460px at 100% 0%, rgba(32,184,176,.12) 0%, transparent 58%),
+        var(--bg);
+    }
+    .glass{ background:rgba(255,255,255,.94); border:1px solid var(--line); }
+    .card{ background:#fff; border-color:var(--line); }
+    .card-title{ color:var(--navy); font-weight:800; }
+    .card-title .ti{ background:linear-gradient(135deg,var(--accent-light),var(--accent-deep)); color:var(--on-accent); box-shadow:0 6px 12px -8px rgba(var(--accent-rgb),.9); }
+
+    /* ---- Thanh bên: mực đậm ---- */
+    .sidebar.glass{
+      background:
+        radial-gradient(360px 240px at 0% 0%, rgba(var(--accent-rgb),.5) 0%, transparent 70%),
+        linear-gradient(180deg, var(--ink-side) 0%, var(--ink-side-2) 100%);
+      border:1px solid rgba(255,255,255,.06);
+      box-shadow:0 18px 40px -18px rgba(6,20,40,.65);
+      -webkit-backdrop-filter:none; backdrop-filter:none;
+    }
+    .sidebar .brand{ border-bottom-color:rgba(255,255,255,.1); }
+    .sidebar .logo{ filter:drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+    .sidebar .brand-name{ color:#fff; }
+    .sidebar .brand-slogan{ color:#9DB2CC; }
+    .sidebar .collapse-btn{ background:rgba(255,255,255,.08); color:#C9D7E9; }
+    .sidebar .collapse-btn:hover{ background:rgba(255,255,255,.14); filter:none; }
+    .sidebar .nav-label{ color:#7D93B0; }
+    .sidebar .nav-item{ color:#C6D3E4; }
+    .sidebar .nav-item .ico{ background:rgba(255,255,255,.07); color:#DCE7F5; }
+    .sidebar .nav-item:hover{ background:rgba(255,255,255,.07); color:#fff; }
+    .sidebar .nav-item:hover .ico{ background:rgba(255,255,255,.12); }
+    .sidebar .nav-item.active{
+      color:var(--on-accent);
+      background:linear-gradient(135deg,var(--accent-light) 0%,var(--blue) 55%,var(--accent-dark) 100%);
+      box-shadow:0 10px 24px -10px rgba(var(--accent-rgb),.95), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .sidebar .nav-item.active .ico{ background:rgba(255,255,255,.2); color:var(--on-accent); }
+    .sidebar .nav-item .soon{ background:rgba(255,197,46,.16); color:#FFD877; }
+    .sidebar .side-theme{ background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.12); color:#E6EEF8; }
+    .sidebar .side-theme:hover{ background:rgba(255,255,255,.13); }
+    .sidebar .support{ background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.1); color:#A3B6CD; }
+    .sidebar .support b{ color:#fff; }
+    .sidebar kbd{ background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.16); color:#E6EEF8; }
+    .sidebar :focus-visible{ outline-color:rgba(255,255,255,.6); }
+
+    /* ---- Thanh trên + tab con ---- */
+    .topbar .page-title, .topbar h2{ color:var(--navy); }
+    .bt-tab{ color:#4A607C; }
+    .bt-tab.active{ color:var(--blue-dark); }
+    .bt-tab.active::after{ height:4px; left:8px; right:8px; }
+    .badge{ font-weight:800; }
+    .bt-tab{ padding:10px 9px 13px; gap:6px; }
+    .dp-tbl td.who{ min-width:130px; }
   </style>
 </head>
 <body>
 
-  <!-- Logo: khung quét + kiện hàng có băng dính (nền theo màu chủ đề) -->
+  <!-- Logo admin: tuyến chấm tới ghim khu vực (nền theo màu chủ đề) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="lgBase" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
         <stop offset="0" style="stop-color:var(--accent-light)"/><stop offset="1" style="stop-color:var(--accent-deep)"/>
       </linearGradient>
     </defs>
-    <symbol id="logo-mark" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lgBase)"/><path d="M12 23v-7a4 4 0 0 1 4-4h7M41 12h7a4 4 0 0 1 4 4v7M52 41v7a4 4 0 0 1-4 4h-7M23 52h-7a4 4 0 0 1-4-4v-7" fill="none" stroke="#FFC52E" stroke-width="3.6" stroke-linecap="round"/><path d="M32 16 46.5 23.8 32 31.6 17.5 23.8Z" fill="#FFFFFF"/><path d="M17.5 23.8 32 31.6V48L17.5 40.2Z" fill="#FFFFFF" fill-opacity=".86"/><path d="M46.5 23.8 32 31.6V48L46.5 40.2Z" fill="#FFFFFF" fill-opacity=".62"/><path d="M24.75 19.9 39.25 27.7V44.1" fill="none" stroke="#0B2440" stroke-width="2.6" stroke-linejoin="round" opacity=".8"/></symbol>
+    <symbol id="logo-mark" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lgBase)"/><path d="M15 47.5C21 47.5 22 39 28.5 39S35 45.5 41 45.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0.01 5.4"/><circle cx="15" cy="47.5" r="4.6" fill="#FFFFFF"/><circle cx="15" cy="47.5" r="1.9" style="fill:var(--accent-deep)"/><path d="M43 44.5C43 44.5 31.5 33.6 31.5 25.5A11.5 11.5 0 0 1 54.5 25.5C54.5 33.6 43 44.5 43 44.5Z" style="fill:var(--logo-pin, #FFC52E)"/><circle cx="43" cy="25.5" r="4.4" style="fill:var(--accent-deep)"/></symbol>
   </svg>
 
   <div class="scrim no-print" id="scrim" onclick="toggleDrawer(false)"></div>
@@ -1499,7 +1643,7 @@
       <div class="side-foot">
         <button type="button" class="btn btn-secondary side-theme" onclick="openTheme()" title="Tùy chỉnh giao diện"><i class="fa-solid fa-palette"></i><span>Tùy chỉnh giao diện</span></button>
         <div class="support">
-          <div><b>Phiên bản 3.12.1</b></div>
+          <div><b>Phiên bản 3.12.2</b></div>
           <div class="row"><span id="side-mode" class="badge b-ok"><i class="fa-solid fa-circle-check"></i> Apps Script</span></div>
           <div class="row" style="justify-content:flex-start">Tìm nhanh: <kbd>Ctrl</kbd><kbd>K</kbd></div>
         </div>
@@ -1520,7 +1664,7 @@
           <div class="tb-chips">
             <span class="chip"><i class="fa-regular fa-clock" style="color:var(--blue)"></i><span id="clock-text" class="mono">--:--:--</span></span>
             <span class="chip"><span class="dot" id="mode-dot"></span><span id="mode-text">Apps Script</span></span>
-            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 3.12.1</span>
+            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 3.12.2</span>
           </div>
         </div>
 
@@ -1965,11 +2109,14 @@
               <button type="button" class="bt-tab" data-bt="lich" onclick="btSub('lich')" role="tab" aria-selected="false"><i class="fa-regular fa-calendar-days"></i><span>Lịch làm việc</span><span class="slot-cnt" id="bt-lich-cnt" hidden>0</span></button>
               <button type="button" class="bt-tab" data-bt="bbt" onclick="btSub('bbt')" role="tab" aria-selected="false"><i class="fa-solid fa-file-signature"></i><span>Biên bản</span><span class="slot-cnt" id="bt-bbt-cnt" hidden>0</span></button>
               <button type="button" class="bt-tab" data-bt="nd" onclick="btSub('nd')" role="tab" aria-selected="false"><i class="fa-solid fa-address-book"></i><span>Người dùng</span><span class="slot-cnt mute" id="bt-nd-cnt" hidden>0</span></button>
+              <button type="button" class="bt-tab" data-bt="kv" onclick="btSub('kv')" role="tab" aria-selected="false"><i class="fa-solid fa-map-location-dot"></i><span>Khu vực</span><span class="slot-cnt mute" id="bt-kv-cnt" hidden>0</span></button>
               <button type="button" class="bt-tab" data-bt="tb" onclick="btSub('tb')" role="tab" aria-selected="false"><i class="fa-solid fa-bullhorn"></i><span>Thông báo</span></button>
               <button type="button" class="bt-tab" data-bt="cd" onclick="btSub('cd')" role="tab" aria-selected="false"><i class="fa-solid fa-gear"></i><span>Link &amp; cài đặt</span></button>
             </nav>
             <div class="dp-sync" id="dp-sync" hidden><span class="dot"></span><span id="dp-sync-t">Đang kết nối...</span><button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="dpSync(true)" id="dp-sync-btn" title="Đồng bộ ngay" aria-label="Đồng bộ ngay"><i class="fa-solid fa-rotate"></i></button></div>
           </div>
+          <!-- Code.gs trên máy chủ khác bản trang này (chưa dán / chưa Triển khai phiên bản mới) -->
+          <div class="dp-svw" id="dp-svw" hidden role="status"><i class="fa-solid fa-triangle-exclamation"></i><div><b id="dp-svw-t">Máy chủ đang chạy Code.gs bản cũ</b><span id="dp-svw-s"></span></div></div>
 
           <!-- ============ ĐIỀU PHỐI (chỉ hàng đợi yêu cầu) ============ -->
           <div id="bt-dp" class="bt-pane">
@@ -2151,6 +2298,27 @@
                 </div>
                 <div class="nd-filter" id="nd-filter"></div>
                 <div id="nd-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ KHU VỰC PHỤ TRÁCH ============ -->
+          <div id="bt-kv" class="bt-pane" hidden>
+            <div id="ap-gate-kv"></div>
+            <div id="ap-kv-main" class="bt-pane" hidden>
+              <div class="card nd-card">
+                <div class="nd-head">
+                  <div class="nd-title">
+                    <h3>Khu vực phụ trách</h3>
+                    <span class="hint" id="kv-sum">Mỗi khu vực có thể nhiều bưu tá phụ trách. App bưu tá lọc người theo khu vực và tự điền “Điều đi đâu”.</span>
+                  </div>
+                  <div class="nd-acts">
+                    <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="ndLoad(true)" title="Tải lại" aria-label="Tải lại khu vực"><i class="fa-solid fa-rotate"></i></button>
+                    <button type="button" class="btn btn-primary btn-sm" id="kv-add" onclick="kvEdit('')"><i class="fa-solid fa-plus"></i> Thêm khu vực</button>
+                  </div>
+                </div>
+                <div class="kv-free" id="kv-free" hidden></div>
+                <div id="kv-list"></div>
               </div>
             </div>
           </div>
@@ -2514,7 +2682,8 @@
           <div class="full"><label class="label" for="nd-vt">Vị trí</label><input id="nd-vt" class="field" maxlength="40" autocomplete="off" placeholder="VD: Bưu tá"><div class="nd-vt-q" id="nd-vt-q"></div></div>
           <div><label class="label" for="nd-doan">Mã đoạn 3</label><input id="nd-doan" class="field mono" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="VD: 002"></div>
           <div><label class="label" for="nd-manv">Mã nhân viên</label><input id="nd-manv" class="field mono" maxlength="30" autocomplete="off"></div>
-          <div class="full"><label class="label" for="nd-tuyen">Tuyến đường / khu vực phụ trách</label><input id="nd-tuyen" class="field" maxlength="120" list="nd-tuyen-dl" autocomplete="off" placeholder="VD: Yên Nghĩa – Đồng Mai"></div>
+          <div class="full"><span class="label" id="nd-kv-l">Khu vực phụ trách <span class="sub">(chọn được nhiều)</span></span><div class="nd-kv-q" id="nd-kv-q" role="group" aria-labelledby="nd-kv-l"></div></div>
+          <div class="full"><label class="label" for="nd-tuyen">Tuyến đường <span class="sub">(chi tiết, không bắt buộc)</span></label><input id="nd-tuyen" class="field" maxlength="120" list="nd-tuyen-dl" autocomplete="off" placeholder="VD: Yên Nghĩa – Đồng Mai"></div>
           <div class="full"><label class="label" for="nd-gc">Ghi chú <span class="sub">(chỉ admin thấy)</span></label><textarea id="nd-gc" class="field" rows="2" maxlength="300" style="min-height:72px;height:72px"></textarea></div>
         </div>
         <div class="nd-dev" id="nd-dev" hidden>
@@ -2528,6 +2697,34 @@
         <button type="button" class="btn btn-secondary" id="nd-del" onclick="ndDelete()" style="margin-right:auto" hidden><i class="fa-solid fa-trash-can"></i> Xóa</button>
         <button type="button" class="btn btn-secondary" onclick="ndClose()">Hủy</button>
         <button type="button" class="btn btn-primary" id="nd-save" onclick="ndSave()"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== KHU VỰC: THÊM / SỬA ===================== -->
+  <div id="kv-modal" class="modal-back no-print" hidden role="dialog" aria-modal="true" aria-labelledby="kv-m-t">
+    <div class="modal fade-in" style="max-width:600px">
+      <div class="modal-head">
+        <h3 id="kv-m-t">Thêm khu vực</h3>
+        <button type="button" onclick="kvClose()" class="btn btn-secondary btn-sm btn-icon" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" style="gap:12px">
+        <div class="nd-form">
+          <div class="full"><label class="label" for="kv-ten">Tên khu vực</label><input id="kv-ten" class="field" maxlength="80" autocomplete="off" placeholder="VD: Quang Trung – La Khê"></div>
+          <div><label class="label" for="kv-ma">Mã đoạn 3 <span class="sub">(không bắt buộc)</span></label><input id="kv-ma" class="field mono" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="VD: 002"></div>
+          <div class="full">
+            <div class="kv-pick-h"><span class="label" id="kv-ds-l">Bưu tá phụ trách</span><span class="hint" id="kv-ds-n"></span></div>
+            <input id="kv-q" class="field" type="search" autocomplete="off" placeholder="Tìm tên…" aria-label="Tìm bưu tá">
+            <div class="kv-pick" id="kv-pick" role="group" aria-labelledby="kv-ds-l"></div>
+          </div>
+          <div class="full"><label class="label" for="kv-gc">Ghi chú <span class="sub">(chỉ admin thấy)</span></label><textarea id="kv-gc" class="field" rows="2" maxlength="300" style="min-height:64px;height:64px"></textarea></div>
+        </div>
+        <p class="nd-meta" id="kv-meta"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="kv-del" onclick="kvDelete()" style="margin-right:auto" hidden><i class="fa-solid fa-trash-can"></i> Xóa</button>
+        <button type="button" class="btn btn-secondary" onclick="kvClose()">Hủy</button>
+        <button type="button" class="btn btn-primary" id="kv-save" onclick="kvSave()"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
       </div>
     </div>
   </div>
@@ -3079,7 +3276,7 @@
     /* ============================================================
        TIỆN ÍCH CHUNG
        ============================================================ */
-    const APP_VERSION = "3.12.1";
+    const APP_VERSION = "3.12.2";
     const HAS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
 
     // Thoát ký tự HTML để mã/tên không phá vỡ giao diện
@@ -3133,7 +3330,7 @@
       'tab-code':    { title:'Tạo QR & Barcode Hàng Loạt', desc:'Nhập danh sách mã vận đơn để tạo QR Code và Barcode cho từng mã, sẵn sàng sao chép, trình chiếu hoặc in.', search:'Tìm mã trong danh sách đã tạo...' },
       'tab-baocao':  { title:'Báo Cáo Thống Kê', desc:'Tải file Excel để lập báo cáo tỷ lệ thanh toán QR và tỷ lệ ký nhận của shipper.', search:'Tìm theo mã hoặc tên shipper...' },
       'tab-bienban': { title:'Tạo Biên Bản Bàn Giao', desc:'Nhập mã vận đơn bằng cách dán, quét hoặc tải file Excel, rồi xuất biên bản bàn giao ra PDF / Excel.' },
-      'tab-buuta':   { title:'Quản Lí Bưu Tá', desc:'Điều phối, lịch làm việc, biên bản và thông tin bưu tá — tự đồng bộ.', search:'Tìm mã đơn, tên, SĐT, tuyến...' }
+      'tab-buuta':   { title:'Quản Lí Bưu Tá', desc:'Điều phối, lịch làm việc, biên bản và thông tin bưu tá — tự đồng bộ.', search:'Tìm mã đơn, tên, mã đoạn 3, khu vực...' }
     };
     let curTab = 'tab-sot';
     let curSub = 'qr';
@@ -3262,6 +3459,7 @@
       r.setProperty('--accent-dark', t.dark);
       r.setProperty('--accent-deep', t.deep);
       r.setProperty('--on-accent', t.on);
+      r.setProperty('--logo-pin', key === 'amber' ? '#FFFFFF' : '#FFC52E');
       r.setProperty('--blue-soft', mixHex(t.hex, '#FFFFFF', 0.86));
       r.setProperty('--pastel', mixHex(t.hex, '#FFFFFF', 0.92));
       const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', mixHex(t.hex, '#FFFFFF', 0.94));
@@ -5657,7 +5855,8 @@
       started:false, ok:false, needPin:false, pin:'', link:'', gh:{}, qrUrl:'', sheetUrl:'', lists:{ buuTa:[], diemDen:[], thongBao:'' },
       rows:[], ver:'', lastSync:0, skew:0, timer:null, busy:false, polls:0, keepHours:5, keepDays:0, lastClean:0,
       seen:null, fresh:new Set(), sel:new Set(), open:new Set(), img:{}, imgQ:[], imgBusy:0,
-      f:Object.assign({}, DP_F0), view:'list', sub:'dp', notify:true, lb:{ ids:[], i:0, rot:0 }, askRes:null
+      f:Object.assign({}, DP_F0), view:'list', sub:'dp', notify:true, lb:{ ids:[], i:0, rot:0 }, askRes:null,
+      ng:{ doan:{}, kv:[] }, sv:null   // người nhận (mã đoạn 3, khu vực) + phiên bản Code.gs trên máy chủ
     };
     (function(){
       try{
@@ -5743,7 +5942,7 @@
         const full = force === true || DP.polls % 6 === 0;
         const r = await dpCall('dpDongBo', DP.pin, full ? '' : DP.ver);
         if (r.now) DP.skew = r.now - Date.now();
-        if (r.changed){ DP.ver = r.ver; dpMerge(r.rows || []); apSyncCounts(r.lichCho, r.bbMoi); }
+        if (r.changed){ if (r.ng) DP.ng = { doan:r.ng.doan || {}, kv:r.ng.kv || [] }; dpSvCheck(r.sv); DP.ver = r.ver; dpMerge(r.rows || []); apSyncCounts(r.lichCho, r.bbMoi); }
         DP.lastSync = Date.now();
         dpSyncUI('ok');
       }catch(err){
@@ -5756,6 +5955,20 @@
       }finally{
         DP.busy = false;
         dpSchedule();
+      }
+    }
+    // Code.gs trên máy chủ khác bản trang này → báo (thường do chưa dán Code.gs mới hoặc chưa Triển khai phiên bản mới)
+    function dpSvCheck(sv){
+      DP.sv = sv || '';
+      const el = $('dp-svw'); if (!el) return;
+      const cu = !DP.sv, khac = !!DP.sv && DP.sv !== APP_VERSION;
+      el.hidden = !cu && !khac;
+      if (cu){
+        $('dp-svw-t').textContent = 'Máy chủ đang chạy Code.gs bản cũ';
+        $('dp-svw-s').textContent = 'Chưa có: điều cho nhiều người (từng mã cho từng người), khu vực phụ trách, nút đăng xuất của bưu tá. Dán Code.gs bản ' + APP_VERSION + ' vào Apps Script → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.';
+      }else if (khac){
+        $('dp-svw-t').textContent = 'Code.gs trên máy chủ là bản ' + DP.sv + ', trang này là bản ' + APP_VERSION;
+        $('dp-svw-s').textContent = 'Nên cập nhật cả hai cùng một phiên bản (Code.gs + Index/DieuPhoi trên Apps Script, các tệp trên GitHub), rồi Triển khai → Phiên bản mới.';
       }
     }
     function dpSchedule(ms){
@@ -5968,7 +6181,8 @@
     function dpSetNotify(on){ DP.notify = !!on; dpSavePref(); if (on) sfx('ping'); }
     function dpMatch(r, q){
       if (!q) return true;
-      const hay = (r.id + ' ' + r.ten + ' ' + dpDoan(r.sdt) + ' ' + r.cho + ' ' + r.den + ' ' + r.gc + ' ' + r.gcxl + ' ' + (r.appN || '') + ' ' + r.ma.join(' ')).toLowerCase();
+      const kvs = (r.phan && r.phan.length > 1 ? r.phan.map(g => dpKvCua(g.c, g.d)) : [dpKvCua(r.cho, r.den)]).join(' ');
+      const hay = (r.id + ' ' + r.ten + ' ' + dpDoan(r.sdt) + ' ' + r.cho + ' ' + r.den + ' ' + kvs + ' ' + r.gc + ' ' + r.gcxl + ' ' + (r.appN || '') + ' ' + r.ma.join(' ')).toLowerCase();
       return q.split(/\s+/).every(t => hay.indexOf(t) >= 0);
     }
     function dpView(){
@@ -6004,6 +6218,7 @@
     function dpRender(){
       if (!DP.started) return;
       if (DP.sub === 'nd' && typeof ndRender === 'function' && NDA.at) ndRender();   // ô tìm kiếm cũng lọc trang Người dùng
+      if (DP.sub === 'kv' && typeof kvRender === 'function' && NDA.at) kvRender();
       dpBadge(DP.rows.filter(r => r.tt === 'cho').length);
       if (!DP.ok) return;
       dpRenderStats();
@@ -6097,19 +6312,24 @@
            (A ? '<span class="dp-app a-' + r.app + '" title="Hình thức bưu tá chọn"><i class="fa-solid ' + A.ic + '"></i> ' + A.n + (A.sub ? ' <small>(' + A.sub + ')</small>' : '') + '</span>' : '') +
            (dupCodes.length ? '<span class="dp-dup"><i class="fa-solid fa-clone"></i> ' + dupCodes.length + ' mã trùng với ' + dupIds.map(x => '#' + E(dpShort(x))).join(', ') + '</span>' : '') + '</div>';
       const doan = dpDoan(r.sdt), nh = r.phan.length > 1;
+      const nd1 = !nh && r.cho ? dpNguoi(r.cho) : null;
       h += '<div class="dp-l2"><span class="who"><i class="fa-solid fa-user"></i> <b>' + E(r.ten) + '</b>' + (doan ? ' · <span title="Mã đoạn 3 của người gửi">Đoạn 3 <b class="mono">' + E(doan) + '</b></span>' : '') + '</span>' +
            '<span><i class="fa-solid fa-barcode"></i> <b>' + fmt(r.so) + '</b> mã</span>' +
            (r.anh.length ? '<span><i class="fa-regular fa-image"></i> ' + r.anh.length + ' ảnh</span>' : '') +
-           (nh ? '<span><i class="fa-solid fa-user-group"></i> Chia cho <b>' + r.phan.length + ' người</b></span>' :
-             (r.cho ? '<span><i class="fa-solid fa-user-group"></i> Cho: <b>' + E(r.cho) + '</b></span>' : '') +
-             (r.den ? '<span><i class="fa-solid fa-location-dot"></i> Đi: <b>' + E(r.den) + '</b></span>' : '')) + '</div>';
+           (nh ? '' :
+             (r.cho ? '<span class="dp-to"><i class="fa-solid fa-user-check"></i> Cho: <b>' + E(r.cho) + '</b>' + (nd1 && nd1.doan ? ' <span class="dp-doan" title="Mã đoạn 3 của người nhận">' + E(nd1.doan) + '</span>' : '') + '</span>' : '') +
+             (r.den ? '<span class="dp-to"><i class="fa-solid fa-location-dot"></i> Đi: <b>' + E(r.den) + '</b>' + (dpLaKv(r.den) ? ' <span class="dp-kvtag">khu vực</span>' : '') + '</span>' : '')) + '</div>';
       if (nh){
-        // điều cho nhiều người: mỗi người 1 nhóm (điểm đến + mã của họ, sao chép riêng)
-        h += '<div class="dp-pgs">' + r.phan.map((g, gi) => {
-          const gs = open ? g.m : g.m.slice(0, 6), gm = g.m.length - gs.length;
-          return '<div class="dp-pg"><div class="dp-pg-h"><span class="dp-pg-n"><i class="fa-solid fa-user"></i> <b>' + E(g.c) + '</b>' + (g.d ? ' <span class="dp-pg-d"><i class="fa-solid fa-location-dot"></i> ' + E(g.d) + '</span>' : '') + '</span>' +
-            '<span class="dp-pg-c">' + fmt(g.m.length) + ' mã' + (g.m.length ? ' <button type="button" class="btn btn-secondary btn-sm btn-icon" data-act="copyg" data-g="' + gi + '" title="Sao chép ' + fmt(g.m.length) + ' mã của ' + E(g.c) + '" aria-label="Sao chép mã của ' + E(g.c) + '"><i class="fa-solid fa-copy"></i></button>' : '') + '</span></div>' +
-            (gs.length ? '<div class="dp-codes">' + gs.map(c => '<button type="button" class="dp-code' + ((dup[c] || []).length > 1 && act ? ' dup' : '') + '" data-act="copy1" data-c="' + E(c) + '" title="Bấm để sao chép">' + E(c) + '</button>').join('') +
+        // điều cho nhiều người: bảng chia — mỗi người 1 hàng: ai (đoạn 3, khu vực) · đi đâu · bao nhiêu mã · mã nào
+        h += '<div class="dp-chia"><div class="dp-chia-h"><i class="fa-solid fa-people-arrows"></i> Chia cho <b>' + r.phan.length + ' người</b> · ' + fmt(r.so) + ' mã' +
+             '<span class="dp-chia-k"><span>Người nhận</span><span>Điều đi đâu</span><span>Số mã</span></span></div>' + r.phan.map((g, gi) => {
+          const gs = open ? g.m : g.m.slice(0, 10), gm = g.m.length - gs.length, nd = dpNguoi(g.c);
+          const sub = [nd.doan ? 'Đoạn 3 ' + nd.doan : '', nd.kv.length ? 'KV ' + nd.kv.join(', ') : ''].filter(Boolean).join(' · ');
+          return '<div class="dp-cr" style="--c:' + DP_MAU[gi % DP_MAU.length] + '">' +
+            '<div class="dp-cr-who"><span class="dp-cr-av">' + E(dpInit(g.c)) + '</span><span class="dp-cr-t"><b>' + E(g.c) + '</b>' + (sub ? '<small>' + E(sub) + '</small>' : '') + '</span></div>' +
+            '<div class="dp-cr-den">' + (g.d ? '<i class="fa-solid fa-location-dot"></i> <b>' + E(g.d) + '</b>' + (dpLaKv(g.d) ? ' <span class="dp-kvtag">khu vực</span>' : '') : '<span class="dp-cr-no"><i class="fa-solid fa-circle-exclamation"></i> Chưa ghi điểm đến</span>') + '</div>' +
+            '<div class="dp-cr-n"><b>' + fmt(g.m.length) + '</b> mã' + (g.m.length ? '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-act="copyg" data-g="' + gi + '" title="Sao chép ' + fmt(g.m.length) + ' mã của ' + E(g.c) + '" aria-label="Sao chép mã của ' + E(g.c) + '"><i class="fa-solid fa-copy"></i></button>' : '') + '</div>' +
+            (gs.length ? '<div class="dp-codes dp-cr-codes">' + gs.map(c => '<button type="button" class="dp-code' + ((dup[c] || []).length > 1 && act ? ' dup' : '') + '" data-act="copy1" data-c="' + E(c) + '" title="Bấm để sao chép">' + E(c) + '</button>').join('') +
               (gm > 0 ? '<button type="button" class="dp-more" data-act="open">+' + fmt(gm) + ' mã</button>' : '') + '</div>' : '') + '</div>';
         }).join('') + '</div>';
       }else if (r.ma.length){
@@ -6130,12 +6350,32 @@
     }
     // Mã đoạn 3 của người gửi (cột "SĐT / Mã NV" bản cũ có thể còn số điện thoại → không hiện)
     function dpDoan(v){ v = String(v || '').trim(); return v.replace(/\D/g, '').length >= 8 ? '' : v; }
+    // Màu từng người nhận (giống app bưu tá) + chữ viết tắt
+    const DP_MAU = ['#2563EB', '#C2410C', '#0E9F6E', '#9333EA', '#BE185D', '#0E7490', '#A16207', '#4D7C0F', '#B91C1C', '#475569'];
+    const dpInit = n => { const p = String(n || '').replace(/[-–(].*$/, '').trim().split(/\s+/).filter(Boolean); return p.length ? (p.length > 1 ? p[p.length - 2][0] + p[p.length - 1][0] : p[0].slice(0, 2)).toUpperCase() : '?'; };
+    const dpNorm = s => String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+    // Người nhận: mã đoạn 3 + các khu vực phụ trách (theo trang Người dùng / Khu vực)
+    function dpNguoi(ten){
+      const k = dpNorm(ten), D = DP.ng.doan || {};
+      let doan = D[ten] || '';
+      if (!doan) for (const n in D) if (dpNorm(n) === k){ doan = D[n]; break; }
+      const kv = (DP.ng.kv || []).filter(a => (a.ds || []).some(n => dpNorm(n) === k)).map(a => a.ten);
+      return { doan, kv };
+    }
+    const dpLaKv = den => !!den && (DP.ng.kv || []).some(a => dpNorm(a.ten) === dpNorm(den));
+    // Khu vực của 1 phần việc: điểm đến đúng tên khu vực → khu vực đó; không thì khu vực của người nhận
+    function dpKvCua(cho, den){
+      const a = (DP.ng.kv || []).find(x => dpNorm(x.ten) === dpNorm(den));
+      if (a) return a.ten;
+      const kv = cho ? dpNguoi(cho).kv : [];
+      return kv[0] || '';
+    }
     // Tách yêu cầu chia cho nhiều người thành từng phần (mỗi phần: người nhận, điểm đến, mã của họ) để tổng hợp theo mã
     function dpPhan(rows){
       const out = [];
       rows.forEach(r => {
-        if (!r.phan || r.phan.length < 2){ out.push(r); return; }
-        r.phan.forEach(g => out.push(Object.assign({}, r, { cho:g.c, den:g.d, ma:g.m, so:g.m.length })));
+        if (!r.phan || r.phan.length < 2){ out.push(Object.assign({}, r, { kvN:dpKvCua(r.cho, r.den) })); return; }
+        r.phan.forEach(g => out.push(Object.assign({}, r, { cho:g.c, den:g.d, ma:g.m, so:g.m.length, kvN:dpKvCua(g.c, g.d) })));
       });
       return out;
     }
@@ -6189,6 +6429,7 @@
         '<div class="card wide"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-layer-group"></i></span> Theo phân loại &amp; trạng thái</div><button type="button" class="btn btn-success btn-sm" onclick="dpExport()"><i class="fa-solid fa-file-excel"></i> Xuất Excel (theo bộ lọc)</button></div><div class="dp-tbl-wrap">' + t1 + '</div></div>' +
         '<div class="card"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-user-group"></i></span> Điều cho ai <span class="hint">(cần xử lý)</span></div></div><div class="dp-tbl-wrap">' + pivot('cho', '(Chưa ghi)', 'Người nhận') + '</div></div>' +
         '<div class="card"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-location-dot"></i></span> Điều đi đâu <span class="hint">(cần xử lý)</span></div></div><div class="dp-tbl-wrap">' + pivot('den', '(Chưa ghi)', 'Điểm đến') + '</div></div>' +
+        ((DP.ng.kv || []).length ? '<div class="card"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-map-location-dot"></i></span> Theo khu vực <span class="hint">(cần xử lý)</span></div></div><div class="dp-tbl-wrap">' + pivot('kvN', '(Ngoài khu vực)', 'Khu vực') + '</div></div>' : '') +
         '<div class="card"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-mobile-screen-button"></i></span> Theo hình thức <span class="hint">(cần xử lý)</span></div></div><div class="dp-tbl-wrap">' + pivot('appN', '(Không chọn)', 'Hình thức') + '</div></div>' +
         '<div class="card"><div class="card-head" style="margin-bottom:10px"><div class="card-title"><span class="ti"><i class="fa-solid fa-id-badge"></i></span> Theo bưu tá gửi</div></div><div class="dp-tbl-wrap">' + t4 + '</div></div>' +
         '</div>';
@@ -6416,7 +6657,7 @@
     }
 
     /* ---------- tab con ---------- */
-    const BT_SUBS = ['dp', 'lich', 'bbt', 'nd', 'tb', 'cd'];
+    const BT_SUBS = ['dp', 'lich', 'bbt', 'nd', 'kv', 'tb', 'cd'];
     function btSub(k){
       if (k === 'app') k = 'cd';   // tên cũ "Quyền & thông báo"
       DP.sub = BT_SUBS.indexOf(k) >= 0 ? k : 'dp';
@@ -6913,6 +7154,7 @@
       else if (k === 'tb'){ if (apReady('tb')){ if (!AP.d) apLoad(''); else apRenderTb(); } }
       else if (k === 'cd'){ if (apReady('cd')){ if (!AP.d) apLoad(''); else apRenderCd(); } }
       else if (k === 'nd'){ if (apReady('nd') && typeof ndOnShow === 'function') ndOnShow(); }
+      else if (k === 'kv'){ if (apReady('kv') && typeof ndOnShow === 'function') ndOnShow(); }
       else if (k === 'bbt') apBbtLoad(false);
     }
     window.addEventListener('beforeunload', e => { if (AP.dirty){ e.preventDefault(); e.returnValue = ''; } });
@@ -6920,24 +7162,26 @@
     /* ============================================================
        QUẢN LÍ BƯU TÁ — THÔNG TIN NGƯỜI DÙNG (phía admin)
        Dữ liệu ở sheet "Người dùng" (Code.gs). Bưu tá đăng nhập 1 lần bằng tên trên app và không sửa được gì;
-       vị trí, mã đoạn 3, mã NV, tuyến chỉ admin sửa. Chọn nhầm tên / đổi máy → admin "Đăng xuất máy".
+       vị trí, mã đoạn 3, mã NV, tuyến chỉ admin sửa. Chọn nhầm tên / đổi máy → admin "Đăng xuất máy" (bưu tá cũng tự đăng xuất được).
+       Khu vực phụ trách (sheet "Khu vực"): 1 khu vực nhiều bưu tá; sửa ở trang Khu vực hoặc trong hộp sửa người dùng.
        ============================================================ */
     const ND_CA = { cn:'Cả ngày', s:'Sáng', c:'Chiều', n:'Nghỉ' };
-    const NDA = { rows:[], at:0, busy:false, f:'', viTri:[], edit:'' };
-    function ndOnShow(){ if (!NDA.at || Date.now() - NDA.at > 60000) ndLoad(false); else ndRender(); }
+    const NDA = { rows:[], at:0, busy:false, f:'', viTri:[], edit:'', kv:[], kvOld:false, kvEdit:'', kvSel:new Set(), ndKv:new Set() };
+    function ndOnShow(){ if (!NDA.at || Date.now() - NDA.at > 60000) ndLoad(false); else { ndRender(); kvRender(); } }
     async function ndLoad(force){
       if (!DP.ok || NDA.busy) return;
       NDA.busy = true;
-      if (!NDA.at) $('nd-list').innerHTML = '<div class="dp-skel"><i></i><i></i></div>';
+      if (!NDA.at){ $('nd-list').innerHTML = '<div class="dp-skel"><i></i><i></i></div>'; $('kv-list').innerHTML = '<div class="dp-skel"><i></i><i></i></div>'; }
       try{
         const r = await dpCall('ndDanhSach', DP.pin);
         NDA.rows = r.rows || []; NDA.viTri = r.viTri || []; NDA.at = Date.now(); NDA.max = r.max || 300;
+        NDA.kvOld = !Array.isArray(r.kv); NDA.kv = r.kv || []; NDA.kvMaxNguoi = r.kvMaxNguoi || 40;
         if (r.now) DP.skew = r.now - Date.now();
-        ndRender();
-        if (force) toast('Đã tải lại danh sách người dùng');
+        ndRender(); kvRender();
+        if (force) toast(DP.sub === 'kv' ? 'Đã tải lại khu vực' : 'Đã tải lại danh sách người dùng');
       }catch(err){
         const old = /not found|Không hỗ trợ thao tác|is not defined|Script function/i.test(err.message);
-        $('nd-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-triangle-exclamation"></i></div><b>' + (old ? 'Máy chủ chưa có phần Người dùng' : 'Chưa tải được danh sách') + '</b>' +
+        $('nd-list').innerHTML = $('kv-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-triangle-exclamation"></i></div><b>' + (old ? 'Máy chủ chưa có phần Người dùng' : 'Chưa tải được danh sách') + '</b>' +
           esc(old ? 'Dán Code.gs mới vào Apps Script rồi Triển khai → Quản lý bản triển khai → Phiên bản mới.' : err.message) + '</div>';
         if (/DP_PIN|DP_KHOA/.test(err.message)) dpSync(true);
       }finally{ NDA.busy = false; }
@@ -6955,7 +7199,7 @@
       return NDA.rows.filter(r => {
         if (NDA.f === '-' ? r.viTri : (NDA.f && r.viTri !== NDA.f)) return false;
         if (!q) return true;
-        const hay = (r.ten + ' ' + r.viTri + ' ' + r.maDoan + ' ' + r.maNv + ' ' + r.tuyen + ' ' + r.gc).toLowerCase();
+        const hay = (r.ten + ' ' + r.viTri + ' ' + r.maDoan + ' ' + r.maNv + ' ' + r.tuyen + ' ' + ndKvCua(r.ten).map(a => a.ten).join(' ') + ' ' + r.gc).toLowerCase();
         return q.split(/\s+/).every(t => hay.indexOf(t) >= 0);
       }).sort((a, b) => a.ten.localeCompare(b.ten, 'vi'));
     }
@@ -6969,7 +7213,7 @@
       const chip = (k, n, label) => '<button type="button" class="nd-chip' + (NDA.f === k ? ' on' : '') + '" data-ndf="' + esc(k) + '">' + esc(label) + ' <b>' + n + '</b></button>';
       $('nd-filter').innerHTML = NDA.rows.length ? chip('', NDA.rows.length, 'Tất cả') + keys.map(k => chip(k, by[k], k)).join('') + (by['-'] ? chip('-', by['-'], 'Chưa có vị trí') : '') : '';
       const online = NDA.rows.filter(r => ndSeen(r.seen).on).length;
-      $('nd-sum').textContent = NDA.rows.length ? fmt(NDA.rows.length) + ' người · ' + online + ' người đang dùng app · bưu tá chỉ chọn tên để đăng nhập; vị trí, mã đoạn 3, mã NV, tuyến do bạn cập nhật.' : 'Bưu tá chọn tên trên app là có trong danh sách; vị trí, mã đoạn 3, mã NV, tuyến do bạn cập nhật.';
+      $('nd-sum').textContent = NDA.rows.length ? fmt(NDA.rows.length) + ' người · ' + online + ' người đang dùng app · bưu tá chỉ chọn tên để đăng nhập; vị trí, mã đoạn 3, khu vực, tuyến do bạn cập nhật.' : 'Bưu tá chọn tên trên app là có trong danh sách; vị trí, mã đoạn 3, khu vực, tuyến do bạn cập nhật.';
       const rows = ndView();
       if (!NDA.rows.length){
         $('nd-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-address-book"></i></div><b>Chưa có người dùng nào</b>Bưu tá mở app, chọn tên để đăng nhập là hiện ở đây. Bạn cũng có thể bấm “Thêm người dùng” (nên thêm trước để bưu tá chọn đúng tên).</div>';
@@ -6982,6 +7226,7 @@
         '<td><div class="nd-who"><span class="nd-av' + (sn.on ? ' on' : '') + '">' + esc(ndInit(r.ten)) + '</span><span style="min-width:0"><b>' + esc(r.ten) + '</b><small>' + (r.maNv ? 'Mã NV ' + esc(r.maNv) : (r.nDev ? r.nDev + ' máy' : 'Admin thêm')) + '</small></span></div></td>' +
         '<td>' + (r.viTri ? esc(r.viTri) : '<span class="nd-muted">—</span>') + '</td>' +
         '<td>' + doan(r.maDoan) + '</td>' +
+        '<td>' + kvTags(r.ten) + '</td>' +
         '<td>' + (r.tuyen ? esc(r.tuyen) : '<span class="nd-muted">—</span>') + (r.gc ? '<small class="hint" style="display:block">' + esc(r.gc) + '</small>' : '') + '</td>' +
         '<td>' + ca(r.ca) + '</td>' +
         '<td><span class="nd-seen' + (sn.on ? ' on' : '') + '">' + sn.t + '</span></td>' +
@@ -6989,11 +7234,12 @@
       // thẻ (điện thoại): chỉ hiện ô có dữ liệu, không để dấu "—" trơ trọi
       const cards = rows.map(r => { const sn = ndSeen(r.seen);
         const r1 = (r.viTri ? '<span>' + esc(r.viTri) + '</span>' : '') + (r.ca ? ca(r.ca) : '') + (r.seen ? '<span class="nd-seen' + (sn.on ? ' on' : '') + '">' + sn.t + '</span>' : '');
-        const r2 = (r.maDoan ? '<span>Đoạn 3 ' + doan(r.maDoan) + '</span>' : '') + (r.tuyen ? '<span><i class="fa-solid fa-route"></i> ' + esc(r.tuyen) + '</span>' : '');
+        const kk = ndKvCua(r.ten);
+        const r2 = (r.maDoan ? '<span>Đoạn 3 ' + doan(r.maDoan) + '</span>' : '') + (kk.length ? '<span>' + kvTags(r.ten) + '</span>' : '') + (r.tuyen ? '<span><i class="fa-solid fa-route"></i> ' + esc(r.tuyen) + '</span>' : '');
         return '<div class="nd-c" data-nd="' + esc(r.id) + '"><span class="nd-av' + (sn.on ? ' on' : '') + '">' + esc(ndInit(r.ten)) + '</span><div class="tx"><b>' + esc(r.ten) + '</b>' +
         (r1 ? '<div class="row">' + r1 + '</div>' : '') + (r2 ? '<div class="row">' + r2 + '</div>' : '') + '</div>' +
         '<div class="acts"><button type="button" class="btn btn-secondary btn-sm btn-icon" data-nde="' + esc(r.id) + '" aria-label="Sửa ' + esc(r.ten) + '"><i class="fa-solid fa-pen"></i></button></div></div>'; }).join('');
-      $('nd-list').innerHTML = '<div class="nd-tbl-wrap"><table class="nd-tbl"><thead><tr><th>Họ và tên</th><th>Vị trí</th><th>Mã đoạn 3</th><th>Tuyến đường / khu vực</th><th>Ca hôm nay</th><th>Hoạt động</th><th></th></tr></thead><tbody>' + tb + '</tbody></table></div>' +
+      $('nd-list').innerHTML = '<div class="nd-tbl-wrap"><table class="nd-tbl"><thead><tr><th>Họ và tên</th><th>Vị trí</th><th>Mã đoạn 3</th><th>Khu vực</th><th>Tuyến đường</th><th>Ca hôm nay</th><th>Hoạt động</th><th></th></tr></thead><tbody>' + tb + '</tbody></table></div>' +
         '<div class="nd-cards">' + cards + '</div>';
     }
     $('nd-filter').addEventListener('click', e => { const b = e.target.closest('[data-ndf]'); if (!b) return; NDA.f = b.dataset.ndf; ndRender(); });
@@ -7014,6 +7260,7 @@
       $('nd-ten').value = r ? r.ten : ''; $('nd-vt').value = r ? r.viTri : ''; $('nd-doan').value = r ? r.maDoan : '';
       $('nd-manv').value = r ? r.maNv : ''; $('nd-tuyen').value = r ? r.tuyen : ''; $('nd-gc').value = r ? r.gc : '';
       $('nd-tuyen-dl').innerHTML = [...new Set(NDA.rows.map(x => x.tuyen).filter(Boolean))].map(v => '<option value="' + esc(v) + '">').join('');
+      NDA.ndKv = new Set(r ? ndKvCua(r.ten).map(a => a.id) : []); ndKvChips();
       $('nd-meta').textContent = r ? 'Cập nhật ' + (r.sua ? dpWhen(r.sua) : '—') + (r.boi ? ' bởi ' + r.boi : '') : 'Người được thêm sẽ có sẵn trong danh sách chọn tên của app bưu tá.';
       $('nd-dev').hidden = !r;
       if (r){ $('nd-dev-t').textContent = r.nDev ? 'Đang đăng nhập trên ' + r.nDev + ' máy' : 'Chưa máy nào đăng nhập tên này'; $('nd-out').hidden = !r.nDev; }
@@ -7025,6 +7272,7 @@
     function ndClose(){ $('nd-modal').hidden = true; }
     async function ndSave(){
       const d = { id:NDA.edit, ten:$('nd-ten').value.trim(), viTri:$('nd-vt').value.trim(), maDoan:$('nd-doan').value.trim(), maNv:$('nd-manv').value.trim(), tuyen:$('nd-tuyen').value.trim(), gc:$('nd-gc').value.trim() };
+      if (!NDA.kvOld) d.kv = [...NDA.ndKv];
       if (!d.ten){ toast('Nhập họ và tên'); $('nd-ten').focus(); return; }
       if (/[^0-9A-Za-z\-_. ]/.test(d.maDoan)){ toast('Mã đoạn 3 chỉ gồm chữ, số, gạch nối'); $('nd-doan').focus(); return; }
       const b = $('nd-save'); b.disabled = true;
@@ -7032,7 +7280,7 @@
         const r = await dpCall('ndLuu', DP.pin, d);
         ndClose(); sfx('done');
         toast(r.moi ? 'Đã thêm ' + d.ten : 'Đã lưu thông tin ' + d.ten);
-        NDA.at = 0; ndLoad(false);
+        NDA.at = 0; ndLoad(false); dpSync(true);
       }catch(err){ sfx('err'); toast('Không lưu được: ' + err.message); }
       finally{ b.disabled = false; }
     }
@@ -7065,18 +7313,145 @@
       const rows = ndView();
       if (!rows.length){ toast('Không có người dùng nào để xuất.'); return; }
       if (typeof XLSX === 'undefined'){ toast('Chưa tải được thư viện Excel.'); return; }
-      const aoa = [['STT', 'Họ và tên', 'Vị trí', 'Mã đoạn 3', 'Mã NV', 'Tuyến đường / khu vực', 'Ghi chú', 'Ca hôm nay', 'Cập nhật lúc', 'Cập nhật bởi']];
-      rows.forEach((r, i) => aoa.push([i + 1, r.ten, r.viTri, r.maDoan, r.maNv, r.tuyen, r.gc, ND_CA[r.ca] || '', r.sua ? new Date(r.sua).toLocaleString('vi-VN') : '', r.boi]));
+      const aoa = [['STT', 'Họ và tên', 'Vị trí', 'Mã đoạn 3', 'Mã NV', 'Khu vực', 'Tuyến đường', 'Ghi chú', 'Ca hôm nay', 'Cập nhật lúc', 'Cập nhật bởi']];
+      rows.forEach((r, i) => aoa.push([i + 1, r.ten, r.viTri, r.maDoan, r.maNv, ndKvCua(r.ten).map(a => a.ten).join(', '), r.tuyen, r.gc, ND_CA[r.ca] || '', r.sua ? new Date(r.sua).toLocaleString('vi-VN') : '', r.boi]));
       const ws = XLSX.utils.aoa_to_sheet(aoa);
       for (let rr = 1; rr < aoa.length; rr++) [3, 4].forEach(c => { const ref = XLSX.utils.encode_cell({ r:rr, c }); if (ws[ref]){ ws[ref].t = 's'; ws[ref].z = '@'; } });
-      ws['!cols'] = [6, 24, 16, 15, 12, 30, 26, 11, 18, 12].map(w => ({ wch:w }));
-      ws['!autofilter'] = { ref:'A1:J' + aoa.length };
+      ws['!cols'] = [6, 24, 16, 15, 12, 28, 28, 26, 11, 18, 12].map(w => ({ wch:w }));
+      ws['!autofilter'] = { ref:'A1:K' + aoa.length };
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Người dùng');
       const d = new Date(dpNow());
       XLSX.writeFile(wb, 'NguoiDung_' + d.getFullYear() + '-' + dpPad(d.getMonth() + 1) + '-' + dpPad(d.getDate()) + '.xlsx');
       toast('Đã xuất ' + fmt(rows.length) + ' người dùng');
     }
+
+    /* ============================================================
+       KHU VỰC PHỤ TRÁCH (trang Khu vực + ô chọn khu vực trong hộp sửa người dùng)
+       ============================================================ */
+    const kvNorm = s => String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+    function ndKvCua(ten){ const k = kvNorm(ten); return NDA.kv.filter(a => (a.ds || []).some(n => kvNorm(n) === k)); }
+    function kvTags(ten){
+      const kk = ndKvCua(ten);
+      return kk.length ? kk.map(a => '<span class="kv-tag">' + esc(a.ten) + '</span>').join(' ') : '<span class="nd-muted">—</span>';
+    }
+    // hộp sửa người dùng: chọn khu vực phụ trách (bật / tắt)
+    function ndKvChips(){
+      const box = $('nd-kv-q'); if (!box) return;
+      if (NDA.kvOld){ box.innerHTML = '<span class="hint">Máy chủ chưa có phần Khu vực (cần Code.gs mới).</span>'; return; }
+      box.innerHTML = NDA.kv.length ? NDA.kv.map(a => '<button type="button" class="' + (NDA.ndKv.has(a.id) ? 'on' : '') + '" data-kvn="' + esc(a.id) + '" aria-pressed="' + NDA.ndKv.has(a.id) + '">' +
+        (NDA.ndKv.has(a.id) ? '<i class="fa-solid fa-check"></i> ' : '') + esc(a.ten) + (a.ma ? ' <small>' + esc(a.ma) + '</small>' : '') + '</button>').join('')
+        : '<span class="hint">Chưa có khu vực nào — tạo ở trang <a href="#" onclick="ndClose();btSub(\'kv\');return false">Khu vực</a>.</span>';
+    }
+    $('nd-kv-q').addEventListener('click', e => { const b = e.target.closest('[data-kvn]'); if (!b) return; const id = b.dataset.kvn; NDA.ndKv.has(id) ? NDA.ndKv.delete(id) : NDA.ndKv.add(id); ndKvChips(); });
+
+    function kvView(){
+      const q = normQ(searchState['tab-buuta']);
+      return NDA.kv.filter(a => {
+        if (!q) return true;
+        const hay = (a.ten + ' ' + a.ma + ' ' + (a.ds || []).join(' ') + ' ' + a.gc).toLowerCase();
+        return q.split(/\s+/).every(t => hay.indexOf(t) >= 0);
+      }).sort((a, b) => a.ten.localeCompare(b.ten, 'vi'));
+    }
+    function kvRender(){
+      const c = $('bt-kv-cnt'); if (c){ c.hidden = !NDA.kv.length; c.textContent = NDA.kv.length; }
+      if (!$('kv-list') || !NDA.at) return;
+      if (NDA.kvOld){
+        $('kv-free').hidden = true;
+        $('kv-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-triangle-exclamation"></i></div><b>Máy chủ chưa có phần Khu vực</b>Dán Code.gs mới vào Apps Script rồi Triển khai → Quản lý bản triển khai → Phiên bản mới.</div>';
+        return;
+      }
+      const buuTa = NDA.rows.filter(r => !r.viTri || /bưu tá/i.test(r.viTri));
+      const free = buuTa.filter(r => !ndKvCua(r.ten).length);
+      const coKv = new Set(); NDA.kv.forEach(a => (a.ds || []).forEach(n => coKv.add(kvNorm(n))));
+      $('kv-sum').textContent = NDA.kv.length ? fmt(NDA.kv.length) + ' khu vực · ' + fmt(coKv.size) + ' người đã được phân · app bưu tá lọc người theo khu vực và tự điền “Điều đi đâu”.'
+        : 'Mỗi khu vực có thể nhiều bưu tá phụ trách. App bưu tá lọc người theo khu vực và tự điền “Điều đi đâu”.';
+      const fb = $('kv-free');
+      fb.hidden = !NDA.kv.length || !free.length;
+      if (!fb.hidden) fb.innerHTML = '<i class="fa-solid fa-user-clock"></i><span><b>' + free.length + ' bưu tá chưa thuộc khu vực nào:</b> ' + free.slice(0, 12).map(r => '<button type="button" class="kv-fr" data-nde="' + esc(r.id) + '">' + esc(r.ten) + '</button>').join('') + (free.length > 12 ? ' <span class="hint">+' + (free.length - 12) + ' người</span>' : '') + '</span>';
+      if (!NDA.kv.length){
+        $('kv-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-map-location-dot"></i></div><b>Chưa có khu vực nào</b>Bấm “Thêm khu vực”, đặt tên (VD: Quang Trung – La Khê), chọn các bưu tá phụ trách. Bưu tá chọn người trên app sẽ tự điền khu vực vào “Điều đi đâu”.</div>';
+        return;
+      }
+      const list = kvView();
+      if (!list.length){ $('kv-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-magnifying-glass"></i></div><b>Không có khu vực phù hợp</b>Đổi ô tìm kiếm.</div>'; return; }
+      const byTen = {}; NDA.rows.forEach(r => { byTen[kvNorm(r.ten)] = r; });
+      $('kv-list').innerHTML = '<div class="kv-grid">' + list.map(a => {
+        const ds = a.ds || [];
+        return '<article class="kv-card"><div class="kv-h"><span class="kv-ic"><i class="fa-solid fa-map-location-dot"></i></span><div class="kv-t"><b>' + esc(a.ten) + '</b><small>' +
+          (a.ma ? 'Đoạn 3 <span class="nd-doan">' + esc(a.ma) + '</span> · ' : '') + (ds.length ? ds.length + ' người phụ trách' : '<span class="kv-warn">Chưa có ai phụ trách</span>') + '</small></div>' +
+          '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-kve="' + esc(a.id) + '" title="Sửa" aria-label="Sửa khu vực ' + esc(a.ten) + '"><i class="fa-solid fa-pen"></i></button></div>' +
+          (ds.length ? '<ul class="kv-ds">' + ds.map(n => { const u = byTen[kvNorm(n)], sn = u ? ndSeen(u.seen) : { on:false };
+            return '<li><span class="nd-av sm' + (sn.on ? ' on' : '') + '">' + esc(ndInit(n)) + '</span><span class="kv-n">' + esc(n) + '</span>' + (u && u.maDoan ? '<span class="nd-doan">' + esc(u.maDoan) + '</span>' : (u ? '' : '<span class="kv-warn" title="Không có trong trang Người dùng">chưa có hồ sơ</span>')) + '</li>'; }).join('') + '</ul>' : '') +
+          (a.gc ? '<p class="kv-gc">' + esc(a.gc) + '</p>' : '') + '</article>';
+      }).join('') + '</div>';
+    }
+    $('kv-list').addEventListener('click', e => { const b = e.target.closest('[data-kve]'); if (b) kvEdit(b.dataset.kve); });
+    $('kv-free').addEventListener('click', e => { const b = e.target.closest('[data-nde]'); if (b) ndEdit(b.dataset.nde); });
+
+    function kvEdit(id){
+      if (NDA.kvOld){ toast('Máy chủ chưa có phần Khu vực — cần Code.gs mới'); return; }
+      const a = id ? NDA.kv.find(x => x.id === id) : null;
+      if (id && !a) return;
+      NDA.kvEdit = a ? a.id : '';
+      NDA.kvSel = new Set((a ? a.ds : []).map(kvNorm));
+      $('kv-m-t').textContent = a ? 'Sửa khu vực: ' + a.ten : 'Thêm khu vực';
+      $('kv-ten').value = a ? a.ten : ''; $('kv-ma').value = a ? a.ma : ''; $('kv-gc').value = a ? a.gc : ''; $('kv-q').value = '';
+      $('kv-meta').textContent = a ? 'Cập nhật ' + (a.sua ? dpWhen(a.sua) : '—') : 'Bưu tá trong khu vực hiện trước khi lọc theo khu vực trên app; chọn họ là “Điều đi đâu” tự điền tên khu vực.';
+      $('kv-del').hidden = !a;
+      kvPick();
+      $('kv-modal').hidden = false;
+      setTimeout(() => $('kv-ten').focus(), 40);
+    }
+    function kvClose(){ $('kv-modal').hidden = true; }
+    // danh sách chọn bưu tá: người đã chọn lên đầu; ô tìm lọc theo tên / mã đoạn 3
+    function kvPick(){
+      const q = kvNorm($('kv-q').value), a = NDA.kv.find(x => x.id === NDA.kvEdit);
+      const names = NDA.rows.map(r => ({ ten:r.ten, doan:r.maDoan, vt:r.viTri, kv:ndKvCua(r.ten).filter(x => x.id !== NDA.kvEdit).map(x => x.ten) }));
+      (a ? a.ds : []).forEach(n => { if (!names.some(x => kvNorm(x.ten) === kvNorm(n))) names.push({ ten:n, doan:'', vt:'', kv:[] }); });
+      const list = names.filter(x => !q || kvNorm(x.ten + ' ' + x.doan).indexOf(q) >= 0)
+        .sort((x, y) => NDA.kvSel.has(kvNorm(y.ten)) - NDA.kvSel.has(kvNorm(x.ten)) || x.ten.localeCompare(y.ten, 'vi'));
+      $('kv-ds-n').textContent = 'Đã chọn ' + NDA.kvSel.size + ' người';
+      $('kv-pick').innerHTML = list.length ? list.map(x => { const on = NDA.kvSel.has(kvNorm(x.ten));
+        return '<button type="button" class="kv-p' + (on ? ' on' : '') + '" data-kvp="' + esc(x.ten) + '" aria-pressed="' + on + '"><span class="kv-box">' + (on ? '<i class="fa-solid fa-check"></i>' : '') + '</span>' +
+          '<span class="kv-pt"><b>' + esc(x.ten) + '</b><small>' + esc([x.vt, x.doan ? 'Đoạn 3 ' + x.doan : '', x.kv.length ? 'Đang ở: ' + x.kv.join(', ') : ''].filter(Boolean).join(' · ') || ' ') + '</small></span></button>'; }).join('')
+        : '<p class="hint" style="padding:8px">' + (NDA.rows.length ? 'Không có tên phù hợp.' : 'Chưa có người dùng — thêm ở trang Người dùng trước.') + '</p>';
+    }
+    $('kv-q').addEventListener('input', kvPick);
+    $('kv-pick').addEventListener('click', e => {
+      const b = e.target.closest('[data-kvp]'); if (!b) return;
+      const k = kvNorm(b.dataset.kvp);
+      if (NDA.kvSel.has(k)) NDA.kvSel.delete(k);
+      else if (NDA.kvSel.size >= (NDA.kvMaxNguoi || 40)){ toast('Mỗi khu vực tối đa ' + (NDA.kvMaxNguoi || 40) + ' người'); return; }
+      else NDA.kvSel.add(k);
+      kvPick();
+    });
+    async function kvSave(){
+      const a = NDA.kv.find(x => x.id === NDA.kvEdit);
+      const all = NDA.rows.map(r => r.ten).concat(a ? a.ds : []);
+      const ds = [...new Set(all.filter(n => NDA.kvSel.has(kvNorm(n))))];
+      const d = { id:NDA.kvEdit, ten:$('kv-ten').value.trim(), ma:$('kv-ma').value.trim(), ds, gc:$('kv-gc').value.trim() };
+      if (!d.ten){ toast('Nhập tên khu vực'); $('kv-ten').focus(); return; }
+      if (/[^0-9A-Za-z\-_. ]/.test(d.ma)){ toast('Mã đoạn 3 chỉ gồm chữ, số, gạch nối'); $('kv-ma').focus(); return; }
+      const b = $('kv-save'); b.disabled = true;
+      try{
+        const r = await dpCall('kvLuu', DP.pin, d);
+        kvClose(); sfx('done');
+        toast((r.moi ? 'Đã thêm khu vực ' : 'Đã lưu khu vực ') + d.ten + ' · ' + ds.length + ' người');
+        NDA.at = 0; ndLoad(false); dpSync(true);
+      }catch(err){ sfx('err'); toast('Không lưu được: ' + err.message); }
+      finally{ b.disabled = false; }
+    }
+    async function kvDelete(){
+      const a = NDA.kv.find(x => x.id === NDA.kvEdit); if (!a) return;
+      if (!(await askConfirm('Xóa khu vực ' + a.ten + '?', 'Bưu tá trong khu vực vẫn giữ nguyên trong trang Người dùng; app không lọc theo khu vực này nữa.', 'Xóa'))) return;
+      try{
+        await dpCall('kvXoa', DP.pin, [a.id]);
+        kvClose(); toast('Đã xóa khu vực ' + a.ten);
+        NDA.at = 0; ndLoad(false); dpSync(true);
+      }catch(err){ toast('Không xóa được: ' + err.message); }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('kv-modal') && !$('kv-modal').hidden) kvClose(); });
 
     // Khởi tạo tab biên bản (bọc try/catch: nếu lỗi ở đây thì các tab khác vẫn chạy bình thường)
     try{ bbRestore(); bbRefresh(); }

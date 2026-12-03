@@ -15,7 +15,7 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 ## Cài lần đầu
 
-1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 3.12.1 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
+1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 3.12.2 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
    Giữ nguyên: Thực thi bằng **Tôi**, Ai có quyền truy cập **Bất kỳ ai**.
 2. **GitHub:** repository **Public** (ví dụ `tienich`) → Add file → Upload files → kéo **tất cả tệp trong gói** vào → Commit changes.
 3. **Bật Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, thư mục `/ (root)` → Save.
@@ -35,16 +35,24 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 | Trang | Dùng để |
 |---|---|
-| **Điều phối** | Hàng chờ yêu cầu của bưu tá: duyệt / từ chối / xong, lọc, xem ảnh, xuất Excel. Yêu cầu chia cho nhiều người hiện từng nhóm (người nhận → điểm đến → mã), sao chép riêng mã từng người |
+| **Điều phối** | Hàng chờ yêu cầu của bưu tá: duyệt / từ chối / xong, lọc, xem ảnh, xuất Excel. Yêu cầu chia cho nhiều người hiện thành bảng: mỗi người 1 hàng (người nhận + mã đoạn 3 + khu vực → điều đi đâu → số mã → các mã), sao chép riêng mã từng người. Tổng hợp có bảng **Theo khu vực** |
 | **Lịch làm việc** | Xếp lịch, duyệt đăng ký của bưu tá |
 | **Biên bản** | Bản sao biên bản bưu tá gửi về |
-| **Người dùng** | Họ tên, vị trí, mã đoạn 3, mã NV, tuyến đường của từng người; ai đang dùng app; thêm / sửa / xóa; **Đăng xuất máy** khi bưu tá chọn nhầm tên; xuất Excel |
+| **Người dùng** | Họ tên, vị trí, mã đoạn 3, mã NV, khu vực, tuyến đường của từng người; ai đang dùng app; thêm / sửa / xóa; **Đăng xuất máy**; xuất Excel |
+| **Khu vực** | Khu vực phụ trách do admin phân: tên, mã đoạn 3, các bưu tá phụ trách (1 khu vực nhiều người, 1 người nhiều khu vực); nhắc bưu tá chưa thuộc khu vực nào |
 | **Thông báo** | Soạn thông báo gửi tới app bưu tá |
 | **Link & cài đặt** | Link + QR cho bưu tá, gợi ý trên app (danh sách tên, điểm đến), bật/tắt chức năng, mẫu biên bản, GitHub, dữ liệu |
 
-Bưu tá đăng nhập bằng cách chọn tên (không mật khẩu); tên đó tự có trong sheet **Người dùng** (tự tạo). Đăng nhập rồi thì **không tự đổi tên được** và **không sửa được thông tin nào** — vị trí, mã đoạn 3, mã NV, tuyến chỉ admin cập nhật ở trang Người dùng. Chọn nhầm tên: admin mở người đó → **Đăng xuất máy** → app hỏi lại "Bạn là ai?". Mã đoạn 3 gửi kèm yêu cầu điều phối, đăng ký lịch, biên bản lấy theo hồ sơ này.
+Bưu tá đăng nhập bằng cách chọn tên (không mật khẩu); tên đó tự có trong sheet **Người dùng** (tự tạo). Đã đăng nhập thì **không sửa được thông tin nào** — vị trí, mã đoạn 3, mã NV, khu vực, tuyến chỉ admin cập nhật. Chọn nhầm tên: bưu tá bấm **Thông tin của tôi → Đăng xuất** rồi chọn lại (hoặc admin mở người đó → **Đăng xuất máy**). Mã đoạn 3 gửi kèm yêu cầu điều phối, đăng ký lịch, biên bản lấy theo hồ sơ này.
 
-Mục **Điều cho ai** trên app: bấm tên là ô **Điều đi đâu** tự điền tuyến người đó phụ trách (sửa được). Chọn được nhiều người — mỗi người một thẻ có điểm đến riêng; mã mới quét / dán giao cho người đang chọn (viền vàng), bấm nhãn tên ở từng mã để đổi người (tối đa 10 người / yêu cầu).
+Mục **Điều cho ai** trên app:
+- Có hàng lọc **Khu vực** (theo trang Khu vực của admin): bấm khu vực → chỉ hiện bưu tá phụ trách khu vực đó.
+- Bấm tên → ô **Điều đi đâu** tự điền khu vực người đó phụ trách (không có khu vực thì điền tuyến); sửa được.
+- Chọn từ 2 người: hiện **bảng chia** — mỗi người 1 thẻ (điểm đến riêng + các mã của họ). Mã đã nhập trước thuộc người đầu; mã quét / dán sau vào nhóm **Chưa chia**. Bấm mã để chọn → thanh dưới hiện tên từng người → bấm tên để giao. Có **Chia đều**, **Quét cho …** / **Dán mã** ở từng thẻ (mã mới vào thẳng người đó). Còn mã chưa chia hoặc có người chưa có mã thì chưa gửi được (tối đa 10 người / yêu cầu).
+
+**Khu vực:** sheet **Khu vực** tự tạo khi admin thêm khu vực đầu tiên (Quản lí bưu tá → Khu vực, hoặc chọn khu vực ngay trong hộp sửa người dùng). Đổi tên / xóa người dùng thì khu vực tự cập nhật theo.
+
+**Máy chủ chưa cập nhật:** nếu Code.gs trên Apps Script cũ hơn trang, trang Quản lí bưu tá hiện cảnh báo vàng; app bưu tá tạm chỉ điều cho 1 người và chưa có nút Đăng xuất cho tới khi cập nhật Code.gs + **Triển khai → Phiên bản mới**.
 
 **Nâng cấp từ bản có SĐT:** lần đầu admin mở trang Người dùng, cột *SĐT* tự đổi thành *Mã đoạn 3* (để trống); số điện thoại cũ chuyển sang cột *SĐT (cũ, không dùng)* ở cuối sheet — xóa cột đó nếu không cần. Admin nhập mã đoạn 3 và tuyến cho từng người.
 
