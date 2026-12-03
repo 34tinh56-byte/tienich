@@ -15,7 +15,7 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 ## Cài lần đầu
 
-1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 3.12.2 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
+1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 3.12.3 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
    Giữ nguyên: Thực thi bằng **Tôi**, Ai có quyền truy cập **Bất kỳ ai**.
 2. **GitHub:** repository **Public** (ví dụ `tienich`) → Add file → Upload files → kéo **tất cả tệp trong gói** vào → Commit changes.
 3. **Bật Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, thư mục `/ (root)` → Save.
@@ -35,7 +35,7 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 | Trang | Dùng để |
 |---|---|
-| **Điều phối** | Hàng chờ yêu cầu của bưu tá: duyệt / từ chối / xong, lọc, xem ảnh, xuất Excel. Yêu cầu chia cho nhiều người hiện thành bảng: mỗi người 1 hàng (người nhận + mã đoạn 3 + khu vực → điều đi đâu → số mã → các mã), sao chép riêng mã từng người. Tổng hợp có bảng **Theo khu vực** |
+| **Điều phối** | Hàng chờ yêu cầu của bưu tá. Chỉ 2 thao tác: **Đã xử lý** và **Từ chối** (bắt buộc ghi lý do, bưu tá thấy lý do). Mọi yêu cầu hiện dạng bảng: mỗi người nhận 1 hàng (tên + mã đoạn 3 → điều đi đâu → số mã → các mã), sao chép riêng mã từng người. Lọc, xem ảnh, xuất Excel; Tổng hợp có bảng **Theo khu vực** |
 | **Lịch làm việc** | Xếp lịch, duyệt đăng ký của bưu tá |
 | **Biên bản** | Bản sao biên bản bưu tá gửi về |
 | **Người dùng** | Họ tên, vị trí, mã đoạn 3, mã NV, khu vực, tuyến đường của từng người; ai đang dùng app; thêm / sửa / xóa; **Đăng xuất máy**; xuất Excel |
@@ -47,7 +47,8 @@ Bưu tá đăng nhập bằng cách chọn tên (không mật khẩu); tên đó
 
 Mục **Điều cho ai** trên app:
 - Có hàng lọc **Khu vực** (theo trang Khu vực của admin): bấm khu vực → chỉ hiện bưu tá phụ trách khu vực đó.
-- Bấm tên → ô **Điều đi đâu** tự điền khu vực người đó phụ trách (không có khu vực thì điền tuyến); sửa được.
+- Danh sách tên chỉ gồm người đang có trong trang **Người dùng** — người đã xóa và tên gõ tay cũ không hiện (chưa có ai trong Người dùng thì dùng danh sách ở Link & cài đặt như cũ).
+- Bấm tên → ô **Điều đi đâu** tự điền **tuyến đường** của người đó (nhập ở trang Người dùng); chưa có tuyến thì điền khu vực. Sửa được.
 - Chọn từ 2 người: hiện **bảng chia** — mỗi người 1 thẻ (điểm đến riêng + các mã của họ). Mã đã nhập trước thuộc người đầu; mã quét / dán sau vào nhóm **Chưa chia**. Bấm mã để chọn → thanh dưới hiện tên từng người → bấm tên để giao. Có **Chia đều**, **Quét cho …** / **Dán mã** ở từng thẻ (mã mới vào thẳng người đó). Còn mã chưa chia hoặc có người chưa có mã thì chưa gửi được (tối đa 10 người / yêu cầu).
 
 **Khu vực:** sheet **Khu vực** tự tạo khi admin thêm khu vực đầu tiên (Quản lí bưu tá → Khu vực, hoặc chọn khu vực ngay trong hộp sửa người dùng). Đổi tên / xóa người dùng thì khu vực tự cập nhật theo.
