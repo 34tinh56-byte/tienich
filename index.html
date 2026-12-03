@@ -150,7 +150,7 @@
       if (!cur && !noBar) bar('setup');
     })();
   </script>
-  <title>Tiện ích công việc - Phiên bản 29.11.2</title>
+  <title>Tiện ích công việc - Phiên bản 3.12.1</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#EEF5FC">
   <link rel="preconnect" href="https://script.google.com">
@@ -1085,6 +1085,14 @@
     .dp-dup{ color:#B45309 !important; font-weight:700; }
     .dp-dup i{ color:#B45309 !important; }
     .dp-codes{ display:flex; flex-wrap:wrap; gap:5px; }
+    /* điều cho nhiều người: mỗi người 1 nhóm mã */
+    .dp-pgs{ display:grid; gap:6px; }
+    .dp-pg{ border:1px solid var(--line); border-left:3px solid var(--blue); border-radius:9px; padding:7px 9px; background:#FBFCFE; display:grid; gap:6px; }
+    .dp-pg-h{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:13px; }
+    .dp-pg-n{ min-width:0; display:flex; align-items:center; gap:4px 10px; flex-wrap:wrap; }
+    .dp-pg-d{ color:var(--muted-strong); }
+    .dp-pg-c{ flex:none; display:inline-flex; align-items:center; gap:6px; font-weight:700; color:var(--muted-strong); }
+    .dp-l2 .mono{ font-family:var(--mono, ui-monospace, monospace); }
     .dp-code{ font-family:var(--mono); font-size:13px; font-weight:600; padding:3px 8px; border-radius:8px; background:#F1F6FC; border:1px solid #DCE7F3; color:var(--navy); cursor:copy; }
     .dp-code:hover{ background:var(--blue-soft); border-color:#B9D6F2; }
     .dp-code.dup{ background:#FFF4DA; border-color:#F6DDA6; }
@@ -1200,8 +1208,7 @@
     .nd-av.on::after{ content:""; position:absolute; right:-1px; bottom:-1px; width:11px; height:11px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 2px #fff; }
     .nd-who b{ display:block; color:var(--navy); font-size:14px; }
     .nd-who small{ display:block; font-size:12px; color:var(--muted); }
-    .nd-tel{ font-family:var(--mono); font-weight:600; color:var(--navy); text-decoration:none; white-space:nowrap; }
-    .nd-tel:hover{ text-decoration:underline; }
+    .nd-doan{ font-family:var(--mono); font-weight:700; color:var(--navy); white-space:nowrap; letter-spacing:.02em; }
     .nd-ca{ display:inline-block; font-size:12px; font-weight:800; padding:3px 9px; border-radius:99px; white-space:nowrap; }
     .nd-ca.cn{ background:#123B68; color:#fff; } .nd-ca.s{ background:#FFE08A; color:#5C4200; } .nd-ca.c{ background:#EDE4FF; color:#5B21B6; } .nd-ca.n{ background:#FFE8EE; color:#C42B50; }
     .nd-seen{ font-size:12.5px; color:var(--muted-strong); white-space:nowrap; }
@@ -1216,6 +1223,7 @@
     .nd-form{ display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; }
     .nd-form .full{ grid-column:1 / -1; }
     .nd-meta{ font-size:12px; color:var(--muted); }
+    .nd-dev{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); font-size:13px; font-weight:600; }
 
     .dp-qrbox{ padding:16px; border-radius:22px; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-sm); }
     .dp-qrbox canvas, .dp-qrbox img{ display:block; width:240px !important; height:240px !important; image-rendering:pixelated; }
@@ -1491,7 +1499,7 @@
       <div class="side-foot">
         <button type="button" class="btn btn-secondary side-theme" onclick="openTheme()" title="Tùy chỉnh giao diện"><i class="fa-solid fa-palette"></i><span>Tùy chỉnh giao diện</span></button>
         <div class="support">
-          <div><b>Phiên bản 29.11.2</b></div>
+          <div><b>Phiên bản 3.12.1</b></div>
           <div class="row"><span id="side-mode" class="badge b-ok"><i class="fa-solid fa-circle-check"></i> Apps Script</span></div>
           <div class="row" style="justify-content:flex-start">Tìm nhanh: <kbd>Ctrl</kbd><kbd>K</kbd></div>
         </div>
@@ -1512,7 +1520,7 @@
           <div class="tb-chips">
             <span class="chip"><i class="fa-regular fa-clock" style="color:var(--blue)"></i><span id="clock-text" class="mono">--:--:--</span></span>
             <span class="chip"><span class="dot" id="mode-dot"></span><span id="mode-text">Apps Script</span></span>
-            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 29.11.2</span>
+            <span class="chip"><i class="fa-solid fa-code-branch" style="color:var(--blue)"></i>Phiên bản 3.12.1</span>
           </div>
         </div>
 
@@ -2134,7 +2142,7 @@
                 <div class="nd-head">
                   <div class="nd-title">
                     <h3>Thông tin người dùng</h3>
-                    <span class="hint" id="nd-sum">Bưu tá chọn tên trên app là có trong danh sách; vị trí, SĐT, mã NV, tuyến do bạn cập nhật.</span>
+                    <span class="hint" id="nd-sum">Bưu tá chọn tên trên app là có trong danh sách; vị trí, mã đoạn 3, mã NV, tuyến do bạn cập nhật.</span>
                   </div>
                   <div class="nd-acts">
                     <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="ndLoad(true)" title="Tải lại" aria-label="Tải lại danh sách người dùng"><i class="fa-solid fa-rotate"></i></button>
@@ -2504,10 +2512,14 @@
         <div class="nd-form">
           <div class="full"><label class="label" for="nd-ten">Họ và tên</label><input id="nd-ten" class="field" maxlength="60" autocomplete="off"></div>
           <div class="full"><label class="label" for="nd-vt">Vị trí</label><input id="nd-vt" class="field" maxlength="40" autocomplete="off" placeholder="VD: Bưu tá"><div class="nd-vt-q" id="nd-vt-q"></div></div>
-          <div><label class="label" for="nd-sdt">Số điện thoại</label><input id="nd-sdt" class="field mono" inputmode="tel" maxlength="20" autocomplete="off" placeholder="09xx xxx xxx"></div>
+          <div><label class="label" for="nd-doan">Mã đoạn 3</label><input id="nd-doan" class="field mono" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="VD: 002"></div>
           <div><label class="label" for="nd-manv">Mã nhân viên</label><input id="nd-manv" class="field mono" maxlength="30" autocomplete="off"></div>
           <div class="full"><label class="label" for="nd-tuyen">Tuyến đường / khu vực phụ trách</label><input id="nd-tuyen" class="field" maxlength="120" list="nd-tuyen-dl" autocomplete="off" placeholder="VD: Yên Nghĩa – Đồng Mai"></div>
           <div class="full"><label class="label" for="nd-gc">Ghi chú <span class="sub">(chỉ admin thấy)</span></label><textarea id="nd-gc" class="field" rows="2" maxlength="300" style="min-height:72px;height:72px"></textarea></div>
+        </div>
+        <div class="nd-dev" id="nd-dev" hidden>
+          <span id="nd-dev-t"></span>
+          <button type="button" class="btn btn-secondary btn-sm" id="nd-out" onclick="ndDangXuat()"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất máy</button>
         </div>
         <p class="nd-meta" id="nd-meta"></p>
         <datalist id="nd-tuyen-dl"></datalist>
@@ -3067,7 +3079,7 @@
     /* ============================================================
        TIỆN ÍCH CHUNG
        ============================================================ */
-    const APP_VERSION = "29.11.2";
+    const APP_VERSION = "3.12.1";
     const HAS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
 
     // Thoát ký tự HTML để mã/tên không phá vỡ giao diện
@@ -5777,7 +5789,8 @@
         DP.seen = new Set(Array.isArray(saved) ? saved : []);
       }
       const fresh = rows.filter(r => r.tt === 'cho' && !DP.seen.has(r.id));
-      rows.forEach(r => { r.ma = Array.isArray(r.ma) ? r.ma : []; r.anh = Array.isArray(r.anh) ? r.anh : []; r.appN = DP_APP[r.app] ? DP_APP[r.app].n : ''; DP.seen.add(r.id); });
+      rows.forEach(r => { r.ma = Array.isArray(r.ma) ? r.ma : []; r.anh = Array.isArray(r.anh) ? r.anh : []; r.appN = DP_APP[r.app] ? DP_APP[r.app].n : '';
+                          r.phan = Array.isArray(r.phan) && r.phan.length > 1 ? r.phan : []; DP.seen.add(r.id); });
       const ids = new Set(rows.map(r => r.id));
       DP.seen = new Set([...DP.seen].filter(id => ids.has(id)));
       storeSet(DP_SEEN_KEY, JSON.stringify([...DP.seen]));
@@ -5955,7 +5968,7 @@
     function dpSetNotify(on){ DP.notify = !!on; dpSavePref(); if (on) sfx('ping'); }
     function dpMatch(r, q){
       if (!q) return true;
-      const hay = (r.id + ' ' + r.ten + ' ' + r.sdt + ' ' + r.cho + ' ' + r.den + ' ' + r.gc + ' ' + r.gcxl + ' ' + (r.appN || '') + ' ' + r.ma.join(' ')).toLowerCase();
+      const hay = (r.id + ' ' + r.ten + ' ' + dpDoan(r.sdt) + ' ' + r.cho + ' ' + r.den + ' ' + r.gc + ' ' + r.gcxl + ' ' + (r.appN || '') + ' ' + r.ma.join(' ')).toLowerCase();
       return q.split(/\s+/).every(t => hay.indexOf(t) >= 0);
     }
     function dpView(){
@@ -6083,12 +6096,23 @@
            (DP.f.sort !== 'pri' ? '<span class="dp-tag">' + L.n + '</span>' : '') +
            (A ? '<span class="dp-app a-' + r.app + '" title="Hình thức bưu tá chọn"><i class="fa-solid ' + A.ic + '"></i> ' + A.n + (A.sub ? ' <small>(' + A.sub + ')</small>' : '') + '</span>' : '') +
            (dupCodes.length ? '<span class="dp-dup"><i class="fa-solid fa-clone"></i> ' + dupCodes.length + ' mã trùng với ' + dupIds.map(x => '#' + E(dpShort(x))).join(', ') + '</span>' : '') + '</div>';
-      h += '<div class="dp-l2"><span class="who"><i class="fa-solid fa-user"></i> <b>' + E(r.ten) + '</b>' + (r.sdt ? ' · ' + E(r.sdt) : '') + '</span>' +
+      const doan = dpDoan(r.sdt), nh = r.phan.length > 1;
+      h += '<div class="dp-l2"><span class="who"><i class="fa-solid fa-user"></i> <b>' + E(r.ten) + '</b>' + (doan ? ' · <span title="Mã đoạn 3 của người gửi">Đoạn 3 <b class="mono">' + E(doan) + '</b></span>' : '') + '</span>' +
            '<span><i class="fa-solid fa-barcode"></i> <b>' + fmt(r.so) + '</b> mã</span>' +
            (r.anh.length ? '<span><i class="fa-regular fa-image"></i> ' + r.anh.length + ' ảnh</span>' : '') +
-           (r.cho ? '<span><i class="fa-solid fa-user-group"></i> Cho: <b>' + E(r.cho) + '</b></span>' : '') +
-           (r.den ? '<span><i class="fa-solid fa-location-dot"></i> Đi: <b>' + E(r.den) + '</b></span>' : '') + '</div>';
-      if (r.ma.length){
+           (nh ? '<span><i class="fa-solid fa-user-group"></i> Chia cho <b>' + r.phan.length + ' người</b></span>' :
+             (r.cho ? '<span><i class="fa-solid fa-user-group"></i> Cho: <b>' + E(r.cho) + '</b></span>' : '') +
+             (r.den ? '<span><i class="fa-solid fa-location-dot"></i> Đi: <b>' + E(r.den) + '</b></span>' : '')) + '</div>';
+      if (nh){
+        // điều cho nhiều người: mỗi người 1 nhóm (điểm đến + mã của họ, sao chép riêng)
+        h += '<div class="dp-pgs">' + r.phan.map((g, gi) => {
+          const gs = open ? g.m : g.m.slice(0, 6), gm = g.m.length - gs.length;
+          return '<div class="dp-pg"><div class="dp-pg-h"><span class="dp-pg-n"><i class="fa-solid fa-user"></i> <b>' + E(g.c) + '</b>' + (g.d ? ' <span class="dp-pg-d"><i class="fa-solid fa-location-dot"></i> ' + E(g.d) + '</span>' : '') + '</span>' +
+            '<span class="dp-pg-c">' + fmt(g.m.length) + ' mã' + (g.m.length ? ' <button type="button" class="btn btn-secondary btn-sm btn-icon" data-act="copyg" data-g="' + gi + '" title="Sao chép ' + fmt(g.m.length) + ' mã của ' + E(g.c) + '" aria-label="Sao chép mã của ' + E(g.c) + '"><i class="fa-solid fa-copy"></i></button>' : '') + '</span></div>' +
+            (gs.length ? '<div class="dp-codes">' + gs.map(c => '<button type="button" class="dp-code' + ((dup[c] || []).length > 1 && act ? ' dup' : '') + '" data-act="copy1" data-c="' + E(c) + '" title="Bấm để sao chép">' + E(c) + '</button>').join('') +
+              (gm > 0 ? '<button type="button" class="dp-more" data-act="open">+' + fmt(gm) + ' mã</button>' : '') + '</div>' : '') + '</div>';
+        }).join('') + '</div>';
+      }else if (r.ma.length){
         h += '<div class="dp-codes">' + shown.map(c => '<button type="button" class="dp-code' + ((dup[c] || []).length > 1 && act ? ' dup' : '') + '" data-act="copy1" data-c="' + E(c) + '" title="Bấm để sao chép">' + E(c) + '</button>').join('') +
              (more > 0 ? '<button type="button" class="dp-more" data-act="open">+' + fmt(more) + ' mã</button>' : '') + '</div>';
       }else h += '<div class="dp-nocode"><i class="fa-regular fa-image"></i> Bưu tá chỉ gửi ảnh — mở chi tiết để xem ảnh và đọc mã</div>';
@@ -6103,6 +6127,17 @@
         '<button type="button" class="btn btn-secondary btn-sm btn-icon' + (open ? ' on' : '') + '" data-act="open" title="' + (open ? 'Thu gọn' : 'Chi tiết' + (r.anh.length ? ', ảnh' : '') + ', từ chối, ghi chú') + '" aria-label="' + (open ? 'Thu gọn' : 'Chi tiết') + '" aria-expanded="' + open + '"><i class="fa-solid fa-' + (open ? 'chevron-up' : 'ellipsis') + '"></i></button>' +
         '</div></article>';
       return h;
+    }
+    // Mã đoạn 3 của người gửi (cột "SĐT / Mã NV" bản cũ có thể còn số điện thoại → không hiện)
+    function dpDoan(v){ v = String(v || '').trim(); return v.replace(/\D/g, '').length >= 8 ? '' : v; }
+    // Tách yêu cầu chia cho nhiều người thành từng phần (mỗi phần: người nhận, điểm đến, mã của họ) để tổng hợp theo mã
+    function dpPhan(rows){
+      const out = [];
+      rows.forEach(r => {
+        if (!r.phan || r.phan.length < 2){ out.push(r); return; }
+        r.phan.forEach(g => out.push(Object.assign({}, r, { cho:g.c, den:g.d, ma:g.m, so:g.m.length })));
+      });
+      return out;
     }
     function dpExtraHTML(r, act){
       let h = '<div class="dp-extra">';
@@ -6132,8 +6167,8 @@
               '<td class="num"><b>' + fmt(sum(a)) + '</b></td></tr>';
       });
       t1 += '<tr class="tot"><td>Tổng</td>' + Object.keys(DP_TT).map(s => '<td class="num">' + fmt(rows.filter(r => r.tt === s).length) + '</td>').join('') + '<td class="num">' + fmt(sum(rows)) + '</td></tr></tbody></table>';
-      // 2,3. Theo người được điều / điểm đến (chỉ yêu cầu cần xử lý)
-      const act = rows.filter(r => r.tt === 'cho' || r.tt === 'duyet');
+      // 2,3. Theo người được điều / điểm đến (chỉ yêu cầu cần xử lý) — yêu cầu chia cho nhiều người tính theo từng mã
+      const act = dpPhan(rows.filter(r => r.tt === 'cho' || r.tt === 'duyet'));
       const pivot = (key, empty, title) => {
         const g = {};
         act.forEach(r => { const k = (r[key] || '').trim() || empty; (g[k] = g[k] || []).push(r); });
@@ -6178,6 +6213,7 @@
       const id = card.dataset.id, r = dpRow(id), act = b.dataset.act;
       if (!r) return;
       if (act === 'sel'){ b.checked ? DP.sel.add(id) : DP.sel.delete(id); card.classList.toggle('sel', b.checked); dpRenderBulk(); return; }
+      if (act === 'copyg'){ const g = r.phan[Number(b.dataset.g)]; if (g) copyWithToast(g.m.join('\n'), 'Đã sao chép ' + fmt(g.m.length) + ' mã của ' + g.c); return; }
       if (act === 'open'){ DP.open.has(id) ? DP.open.delete(id) : DP.open.add(id); dpRefreshCard(id); return; }
       if (act === 'copy1'){ copyWithToast(b.dataset.c, 'Đã sao chép: ' + b.dataset.c); return; }
       if (act === 'copy'){ copyWithToast(r.ma.join('\n'), 'Đã sao chép ' + fmt(r.ma.length) + ' mã của #' + dpShort(id)); return; }
@@ -6195,7 +6231,7 @@
     $('dp-sum').addEventListener('click', e => {
       const b = e.target.closest('[data-pcopy]'); if (!b) return;
       const key = b.dataset.pcopy, k = b.dataset.pk;
-      const list = dpView().filter(r => (r.tt === 'cho' || r.tt === 'duyet') && (r[key] || '').trim() === k).sort(dpSortFn);
+      const list = dpPhan(dpView().filter(r => r.tt === 'cho' || r.tt === 'duyet')).filter(r => (r[key] || '').trim() === k).sort(dpSortFn);
       const codes = [...new Set([].concat(...list.map(r => r.ma)))];
       copyWithToast(codes.join('\n'), 'Đã sao chép ' + fmt(codes.length) + ' mã' + (k ? ' — ' + k : ''));
     });
@@ -6360,11 +6396,13 @@
       const rows = dpView().sort((a, b) => DP_ORDER.indexOf(a.loai) - DP_ORDER.indexOf(b.loai) || dpSortFn(a, b));
       if (!rows.length){ toast('Không có yêu cầu nào để xuất.'); return; }
       if (typeof XLSX === 'undefined'){ toast('Chưa tải được thư viện Excel.'); return; }
-      const aoa = [['STT', 'Mã yêu cầu', 'Thời gian gửi', 'Bưu tá gửi', 'SĐT / Mã NV', 'Phân loại', 'Hình thức', 'Mã đơn', 'Điều cho ai', 'Điều đi đâu', 'Ghi chú', 'Trạng thái', 'Ghi chú xử lý', 'Thời gian xử lý']];
+      const aoa = [['STT', 'Mã yêu cầu', 'Thời gian gửi', 'Bưu tá gửi', 'Mã đoạn 3 (người gửi)', 'Phân loại', 'Hình thức', 'Mã đơn', 'Điều cho ai', 'Điều đi đâu', 'Ghi chú', 'Trạng thái', 'Ghi chú xử lý', 'Thời gian xử lý']];
       let i = 0;
       rows.forEach(r => {
-        const base = [r.id, new Date(r.t).toLocaleString('vi-VN'), r.ten, r.sdt, (DP_LOAI[r.loai] || {}).n || '', r.appN || '', '', r.cho, r.den, r.gc, (DP_TT[r.tt] || {}).n || '', r.gcxl, r.txl ? new Date(r.txl).toLocaleString('vi-VN') : ''];
-        (r.ma.length ? r.ma : ['(chỉ có ảnh)']).forEach(c => { const row = base.slice(); row[6] = c; aoa.push([++i].concat(row)); });
+        const base = [r.id, new Date(r.t).toLocaleString('vi-VN'), r.ten, dpDoan(r.sdt), (DP_LOAI[r.loai] || {}).n || '', r.appN || '', '', r.cho, r.den, r.gc, (DP_TT[r.tt] || {}).n || '', r.gcxl, r.txl ? new Date(r.txl).toLocaleString('vi-VN') : ''];
+        // chia cho nhiều người: mỗi mã ghi đúng người nhận + điểm đến của mã đó
+        const ai = {}; r.phan.forEach(g => g.m.forEach(c => { ai[c] = g; }));
+        (r.ma.length ? r.ma : ['(chỉ có ảnh)']).forEach(c => { const row = base.slice(); row[6] = c; if (ai[c]){ row[7] = ai[c].c; row[8] = ai[c].d; } aoa.push([++i].concat(row)); });
       });
       const ws = XLSX.utils.aoa_to_sheet(aoa);
       for (let rr = 1; rr < aoa.length; rr++){ const ref = XLSX.utils.encode_cell({ r:rr, c:7 }); if (ws[ref]){ ws[ref].t = 's'; ws[ref].z = '@'; } }
@@ -6646,7 +6684,7 @@
             (x.tt === 'cho' ? '<label class="ap-ck"><input type="checkbox" data-dksel="' + esc(x.id) + '"' + (sel ? ' checked' : '') + ' aria-label="Chọn"></label>' : '') +
             '<div class="ap-dk-day"><b>' + apThu(x.ngay) + '</b><span>' + apDM(x.ngay) + '</span></div>' +
             '<div class="ap-dk-b"><div><b>' + esc(x.ten) + '</b> · ' + esc(AP_DK[x.loai] || x.loai) + ' <span class="badge ' + T.c + '">' + T.n + '</span></div>' +
-            '<div class="hint">Gửi ' + esc(dpWhen(x.t)) + (x.sdt ? ' · ' + esc(x.sdt) : '') + (x.lydo ? ' · Lý do: ' + esc(x.lydo) : '') + (x.gcxl ? ' · Ghi chú: ' + esc(x.gcxl) : '') + '</div></div>' +
+            '<div class="hint">Gửi ' + esc(dpWhen(x.t)) + (dpDoan(x.sdt) ? ' · Đoạn 3 ' + esc(dpDoan(x.sdt)) : '') + (x.lydo ? ' · Lý do: ' + esc(x.lydo) : '') + (x.gcxl ? ' · Ghi chú: ' + esc(x.gcxl) : '') + '</div></div>' +
             '<div class="ap-dk-a">' + (x.tt === 'cho' ? '<button type="button" class="btn btn-primary btn-sm" data-dk="' + esc(x.id) + '" data-act="duyet"><i class="fa-solid fa-check"></i> Duyệt</button><button type="button" class="btn btn-secondary btn-sm" data-dk="' + esc(x.id) + '" data-act="tuchoi"><i class="fa-solid fa-ban"></i> Từ chối</button>'
               : '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-dk="' + esc(x.id) + '" data-act="cho" title="Đưa về chờ duyệt" aria-label="Đưa về chờ duyệt"><i class="fa-solid fa-rotate-left"></i></button>') + '</div></div>';
         }).join('');
@@ -6696,7 +6734,7 @@
     }
     function apBbtRender(){
       const q = apNorm($('ap-bbt-q').value), all = AP.bbt;
-      const list = q ? all.filter(r => apNorm([r.id, r.ten, r.sdt, r.bName, r.kho, r.addr].join(' ')).indexOf(q) >= 0 || r.ma.some(c => c.toLowerCase().indexOf(q) >= 0)) : all;
+      const list = q ? all.filter(r => apNorm([r.id, r.ten, dpDoan(r.sdt), r.bName, r.kho, r.addr].join(' ')).indexOf(q) >= 0 || r.ma.some(c => c.toLowerCase().indexOf(q) >= 0)) : all;
       $('ap-bbt-sum').textContent = all.length ? '· ' + fmt(all.length) + ' biên bản, ' + fmt(all.reduce((s, r) => s + r.so, 0)) + ' mã' : '';
       if (!list.length){
         $('ap-bbt-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-regular fa-file-lines"></i></div><b>' + (all.length ? 'Không có biên bản khớp tìm kiếm' : 'Chưa có biên bản nào') + '</b>' + (all.length ? '' : 'Khi bưu tá xuất PDF biên bản trên app, bản sao sẽ hiện ở đây.') + '</div>';
@@ -6706,7 +6744,7 @@
         const pg = Math.max(1, Math.ceil(r.so / 124));
         return '<div class="ap-bbt"><div class="ap-bbt-n"><b>' + fmt(r.so) + '</b><span>mã</span><span>' + pg + ' trang</span></div>' +
           '<div class="ap-bbt-b"><div><b>' + esc(r.ten) + '</b> → ' + esc(r.bName || '(chưa ghi bên nhận)') + (r.kho ? ' <span class="hint">· ' + esc(r.kho) + '</span>' : '') + '</div>' +
-          '<div class="hint">#' + esc(r.id) + ' · gửi ' + esc(dpWhen(r.t)) + ' · biên bản ngày ' + esc(apDM(r.ngay)) + (r.sdt ? ' · ' + esc(r.sdt) : '') + '</div>' +
+          '<div class="hint">#' + esc(r.id) + ' · gửi ' + esc(dpWhen(r.t)) + ' · biên bản ngày ' + esc(apDM(r.ngay)) + (dpDoan(r.sdt) ? ' · Đoạn 3 ' + esc(dpDoan(r.sdt)) : '') + '</div>' +
           '<div class="ap-bbt-codes mono">' + esc(r.ma.slice(0, 6).join(', ')) + (r.ma.length > 6 ? ' …' : '') + '</div></div>' +
           '<div class="ap-dk-a"><button type="button" class="btn btn-primary btn-sm" data-bbo="' + esc(r.id) + '"><i class="fa-solid fa-file-export"></i> Mở để in / xuất</button>' +
           '<button type="button" class="btn btn-secondary btn-sm btn-icon" data-bbc="' + esc(r.id) + '" title="Sao chép mã" aria-label="Sao chép mã"><i class="fa-solid fa-copy"></i></button>' +
@@ -6881,7 +6919,8 @@
 
     /* ============================================================
        QUẢN LÍ BƯU TÁ — THÔNG TIN NGƯỜI DÙNG (phía admin)
-       Dữ liệu ở sheet "Người dùng" (Code.gs). Bưu tá đăng nhập bằng tên trên app; vị trí, SĐT, mã NV, tuyến chỉ admin sửa.
+       Dữ liệu ở sheet "Người dùng" (Code.gs). Bưu tá đăng nhập 1 lần bằng tên trên app và không sửa được gì;
+       vị trí, mã đoạn 3, mã NV, tuyến chỉ admin sửa. Chọn nhầm tên / đổi máy → admin "Đăng xuất máy".
        ============================================================ */
     const ND_CA = { cn:'Cả ngày', s:'Sáng', c:'Chiều', n:'Nghỉ' };
     const NDA = { rows:[], at:0, busy:false, f:'', viTri:[], edit:'' };
@@ -6916,7 +6955,7 @@
       return NDA.rows.filter(r => {
         if (NDA.f === '-' ? r.viTri : (NDA.f && r.viTri !== NDA.f)) return false;
         if (!q) return true;
-        const hay = (r.ten + ' ' + r.viTri + ' ' + r.sdt + ' ' + r.maNv + ' ' + r.tuyen + ' ' + r.gc).toLowerCase();
+        const hay = (r.ten + ' ' + r.viTri + ' ' + r.maDoan + ' ' + r.maNv + ' ' + r.tuyen + ' ' + r.gc).toLowerCase();
         return q.split(/\s+/).every(t => hay.indexOf(t) >= 0);
       }).sort((a, b) => a.ten.localeCompare(b.ten, 'vi'));
     }
@@ -6930,19 +6969,19 @@
       const chip = (k, n, label) => '<button type="button" class="nd-chip' + (NDA.f === k ? ' on' : '') + '" data-ndf="' + esc(k) + '">' + esc(label) + ' <b>' + n + '</b></button>';
       $('nd-filter').innerHTML = NDA.rows.length ? chip('', NDA.rows.length, 'Tất cả') + keys.map(k => chip(k, by[k], k)).join('') + (by['-'] ? chip('-', by['-'], 'Chưa có vị trí') : '') : '';
       const online = NDA.rows.filter(r => ndSeen(r.seen).on).length;
-      $('nd-sum').textContent = NDA.rows.length ? fmt(NDA.rows.length) + ' người · ' + online + ' người đang dùng app · bưu tá chỉ chọn tên trên app; vị trí, SĐT, mã NV, tuyến do bạn cập nhật.' : 'Bưu tá chọn tên trên app là có trong danh sách; vị trí, SĐT, mã NV, tuyến do bạn cập nhật.';
+      $('nd-sum').textContent = NDA.rows.length ? fmt(NDA.rows.length) + ' người · ' + online + ' người đang dùng app · bưu tá chỉ chọn tên để đăng nhập; vị trí, mã đoạn 3, mã NV, tuyến do bạn cập nhật.' : 'Bưu tá chọn tên trên app là có trong danh sách; vị trí, mã đoạn 3, mã NV, tuyến do bạn cập nhật.';
       const rows = ndView();
       if (!NDA.rows.length){
-        $('nd-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-address-book"></i></div><b>Chưa có người dùng nào</b>Bưu tá mở app, nhập tên + số điện thoại là hiện ở đây. Bạn cũng có thể bấm “Thêm người dùng”.</div>';
+        $('nd-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-address-book"></i></div><b>Chưa có người dùng nào</b>Bưu tá mở app, chọn tên để đăng nhập là hiện ở đây. Bạn cũng có thể bấm “Thêm người dùng” (nên thêm trước để bưu tá chọn đúng tên).</div>';
         return;
       }
       if (!rows.length){ $('nd-list').innerHTML = '<div class="empty"><div class="eico"><i class="fa-solid fa-magnifying-glass"></i></div><b>Không có người phù hợp</b>Đổi bộ lọc hoặc ô tìm kiếm.</div>'; return; }
-      const tel = s => s ? '<a class="nd-tel" href="tel:' + esc(String(s).replace(/[^\d+]/g, '')) + '">' + esc(s) + '</a>' : '<span class="nd-muted">—</span>';
+      const doan = s => s ? '<span class="nd-doan">' + esc(s) + '</span>' : '<span class="nd-muted">—</span>';
       const ca = k => ND_CA[k] ? '<span class="nd-ca ' + k + '">' + ND_CA[k] + '</span>' : '<span class="nd-muted">—</span>';
       const tb = rows.map(r => { const sn = ndSeen(r.seen); return '<tr data-nd="' + esc(r.id) + '">' +
         '<td><div class="nd-who"><span class="nd-av' + (sn.on ? ' on' : '') + '">' + esc(ndInit(r.ten)) + '</span><span style="min-width:0"><b>' + esc(r.ten) + '</b><small>' + (r.maNv ? 'Mã NV ' + esc(r.maNv) : (r.nDev ? r.nDev + ' máy' : 'Admin thêm')) + '</small></span></div></td>' +
         '<td>' + (r.viTri ? esc(r.viTri) : '<span class="nd-muted">—</span>') + '</td>' +
-        '<td>' + tel(r.sdt) + '</td>' +
+        '<td>' + doan(r.maDoan) + '</td>' +
         '<td>' + (r.tuyen ? esc(r.tuyen) : '<span class="nd-muted">—</span>') + (r.gc ? '<small class="hint" style="display:block">' + esc(r.gc) + '</small>' : '') + '</td>' +
         '<td>' + ca(r.ca) + '</td>' +
         '<td><span class="nd-seen' + (sn.on ? ' on' : '') + '">' + sn.t + '</span></td>' +
@@ -6950,11 +6989,11 @@
       // thẻ (điện thoại): chỉ hiện ô có dữ liệu, không để dấu "—" trơ trọi
       const cards = rows.map(r => { const sn = ndSeen(r.seen);
         const r1 = (r.viTri ? '<span>' + esc(r.viTri) + '</span>' : '') + (r.ca ? ca(r.ca) : '') + (r.seen ? '<span class="nd-seen' + (sn.on ? ' on' : '') + '">' + sn.t + '</span>' : '');
-        const r2 = (r.sdt ? tel(r.sdt) : '') + (r.tuyen ? '<span><i class="fa-solid fa-route"></i> ' + esc(r.tuyen) + '</span>' : '');
+        const r2 = (r.maDoan ? '<span>Đoạn 3 ' + doan(r.maDoan) + '</span>' : '') + (r.tuyen ? '<span><i class="fa-solid fa-route"></i> ' + esc(r.tuyen) + '</span>' : '');
         return '<div class="nd-c" data-nd="' + esc(r.id) + '"><span class="nd-av' + (sn.on ? ' on' : '') + '">' + esc(ndInit(r.ten)) + '</span><div class="tx"><b>' + esc(r.ten) + '</b>' +
         (r1 ? '<div class="row">' + r1 + '</div>' : '') + (r2 ? '<div class="row">' + r2 + '</div>' : '') + '</div>' +
         '<div class="acts"><button type="button" class="btn btn-secondary btn-sm btn-icon" data-nde="' + esc(r.id) + '" aria-label="Sửa ' + esc(r.ten) + '"><i class="fa-solid fa-pen"></i></button></div></div>'; }).join('');
-      $('nd-list').innerHTML = '<div class="nd-tbl-wrap"><table class="nd-tbl"><thead><tr><th>Họ và tên</th><th>Vị trí</th><th>Số điện thoại</th><th>Tuyến đường / khu vực</th><th>Ca hôm nay</th><th>Hoạt động</th><th></th></tr></thead><tbody>' + tb + '</tbody></table></div>' +
+      $('nd-list').innerHTML = '<div class="nd-tbl-wrap"><table class="nd-tbl"><thead><tr><th>Họ và tên</th><th>Vị trí</th><th>Mã đoạn 3</th><th>Tuyến đường / khu vực</th><th>Ca hôm nay</th><th>Hoạt động</th><th></th></tr></thead><tbody>' + tb + '</tbody></table></div>' +
         '<div class="nd-cards">' + cards + '</div>';
     }
     $('nd-filter').addEventListener('click', e => { const b = e.target.closest('[data-ndf]'); if (!b) return; NDA.f = b.dataset.ndf; ndRender(); });
@@ -6972,10 +7011,12 @@
       if (id && !r) return;
       NDA.edit = r ? r.id : '';
       $('nd-m-t').textContent = r ? 'Sửa thông tin: ' + r.ten : 'Thêm người dùng';
-      $('nd-ten').value = r ? r.ten : ''; $('nd-vt').value = r ? r.viTri : ''; $('nd-sdt').value = r ? r.sdt : '';
+      $('nd-ten').value = r ? r.ten : ''; $('nd-vt').value = r ? r.viTri : ''; $('nd-doan').value = r ? r.maDoan : '';
       $('nd-manv').value = r ? r.maNv : ''; $('nd-tuyen').value = r ? r.tuyen : ''; $('nd-gc').value = r ? r.gc : '';
       $('nd-tuyen-dl').innerHTML = [...new Set(NDA.rows.map(x => x.tuyen).filter(Boolean))].map(v => '<option value="' + esc(v) + '">').join('');
-      $('nd-meta').textContent = r ? 'Cập nhật ' + (r.sua ? dpWhen(r.sua) : '—') + (r.boi ? ' bởi ' + r.boi : '') + (r.nDev ? ' · đã dùng app trên ' + r.nDev + ' máy' : ' · chưa mở app') : 'Người được thêm sẽ có sẵn trong danh sách chọn tên của app bưu tá.';
+      $('nd-meta').textContent = r ? 'Cập nhật ' + (r.sua ? dpWhen(r.sua) : '—') + (r.boi ? ' bởi ' + r.boi : '') : 'Người được thêm sẽ có sẵn trong danh sách chọn tên của app bưu tá.';
+      $('nd-dev').hidden = !r;
+      if (r){ $('nd-dev-t').textContent = r.nDev ? 'Đang đăng nhập trên ' + r.nDev + ' máy' : 'Chưa máy nào đăng nhập tên này'; $('nd-out').hidden = !r.nDev; }
       $('nd-del').hidden = !r;
       ndVtChips();
       $('nd-modal').hidden = false;
@@ -6983,10 +7024,9 @@
     }
     function ndClose(){ $('nd-modal').hidden = true; }
     async function ndSave(){
-      const d = { id:NDA.edit, ten:$('nd-ten').value.trim(), viTri:$('nd-vt').value.trim(), sdt:$('nd-sdt').value.trim(), maNv:$('nd-manv').value.trim(), tuyen:$('nd-tuyen').value.trim(), gc:$('nd-gc').value.trim() };
+      const d = { id:NDA.edit, ten:$('nd-ten').value.trim(), viTri:$('nd-vt').value.trim(), maDoan:$('nd-doan').value.trim(), maNv:$('nd-manv').value.trim(), tuyen:$('nd-tuyen').value.trim(), gc:$('nd-gc').value.trim() };
       if (!d.ten){ toast('Nhập họ và tên'); $('nd-ten').focus(); return; }
-      const n = d.sdt.replace(/\D/g, '').length;
-      if (d.sdt && (n < 9 || n > 12)){ toast('Số điện thoại chưa đúng (9–12 chữ số)'); $('nd-sdt').focus(); return; }
+      if (/[^0-9A-Za-z\-_. ]/.test(d.maDoan)){ toast('Mã đoạn 3 chỉ gồm chữ, số, gạch nối'); $('nd-doan').focus(); return; }
       const b = $('nd-save'); b.disabled = true;
       try{
         const r = await dpCall('ndLuu', DP.pin, d);
@@ -6998,12 +7038,25 @@
     }
     async function ndDelete(){
       const r = NDA.rows.find(x => x.id === NDA.edit); if (!r) return;
-      if (!(await askConfirm('Xóa ' + r.ten + '?', 'Xóa khỏi danh sách người dùng (yêu cầu, lịch đã có vẫn giữ). Nếu người này mở lại app và lưu thông tin, tên sẽ được thêm lại.', 'Xóa'))) return;
+      if (!(await askConfirm('Xóa ' + r.ten + '?', 'Xóa khỏi danh sách người dùng (yêu cầu, lịch đã có vẫn giữ). Máy đang đăng nhập tên này sẽ phải chọn lại tên.', 'Xóa'))) return;
       try{
         await dpCall('ndXoa', DP.pin, [r.id]);
         ndClose(); toast('Đã xóa ' + r.ten);
         NDA.at = 0; ndLoad(false);
       }catch(err){ toast('Không xóa được: ' + err.message); }
+    }
+    // Đăng xuất mọi máy đang dùng tên này (bưu tá chọn nhầm tên, đổi / mất máy) → app trên máy đó hỏi lại "Bạn là ai?"
+    async function ndDangXuat(){
+      const r = NDA.rows.find(x => x.id === NDA.edit); if (!r || !r.nDev) return;
+      if (!(await askConfirm('Đăng xuất ' + r.nDev + ' máy của ' + r.ten + '?', 'App bưu tá trên ' + (r.nDev > 1 ? 'các máy này' : 'máy này') + ' sẽ hỏi lại "Bạn là ai?" ở lần mở tới. Thông tin người dùng giữ nguyên.', 'Đăng xuất'))) return;
+      const b = $('nd-out'); b.disabled = true;
+      try{
+        const k = await dpCall('ndDangXuat', DP.pin, r.id);
+        ndClose(); sfx('done');
+        toast('Đã đăng xuất ' + (k && k.n ? k.n : r.nDev) + ' máy của ' + r.ten);
+        NDA.at = 0; ndLoad(false);
+      }catch(err){ sfx('err'); toast('Không đăng xuất được: ' + err.message); }
+      finally{ b.disabled = false; }
     }
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('nd-modal') && !$('nd-modal').hidden) ndClose(); });
 
@@ -7012,8 +7065,8 @@
       const rows = ndView();
       if (!rows.length){ toast('Không có người dùng nào để xuất.'); return; }
       if (typeof XLSX === 'undefined'){ toast('Chưa tải được thư viện Excel.'); return; }
-      const aoa = [['STT', 'Họ và tên', 'Vị trí', 'Số điện thoại', 'Mã NV', 'Tuyến đường / khu vực', 'Ghi chú', 'Ca hôm nay', 'Cập nhật lúc', 'Cập nhật bởi']];
-      rows.forEach((r, i) => aoa.push([i + 1, r.ten, r.viTri, r.sdt, r.maNv, r.tuyen, r.gc, ND_CA[r.ca] || '', r.sua ? new Date(r.sua).toLocaleString('vi-VN') : '', r.boi]));
+      const aoa = [['STT', 'Họ và tên', 'Vị trí', 'Mã đoạn 3', 'Mã NV', 'Tuyến đường / khu vực', 'Ghi chú', 'Ca hôm nay', 'Cập nhật lúc', 'Cập nhật bởi']];
+      rows.forEach((r, i) => aoa.push([i + 1, r.ten, r.viTri, r.maDoan, r.maNv, r.tuyen, r.gc, ND_CA[r.ca] || '', r.sua ? new Date(r.sua).toLocaleString('vi-VN') : '', r.boi]));
       const ws = XLSX.utils.aoa_to_sheet(aoa);
       for (let rr = 1; rr < aoa.length; rr++) [3, 4].forEach(c => { const ref = XLSX.utils.encode_cell({ r:rr, c }); if (ws[ref]){ ws[ref].t = 's'; ws[ref].z = '@'; } });
       ws['!cols'] = [6, 24, 16, 15, 12, 30, 26, 11, 18, 12].map(w => ({ wch:w }));

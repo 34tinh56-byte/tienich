@@ -15,7 +15,7 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 ## Cài lần đầu
 
-1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 29.11.2 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
+1. **Apps Script:** dán `Code.gs`, `Index`, `DieuPhoi` bản 3.12.1 → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.
    Giữ nguyên: Thực thi bằng **Tôi**, Ai có quyền truy cập **Bất kỳ ai**.
 2. **GitHub:** repository **Public** (ví dụ `tienich`) → Add file → Upload files → kéo **tất cả tệp trong gói** vào → Commit changes.
 3. **Bật Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, thư mục `/ (root)` → Save.
@@ -35,14 +35,18 @@ Dữ liệu vẫn chỉ lưu ở Google Sheet / Drive của bạn — trang GitH
 
 | Trang | Dùng để |
 |---|---|
-| **Điều phối** | Hàng chờ yêu cầu của bưu tá: duyệt / từ chối / xong, lọc, xem ảnh, xuất Excel |
+| **Điều phối** | Hàng chờ yêu cầu của bưu tá: duyệt / từ chối / xong, lọc, xem ảnh, xuất Excel. Yêu cầu chia cho nhiều người hiện từng nhóm (người nhận → điểm đến → mã), sao chép riêng mã từng người |
 | **Lịch làm việc** | Xếp lịch, duyệt đăng ký của bưu tá |
 | **Biên bản** | Bản sao biên bản bưu tá gửi về |
-| **Người dùng** | Họ tên, vị trí, SĐT, mã NV, tuyến đường của từng người; ai đang dùng app; thêm / sửa / xóa; xuất Excel |
+| **Người dùng** | Họ tên, vị trí, mã đoạn 3, mã NV, tuyến đường của từng người; ai đang dùng app; thêm / sửa / xóa; **Đăng xuất máy** khi bưu tá chọn nhầm tên; xuất Excel |
 | **Thông báo** | Soạn thông báo gửi tới app bưu tá |
 | **Link & cài đặt** | Link + QR cho bưu tá, gợi ý trên app (danh sách tên, điểm đến), bật/tắt chức năng, mẫu biên bản, GitHub, dữ liệu |
 
-Bưu tá đăng nhập bằng cách chọn tên (không mật khẩu); tên đó tự có trong sheet **Người dùng** (tự tạo). Vị trí, SĐT, mã NV, tuyến **chỉ admin cập nhật** ở trang Người dùng; app bưu tá chỉ hiện để xem, SĐT che bớt (ví dụ 091 ••• 678). SĐT gửi kèm yêu cầu điều phối, đăng ký lịch, biên bản lấy theo hồ sơ này.
+Bưu tá đăng nhập bằng cách chọn tên (không mật khẩu); tên đó tự có trong sheet **Người dùng** (tự tạo). Đăng nhập rồi thì **không tự đổi tên được** và **không sửa được thông tin nào** — vị trí, mã đoạn 3, mã NV, tuyến chỉ admin cập nhật ở trang Người dùng. Chọn nhầm tên: admin mở người đó → **Đăng xuất máy** → app hỏi lại "Bạn là ai?". Mã đoạn 3 gửi kèm yêu cầu điều phối, đăng ký lịch, biên bản lấy theo hồ sơ này.
+
+Mục **Điều cho ai** trên app: bấm tên là ô **Điều đi đâu** tự điền tuyến người đó phụ trách (sửa được). Chọn được nhiều người — mỗi người một thẻ có điểm đến riêng; mã mới quét / dán giao cho người đang chọn (viền vàng), bấm nhãn tên ở từng mã để đổi người (tối đa 10 người / yêu cầu).
+
+**Nâng cấp từ bản có SĐT:** lần đầu admin mở trang Người dùng, cột *SĐT* tự đổi thành *Mã đoạn 3* (để trống); số điện thoại cũ chuyển sang cột *SĐT (cũ, không dùng)* ở cuối sheet — xóa cột đó nếu không cần. Admin nhập mã đoạn 3 và tuyến cho từng người.
 
 ## Lưu ý
 
